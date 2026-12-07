@@ -79,8 +79,10 @@ const Local={
   async vote(id){const v=LS.get('zhilu_votes',{});const k=user.id+'|'+id;if(v[k])return 'already';v[k]=1;LS.set('zhilu_votes',v);
     const a=LS.get('zhilu_reports',[]);const r=a.find(x=>x.id===id);if(r){r.votes++;LS.set('zhilu_reports',a)}this.addPoints(5);return 'ok'},
   async setStatus(){throw new Error('Смена статуса доступна только при подключённом сервере.')},
-  async comments(pid){return LS.get('zhilu_c_'+pid,[])},
-  async addComment(pid,text){const c=LS.get('zhilu_c_'+pid,[]);c.push({name:user.name,avatar:user.avatar,text,date:new Date().toISOString()});LS.set('zhilu_c_'+pid,c)},
+  async deleteReport(id){LS.set('zhilu_reports',LS.get('zhilu_reports',[]).filter(r=>!(r.id===id&&r.author===user.id)))},
+  async deleteComment(pid,cid){LS.set('zhilu_c_'+pid,LS.get('zhilu_c_'+pid,[]).filter(c=>c.id!==cid))},
+  async comments(pid){return LS.get('zhilu_c_'+pid,[]).map(c=>({...c,mine:!!user&&c.author===user.id}))},
+  async addComment(pid,text){const c=LS.get('zhilu_c_'+pid,[]);c.push({id:'c'+Date.now(),mine:true,author:user.id,name:user.name,avatar:user.avatar,text,date:new Date().toISOString()});LS.set('zhilu_c_'+pid,c)},
   async lead(kind,payload){const a=LS.get('zhilu_leads',[]);a.push({kind,payload,date:new Date().toISOString()});LS.set('zhilu_leads',a)},
   async rating(city){const rr=rng(city.length*97),nm=['Ерлан К.','Дина М.','Арман Т.','Сауле Ж.','Тимур Б.','Алия Н.','Данияр О.','Мадина С.'];
     const top=nm.map(n=>({n,p:Math.round(200+rr()*1300)}));if(user&&user.city===city)top.push({n:user.name,p:user.points,me:1,avatar:user.avatar});return top.sort((a,b)=>b.p-a.p)}
@@ -124,8 +126,10 @@ const Remote={
     if(error)fail(error);await this.refresh();return mapReport(data)},
   async vote(id){const {error}=await sb.from('votes').insert({report_id:id});if(error){if(error.code==='23505')return 'already';fail(error)}await this.refresh();return 'ok'},
   async setStatus(id,status){const {data,error}=await sb.from('reports').update({status}).eq('id',id).select();if(error)fail(error);if(!data||!data.length)throw new Error('Нет прав: нужен проверенный аккаунт теплосети.')},
-  async comments(pid){const {data,error}=await sb.from('comments').select('body,created_at,profiles(name,avatar_url)').eq('post_id',pid).order('created_at');if(error)console.error(error);
-    return(data||[]).map(c=>({name:c.profiles?.name||'Житель',avatar:c.profiles?.avatar_url,text:c.body,date:c.created_at}))},
+  async comments(pid){const {data,error}=await sb.from('comments').select('id,user_id,body,created_at,profiles(name,avatar_url)').eq('post_id',pid).order('created_at');if(error)console.error(error);
+    return(data||[]).map(c=>({id:c.id,mine:!!user&&c.user_id===user.id,name:c.profiles?.name||'Житель',avatar:c.profiles?.avatar_url,text:c.body,date:c.created_at}))},
+  async deleteComment(pid,cid){const {error}=await sb.from('comments').delete().eq('id',cid);if(error)fail(error)},
+  async deleteReport(id){const {data,error}=await sb.from('reports').delete().eq('id',id).select('id');if(error)fail(error);if(!data||!data.length)throw new Error('Заявка не удалена: удалять можно только свои.')},
   async addComment(pid,text){const {error}=await sb.from('comments').insert({post_id:pid,body:text});if(error)fail(error)},
   async lead(kind,payload){const {error}=await sb.from('leads').insert({kind,payload});if(error)fail(error)},
   async rating(city){const {data,error}=await sb.from('profiles').select('id,name,points,avatar_url').eq('city',city).order('points',{ascending:false}).limit(10);if(error)console.error(error);
@@ -155,6 +159,8 @@ const Data={
   async setStatus(id,s){await B.setStatus(id,s);repCache=null},
   comments:pid=>B.comments(pid),
   addComment:(pid,t)=>B.addComment(pid,t),
+  deleteComment:(pid,cid)=>B.deleteComment(pid,cid),
+  async deleteReport(id){await B.deleteReport(id);repCache=null},
   lead:(k,p)=>B.lead(k,p),
   rating:c=>B.rating(c),
 };
