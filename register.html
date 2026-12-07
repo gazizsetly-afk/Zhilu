@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Регистрация — ZHILU</title><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
+<link rel="stylesheet" href="assets/style.css"></head><body data-bare="1">
+<main class="auth">
+  <div class="auth-art"><div data-thermal='{"n":9,"seed":23,"gain":1.1}'></div>
+    <div class="inner"><span class="mono">[ Новый хранитель тепла ]</span>
+      <div><h1 class="h-giant" style="font-size:clamp(60px,9vw,150px)">Стань<br>датчиком</h1>
+      <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><span class="tag"><i></i>+50 баллов за старт</span><span class="tag"><i></i>SOS-оповещения</span><span class="tag"><i></i>Бесплатно</span></div></div>
+      <span class="mono muted">Мы не публикуем ваше имя на карте без согласия</span></div></div>
+  <div class="auth-form">
+    <form id="f" novalidate>
+      <div class="crumbs"><a href="index.html">Главная</a> / Регистрация</div>
+      <h2 class="h2" style="margin-bottom:10px">Регистрация</h2>
+      <p class="muted" style="margin-bottom:30px">Уже с нами? <a href="login.html" class="red">Войти</a></p>
+      <div class="field"><label for="nm">Имя и фамилия</label><input class="input" id="nm" autocomplete="name" required placeholder="Айгерим Сапарова"></div>
+      <div class="field"><label for="em">E-mail</label><input class="input" id="em" type="email" autocomplete="email" required placeholder="aigerim@mail.kz"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label for="ct">Город</label><select class="input" id="ct"></select></div>
+        <div class="field"><label for="rl">Я</label><select class="input" id="rl"><option value="resident">Житель</option><option value="osi">Председатель ОСИ/КСК</option><option value="utility">Сотрудник теплосети</option><option value="akimat">Акимат</option></select></div>
+      </div>
+      <div class="field"><label for="pw">Пароль (мин. 6 символов)</label><div class="pw"><input class="input" id="pw" type="password" autocomplete="new-password" required placeholder="••••••••"><button type="button" onclick="const i=pw;i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'показать':'скрыть'">показать</button></div>
+        <div class="progress" style="height:4px;margin-top:4px"><i id="pwm" style="width:0"></i></div></div>
+      <label class="check"><input type="checkbox" id="ag"> Соглашаюсь с правилами сервиса и обработкой геоданных заявок</label>
+      <div class="err" id="err"></div>
+      <button class="btn btn-red" style="width:100%;justify-content:center">Создать аккаунт <span class="arr">→</span></button>
+    </form>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+if(JYLU.Auth.current())location.replace('profile.html');
+const ct=document.getElementById('ct');Object.keys(JYLU.CITIES).forEach(c=>ct.add(new Option(c,c)));
+const pw=document.getElementById('pw');pw.oninput=()=>{const v=pw.value;let s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/\d/.test(v))s++;if(/[A-ZА-Я]/.test(v)||/\W/.test(v))s++;document.getElementById('pwm').style.width=s*25+'%'};
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
+  const d={name:nm.value,email:em.value,password:pw.value,city:ct.value,role:rl.value};
+  if(d.name.trim().length<2)return err.textContent='Укажите имя.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return err.textContent='Проверьте e-mail.';
+  if(d.password.length<6)return err.textContent='Пароль слишком короткий.';
+  if(!ag.checked)return err.textContent='Нужно согласие с правилами.';
+  try{await JYLU.Auth.register(d);JYLU.toast('Аккаунт создан · +50 баллов');setTimeout(()=>location.href='profile.html',600)}catch(x){err.textContent=x.message}};
+</script>
+</body></html>

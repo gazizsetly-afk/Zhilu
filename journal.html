@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал — ZHILU</title><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<section class="sec" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Главная</a> / Журнал</div>
+    <div class="ed-grid" style="border-color:var(--line)"><div><h1 class="ed-big rv">Жур&shy;нал</h1></div><div style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-color:var(--line)"><span class="ed-script rv red">истории тепла</span><div class="filters" id="cats"></div></div></div>
+  </div>
+</section>
+<section style="padding-bottom:120px"><div class="wrap"><div class="posts" id="posts"></div></div></section>
+<script src="assets/posts.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const cats=['Все',...new Set(POSTS.map(p=>p.cat))];let cur='Все';
+function draw(){document.getElementById('posts').innerHTML=POSTS.filter(p=>cur==='Все'||p.cat===cur).map((p,i)=>`<a class="post rv in" href="article.html?id=${p.id}"><div class="img"><div data-th='${p.seed}'></div><span class="tag" style="position:absolute;left:14px;top:14px;z-index:2;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)">${p.cat}</span></div><div class="meta"><span>${p.date}</span><span>${p.read}</span></div><h3>${p.title}</h3><p class="muted" style="font-size:14.5px;margin-top:8px">${p.lead}</p></a>`).join('');
+  JYLU.$$('[data-th]').forEach(el=>{el.style.position='absolute';el.style.inset='0';el.classList.add('thermal');JYLU.thermal(el,{seed:+el.dataset.th,n:5,still:true,w:120,h:90})})}
+document.getElementById('cats').innerHTML=cats.map(c=>`<button class="chip ${c===cur?'on':''}">${c}</button>`).join('');
+JYLU.$$('#cats .chip').forEach(b=>b.onclick=()=>{JYLU.$$('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.textContent;draw()});
+draw();
+</script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Статья — ZHILU</title><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<section class="phero" style="min-height:62vh;display:flex;align-items:end"><div id="hero"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(0deg,#0a0a0a 5%,rgba(10,10,10,.2));z-index:1"></div>
+  <div class="wrap" style="width:100%"><div class="crumbs"><a href="index.html">Главная</a> / <a href="journal.html">Журнал</a> / <span id="cc"></span></div>
+  <h1 class="h1" id="tt" style="max-width:16ch;font-size:clamp(40px,6vw,92px)"></h1>
+  <div class="mono muted" id="mt" style="margin-top:20px"></div></div></section>
+<section class="sec" style="padding-top:60px"><div class="wrap">
+  <article class="article"><p id="ld" style="font-size:23px;color:#fff;font-weight:500"></p><div id="bd"></div>
+    <div style="display:flex;gap:10px;margin:40px 0;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="like">♥ Полезно</button><button class="btn btn-ghost btn-sm" id="share">↗ Скопировать ссылку</button></div>
+    <h2>Комментарии</h2><div id="cm"></div>
+    <form id="cf" style="margin-top:20px"><textarea class="input" id="ct" placeholder="Ваш комментарий…"></textarea><button class="btn btn-red btn-sm" style="margin-top:10px">Отправить</button></form>
+  </article>
+  <div style="max-width:760px;margin:80px auto 0;border-top:1px solid var(--line);padding-top:30px"><span class="mono muted">Следующая статья</span><a id="nx" class="h2" style="display:block;margin-top:10px"></a></div>
+</div></section>
+<script src="assets/posts.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const J=JYLU,$=J.$,id=new URLSearchParams(location.search).get('id');const i=Math.max(0,POSTS.findIndex(p=>p.id===id)),p=POSTS[i];
+document.title=p.title+' — ZHILU';$('#cc').textContent=p.cat;$('#tt').textContent=p.title;$('#mt').textContent=p.cat+' · '+p.date+' · '+p.read+' чтения';$('#ld').textContent=p.lead;$('#bd').innerHTML=p.body;
+$('#hero').classList.add('thermal');J.thermal($('#hero'),{seed:p.seed,n:6});
+const n=POSTS[(i+1)%POSTS.length];$('#nx').textContent=n.title+' →';$('#nx').href='article.html?id='+n.id;
+const key='zhilu_c_'+p.id;function draw(){const c=J.LS.get(key,[]);$('#cm').innerHTML=c.length?c.map(x=>`<div class="list-row" style="grid-template-columns:44px 1fr"><div class="avatar">${J.initials(x.n)}</div><div><b>${x.n}</b> <span class="mono muted">${J.fmtDate(x.d)}</span><p style="font-size:16px;margin:4px 0 0">${x.t.replace(/</g,'&lt;')}</p></div></div>`).join(''):'<p class="muted" style="font-size:16px">Пока нет комментариев. Будьте первым.</p>'}draw();
+$('#cf').onsubmit=e=>{e.preventDefault();const u=J.Auth.current();if(!u){location.href='login.html?next='+encodeURIComponent('article.html?id='+p.id);return}
+  const t=$('#ct').value.trim();if(!t)return;const c=J.LS.get(key,[]);c.push({n:u.name,t,d:new Date().toISOString()});J.LS.set(key,c);$('#ct').value='';draw();J.toast('Комментарий опубликован')};
+$('#like').onclick=e=>{e.target.textContent='♥ Спасибо!';e.target.style.borderColor='var(--red2)'};
+$('#share').onclick=()=>{navigator.clipboard?.writeText(location.href);J.toast('Ссылка скопирована')};
+</script>
+</body></html>

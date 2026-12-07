@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход — ZHILU</title><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
+<link rel="stylesheet" href="assets/style.css"></head><body data-bare="1">
+<main class="auth">
+  <div class="auth-art"><div data-thermal='{"n":7,"seed":5}'></div>
+    <div class="inner"><span class="mono">[ Вход в аккаунт ]</span>
+      <div><h1 class="h-giant" style="font-size:clamp(60px,9vw,150px)">С воз&shy;вра&shy;ще&shy;нием</h1>
+      <p class="hand" style="font-size:34px;color:var(--sun);margin-top:14px;transform:rotate(-3deg)">город ждёт твоих фото ✳</p></div>
+      <span class="mono muted">Экибастуз · Риддер · Караганда · Астана</span></div></div>
+  <div class="auth-form">
+    <form id="f" novalidate>
+      <div class="crumbs"><a href="index.html">Главная</a> / Вход</div>
+      <h2 class="h2" style="margin-bottom:10px">Войти</h2>
+      <p class="muted" style="margin-bottom:30px">Нет аккаунта? <a href="register.html" class="red">Зарегистрируйтесь</a> — это 30 секунд.</p>
+      <div class="field"><label for="em">E-mail</label><input class="input" id="em" type="email" autocomplete="email" required placeholder="aigerim@mail.kz"></div>
+      <div class="field"><label for="pw">Пароль</label><div class="pw"><input class="input" id="pw" type="password" autocomplete="current-password" required placeholder="••••••••"><button type="button" onclick="const i=pw;i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'показать':'скрыть'">показать</button></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px"><label class="check" style="margin:0"><input type="checkbox" checked> Запомнить меня</label><a href="#" class="muted" style="font-size:13.5px" onclick="event.preventDefault();JYLU.toast('В MVP восстановление пароля пока недоступно')">Забыли пароль?</a></div>
+      <div class="err" id="err"></div>
+      <button class="btn btn-red" style="width:100%;justify-content:center">Войти <span class="arr">→</span></button>
+      <div class="divider">или</div>
+      <button type="button" class="btn btn-ghost" style="width:100%;justify-content:center" id="demo">Войти как демо-пользователь</button>
+    </form>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+const next=new URLSearchParams(location.search).get('next')||'profile.html';
+if(JYLU.Auth.current())location.replace(next);
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
+  const em=document.getElementById('em').value,p=document.getElementById('pw').value;
+  if(!em||!p){err.textContent='Введите почту и пароль.';return}
+  try{await JYLU.Auth.login(em,p);JYLU.toast('Добро пожаловать!');setTimeout(()=>location.href=next,500)}catch(x){err.textContent=x.message}};
+document.getElementById('demo').onclick=async()=>{const A=JYLU.Auth;
+  try{await A.login('demo@zhilu.kz','demo1234')}catch(x){await A.register({name:'Айгерим Демо',email:'demo@zhilu.kz',password:'demo1234',city:'Экибастуз'});A.update({points:340})}
+  location.href=next};
+</script>
+</body></html>
