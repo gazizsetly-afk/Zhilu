@@ -43,6 +43,8 @@ function ruErr(e){const m=(e&&e.message)||String(e);
   if(/already registered|already been registered/i.test(m))return 'Аккаунт с этой почтой уже есть. Войдите.';
   if(/Email not confirmed/i.test(m))return 'Почта не подтверждена — откройте письмо от ZHILU и нажмите ссылку.';
   if(/at least 6|Password should/i.test(m))return 'Пароль слишком короткий (минимум 6 символов).';
+  if(/email rate limit/i.test(m))return 'Почтовый сервер сейчас перегружен (лимит писем в час). Попробуйте позже.';
+  if(/after (\d+) seconds/i.test(m))return 'Письмо уже отправлено. Повторно можно через '+m.match(/after (\d+) seconds/i)[1]+' сек.';
   if(/rate limit|too many/i.test(m))return 'Слишком много попыток. Подождите минуту.';
   if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверьте интернет.';
   if(/invalid.*email|Unable to validate email/i.test(m))return 'Проверьте e-mail.';
@@ -65,6 +67,8 @@ const Local={
   async login(email,password){email=email.trim().toLowerCase();const u=this.users()[email];
     if(!u||u.pass!==await hash(password))throw new Error('Неверная почта или пароль.');LS.set('zhilu_session',email);return this.pub(u)},
   async logout(){localStorage.removeItem('zhilu_session')},
+  async requestReset(){throw new Error('Восстановление по почте работает только при подключённом сервере.')},
+  async setNewPassword(pw){const u=this.users()[user.email];u.pass=await hash(pw);this.save(u)},
   async update(patch){const u=this.users()[user.email];Object.assign(u,patch);this.save(u)},
   addPoints(n){const u=this.users()[user.email];u.points+=n;this.save(u);user.points=u.points},
   async changePassword(old,nw){const u=this.users()[user.email];if(u.pass!==await hash(old))throw new Error('Текущий пароль неверный.');u.pass=await hash(nw);this.save(u)},
@@ -112,6 +116,8 @@ const Remote={
   async login(email,password){const {data,error}=await sb.auth.signInWithPassword({email:email.trim().toLowerCase(),password});if(error)fail(error);
     const u=await this.profile(data.user);if(!u)throw new Error('Профиль не найден. Проверьте, что в Supabase применена схема.');return u},
   async logout(){await sb.auth.signOut()},
+  async requestReset(email){const {error}=await sb.auth.resetPasswordForEmail(email.trim().toLowerCase(),{redirectTo:new URL('reset.html',location.href).href});if(error)fail(error)},
+  async setNewPassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error){if(/different from the old/i.test(error.message))throw new Error('Новый пароль должен отличаться от старого.');fail(error)}},
   async update(patch){const row={};['name','city','bio','notify'].forEach(k=>{if(k in patch)row[k]=patch[k]});if('avatar' in patch)row.avatar_url=patch.avatar;
     const {error}=await sb.from('profiles').update(row).eq('id',user.id);if(error)fail(error)},
   async changePassword(old,nw){const {error:e1}=await sb.auth.signInWithPassword({email:user.email,password:old});if(e1)throw new Error('Текущий пароль неверный.');
@@ -149,6 +155,8 @@ const Auth={
   changePassword:(o,n)=>B.changePassword(o,n),
   async remove(){await B.remove();user=null},
   async uploadAvatar(dataUrl){return B.upload(dataUrl,'avatar')},
+  requestReset:email=>B.requestReset(email),
+  setNewPassword:pw=>B.setNewPassword(pw),
 };
 const Data={
   backend:()=>B.name+(B.offline?' — сервер недоступен':''),
