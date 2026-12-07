@@ -196,6 +196,17 @@ create policy "comments: удалять свои" on public.comments for delete 
 drop policy if exists "leads: отправлять" on public.leads;
 create policy "leads: отправлять" on public.leads for insert to anon, authenticated with check (true);
 
+-- ───────── Права на таблицы для сайта (новые проекты Supabase не выдают их сами) ─────────
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.reports, public.comments to anon, authenticated;
+grant update (name, city, bio, avatar_url, notify) on public.profiles to authenticated;
+grant insert, delete on public.reports to authenticated;
+grant update (status) on public.reports to authenticated;
+grant select, insert on public.votes to authenticated;
+grant insert, delete on public.comments to authenticated;
+grant insert on public.leads to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- ───────── Хранилище фото и аватарок ─────────
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 3145728, array['image/jpeg','image/png','image/webp'])
