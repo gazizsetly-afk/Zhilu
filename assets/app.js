@@ -43,7 +43,7 @@ function ruErr(e){const m=(e&&e.message)||String(e);
   if(/already registered|already been registered/i.test(m))return 'Аккаунт с этой почтой уже есть. Войдите.';
   if(/Email not confirmed/i.test(m))return 'Почта не подтверждена — откройте письмо от ZHILU и нажмите ссылку.';
   if(/at least 6|Password should/i.test(m))return 'Пароль слишком короткий (минимум 6 символов).';
-  if(/email rate limit/i.test(m))return 'Почтовый сервер сейчас перегружен (лимит писем в час). Попробуйте позже.';
+  if(/email rate limit/i.test(m))return 'Сайт исчерпал лимит писем на этот час, письмо не отправлено. Повторные нажатия не помогут — попробуйте примерно через час.';
   if(/after (\d+) seconds/i.test(m))return 'Письмо уже отправлено. Повторно можно через '+m.match(/after (\d+) seconds/i)[1]+' сек.';
   if(/rate limit|too many/i.test(m))return 'Слишком много попыток. Подождите минуту.';
   if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверьте интернет.';
