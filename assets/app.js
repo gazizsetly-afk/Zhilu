@@ -1,9 +1,12 @@
-/* ZHILU — общий код: шапка, подвал, авторизация, данные, тепловизор */
+/* ZHILU — общий код: шапка, подвал, авторизация, данные, тепловизор.
+   Данные: Supabase (если заполнен assets/config.js) или localStorage (демо-режим). */
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const CFG=window.ZHILU_CONFIG||{};
+const REMOTE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
 
-/* ---------- данные ---------- */
+/* ---------- справочники ---------- */
 const CITIES={
  'Экибастуз':[51.729,75.322],'Риддер':[50.344,83.513],'Алматы':[43.238,76.889],'Астана':[51.128,71.430],
  'Караганда':[49.806,73.085],'Павлодар':[52.287,76.967],'Усть-Каменогорск':[49.948,82.628],'Семей':[50.411,80.227],
@@ -22,50 +25,155 @@ function seedReports(){
   let id=1;
   names.forEach(c=>{const n=weight[c]||2;for(let i=0;i<n;i++){const [la,lo]=CITIES[c];
     const d=new Date(2026,10,1+Math.floor(r()*36));
-    out.push({id:'R-'+(1000+id++),city:c,lat:la+(r()-.5)*.07,lng:lo+(r()-.5)*.11,type:tk[Math.floor(r()*tk.length)],
+    out.push({id:'D-'+(1000+id++),city:c,lat:la+(r()-.5)*.07,lng:lo+(r()-.5)*.11,type:tk[Math.floor(r()*tk.length)],
       sev:1+Math.floor(r()*3),status:sk[Math.floor(r()*sk.length)],addr:STREETS[Math.floor(r()*STREETS.length)]+', '+(1+Math.floor(r()*120)),
       date:d.toISOString(),author:'demo',loss:Math.round(8+r()*140),votes:Math.floor(r()*60),demo:true})}});
   return out;
 }
-function allReports(){return [...LS.get('zhilu_reports',[]),...seedReports()]}
-function addReport(rep){const a=LS.get('zhilu_reports',[]);a.unshift(rep);LS.set('zhilu_reports',a)}
 
-/* ---------- авторизация (MVP: localStorage) ---------- */
+/* ---------- утилиты ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.append(s)})}
 async function hash(s){
   if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('zhilu:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return 'x'+h;
 }
-const Auth={
+function dataURLtoBlob(d){const [h,b]=d.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})}
+function ruErr(e){const m=(e&&e.message)||String(e);
+  if(/Invalid login credentials/i.test(m))return 'Неверная почта или пароль.';
+  if(/already registered|already been registered/i.test(m))return 'Аккаунт с этой почтой уже есть. Войдите.';
+  if(/Email not confirmed/i.test(m))return 'Почта не подтверждена — откройте письмо от ZHILU и нажмите ссылку.';
+  if(/at least 6|Password should/i.test(m))return 'Пароль слишком короткий (минимум 6 символов).';
+  if(/rate limit|too many/i.test(m))return 'Слишком много попыток. Подождите минуту.';
+  if(/Failed to fetch|NetworkError/i.test(m))return 'Нет связи с сервером. Проверьте интернет.';
+  if(/invalid.*email|Unable to validate email/i.test(m))return 'Проверьте e-mail.';
+  return m}
+const fail=e=>{throw new Error(ruErr(e))};
+
+let user=null;
+
+/* ================= Локальный режим (localStorage) ================= */
+const Local={
+  name:'локально (демо-режим)',
   users:()=>LS.get('zhilu_users',{}),
-  current(){const e=LS.get('zhilu_session',null);return e?this.users()[e]||null:null},
+  save(u){const all=this.users();all[u.email]=u;LS.set('zhilu_users',all)},
+  pub(u){if(!u)return null;const{pass,...rest}=u;return{...rest,id:u.email}},
+  async init(){const e=LS.get('zhilu_session',null);return this.pub(e?this.users()[e]:null)},
   async register({name,email,password,city,role}){
-    email=email.trim().toLowerCase();const u=this.users();
-    if(u[email])throw new Error('Аккаунт с этой почтой уже есть. Войдите.');
-    u[email]={name:name.trim(),email,city,role:role||'resident',pass:await hash(password),created:new Date().toISOString(),points:50,bio:'',notify:{sms:true,email:true,push:false}};
-    LS.set('zhilu_users',u);LS.set('zhilu_session',email);return u[email];
-  },
-  async login(email,password){
-    email=email.trim().toLowerCase();const u=this.users()[email];
-    if(!u||u.pass!==await hash(password))throw new Error('Неверная почта или пароль.');
-    LS.set('zhilu_session',email);return u;
-  },
-  logout(){localStorage.removeItem('zhilu_session')},
-  update(patch){const e=LS.get('zhilu_session');const u=this.users();Object.assign(u[e],patch);LS.set('zhilu_users',u);return u[e]},
-  remove(){const e=LS.get('zhilu_session');const u=this.users();delete u[e];LS.set('zhilu_users',u);
-    LS.set('zhilu_reports',LS.get('zhilu_reports',[]).filter(r=>r.author!==e));this.logout()}
+    email=email.trim().toLowerCase();if(this.users()[email])throw new Error('Аккаунт с этой почтой уже есть. Войдите.');
+    const u={name:name.trim(),email,city,role:role||'resident',pass:await hash(password),created:new Date().toISOString(),points:50,bio:'',avatar:null,verified:false,notify:{sms:true,email:true,push:false}};
+    this.save(u);LS.set('zhilu_session',email);return{user:this.pub(u)}},
+  async login(email,password){email=email.trim().toLowerCase();const u=this.users()[email];
+    if(!u||u.pass!==await hash(password))throw new Error('Неверная почта или пароль.');LS.set('zhilu_session',email);return this.pub(u)},
+  async logout(){localStorage.removeItem('zhilu_session')},
+  async update(patch){const u=this.users()[user.email];Object.assign(u,patch);this.save(u)},
+  addPoints(n){const u=this.users()[user.email];u.points+=n;this.save(u);user.points=u.points},
+  async changePassword(old,nw){const u=this.users()[user.email];if(u.pass!==await hash(old))throw new Error('Текущий пароль неверный.');u.pass=await hash(nw);this.save(u)},
+  async remove(){const all=this.users();delete all[user.email];LS.set('zhilu_users',all);
+    LS.set('zhilu_reports',LS.get('zhilu_reports',[]).filter(r=>r.author!==user.id));this.logout()},
+  async upload(dataUrl){return dataUrl},
+  async reports(){return LS.get('zhilu_reports',[])},
+  async addReport(rep){rep={...rep,id:'R-'+Date.now().toString().slice(-6),author:user.id,date:new Date().toISOString(),status:'new',votes:0};
+    const a=LS.get('zhilu_reports',[]);
+    try{LS.set('zhilu_reports',[rep,...a])}catch(e){rep.photo=null;LS.set('zhilu_reports',[rep,...a])}
+    this.addPoints(50);return rep},
+  async vote(id){const v=LS.get('zhilu_votes',{});const k=user.id+'|'+id;if(v[k])return 'already';v[k]=1;LS.set('zhilu_votes',v);
+    const a=LS.get('zhilu_reports',[]);const r=a.find(x=>x.id===id);if(r){r.votes++;LS.set('zhilu_reports',a)}this.addPoints(5);return 'ok'},
+  async setStatus(){throw new Error('Смена статуса доступна только при подключённом сервере.')},
+  async comments(pid){return LS.get('zhilu_c_'+pid,[])},
+  async addComment(pid,text){const c=LS.get('zhilu_c_'+pid,[]);c.push({name:user.name,avatar:user.avatar,text,date:new Date().toISOString()});LS.set('zhilu_c_'+pid,c)},
+  async lead(kind,payload){const a=LS.get('zhilu_leads',[]);a.push({kind,payload,date:new Date().toISOString()});LS.set('zhilu_leads',a)},
+  async rating(city){const rr=rng(city.length*97),nm=['Ерлан К.','Дина М.','Арман Т.','Сауле Ж.','Тимур Б.','Алия Н.','Данияр О.','Мадина С.'];
+    const top=nm.map(n=>({n,p:Math.round(200+rr()*1300)}));if(user&&user.city===city)top.push({n:user.name,p:user.points,me:1,avatar:user.avatar});return top.sort((a,b)=>b.p-a.p)}
 };
-function initials(n){return (n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+
+/* ================= Облачный режим (Supabase) ================= */
+let sb=null;
+const mapProfile=(p,email)=>p&&({id:p.id,email,name:p.name,city:p.city,role:p.role,verified:p.verified,bio:p.bio,avatar:p.avatar_url,points:p.points,notify:p.notify,created:p.created_at});
+const mapReport=r=>({id:r.id,city:r.city,lat:r.lat,lng:r.lng,type:r.type,sev:r.sev,status:r.status,addr:r.addr,date:r.created_at,author:r.author,loss:r.loss,votes:r.votes,photo:r.photo_url,comment:r.comment,anon:r.anon});
+const Remote={
+  name:'облако (Supabase)',
+  async init(){
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+    sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+    const {data:{session}}=await sb.auth.getSession();
+    return session?this.profile(session.user):null},
+  async profile(au){const {data,error}=await sb.from('profiles').select('*').eq('id',au.id).maybeSingle();if(error)console.error(error);return mapProfile(data,au.email)},
+  async refresh(){if(user){const u=await this.profile({id:user.id,email:user.email});if(u)user=u}},
+  async register({name,email,password,city,role}){
+    const {data,error}=await sb.auth.signUp({email:email.trim().toLowerCase(),password,
+      options:{data:{name:name.trim(),city,role},emailRedirectTo:new URL('login.html',location.href).href}});
+    if(error)fail(error);
+    if(!data.session){ // включено подтверждение почты
+      if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('Аккаунт с этой почтой уже есть. Войдите.');
+      return{needsConfirm:true}}
+    return{user:await this.profile(data.user)}},
+  async login(email,password){const {data,error}=await sb.auth.signInWithPassword({email:email.trim().toLowerCase(),password});if(error)fail(error);
+    const u=await this.profile(data.user);if(!u)throw new Error('Профиль не найден. Проверьте, что в Supabase применена схема.');return u},
+  async logout(){await sb.auth.signOut()},
+  async update(patch){const row={};['name','city','bio','notify'].forEach(k=>{if(k in patch)row[k]=patch[k]});if('avatar' in patch)row.avatar_url=patch.avatar;
+    const {error}=await sb.from('profiles').update(row).eq('id',user.id);if(error)fail(error)},
+  async changePassword(old,nw){const {error:e1}=await sb.auth.signInWithPassword({email:user.email,password:old});if(e1)throw new Error('Текущий пароль неверный.');
+    const {error}=await sb.auth.updateUser({password:nw});if(error)fail(error)},
+  async remove(){const {error}=await sb.rpc('delete_me');if(error)fail(error);await sb.auth.signOut()},
+  async upload(dataUrl,kind='photo'){const path=`${user.id}/${kind}-${Date.now()}.jpg`;
+    const {error}=await sb.storage.from('media').upload(path,dataURLtoBlob(dataUrl),{contentType:'image/jpeg'});if(error)fail(error);
+    return sb.storage.from('media').getPublicUrl(path).data.publicUrl},
+  async reports(){const {data,error}=await sb.from('reports').select('*').order('created_at',{ascending:false}).limit(2000);if(error){console.error(error);return[]}return data.map(mapReport)},
+  async addReport(rep){let photo_url=null;if(rep.photo){try{photo_url=await this.upload(rep.photo,'report')}catch(e){console.warn('фото не загрузилось',e)}}
+    const {data,error}=await sb.from('reports').insert({city:rep.city,lat:rep.lat,lng:rep.lng,type:rep.type,sev:rep.sev,addr:rep.addr,loss:rep.loss,comment:rep.comment||'',anon:!!rep.anon,photo_url}).select().single();
+    if(error)fail(error);await this.refresh();return mapReport(data)},
+  async vote(id){const {error}=await sb.from('votes').insert({report_id:id});if(error){if(error.code==='23505')return 'already';fail(error)}await this.refresh();return 'ok'},
+  async setStatus(id,status){const {data,error}=await sb.from('reports').update({status}).eq('id',id).select();if(error)fail(error);if(!data||!data.length)throw new Error('Нет прав: нужен проверенный аккаунт теплосети.')},
+  async comments(pid){const {data,error}=await sb.from('comments').select('body,created_at,profiles(name,avatar_url)').eq('post_id',pid).order('created_at');if(error)console.error(error);
+    return(data||[]).map(c=>({name:c.profiles?.name||'Житель',avatar:c.profiles?.avatar_url,text:c.body,date:c.created_at}))},
+  async addComment(pid,text){const {error}=await sb.from('comments').insert({post_id:pid,body:text});if(error)fail(error)},
+  async lead(kind,payload){const {error}=await sb.from('leads').insert({kind,payload});if(error)fail(error)},
+  async rating(city){const {data,error}=await sb.from('profiles').select('id,name,points,avatar_url').eq('city',city).order('points',{ascending:false}).limit(10);if(error)console.error(error);
+    return(data||[]).map(p=>({n:p.name||'Житель',p:p.points,me:user&&p.id===user.id,avatar:p.avatar_url}))}
+};
+
+/* ================= Фасад ================= */
+let B=REMOTE?Remote:Local;
+const ready=(async()=>{try{user=await B.init()}catch(e){console.error('Сервер недоступен, работаем локально',e);B=Local;user=await Local.init();B.offline=true}})();
+let repCache=null;
+const Auth={
+  current:()=>user,
+  async register(d){const r=await B.register(d);if(r.user)user=r.user;return r},
+  async login(e,p){user=await B.login(e,p);return user},
+  async logout(){await B.logout();user=null},
+  async update(patch){await B.update(patch);Object.assign(user,patch)},
+  changePassword:(o,n)=>B.changePassword(o,n),
+  async remove(){await B.remove();user=null},
+  async uploadAvatar(dataUrl){return B.upload(dataUrl,'avatar')},
+};
+const Data={
+  backend:()=>B.name+(B.offline?' — сервер недоступен':''),
+  remote:()=>B===Remote,
+  reports(){return repCache||(repCache=B.reports().then(a=>[...a,...seedReports()]))},
+  async addReport(r){const x=await B.addReport(r);repCache=null;return x},
+  async vote(id){if(String(id).startsWith('D-'))return 'demo';const x=await B.vote(id);repCache=null;return x},
+  async setStatus(id,s){await B.setStatus(id,s);repCache=null},
+  comments:pid=>B.comments(pid),
+  addComment:(pid,t)=>B.addComment(pid,t),
+  lead:(k,p)=>B.lead(k,p),
+  rating:c=>B.rating(c),
+};
+
+/* ---------- уровни ---------- */
+function initials(n){return (n||'?').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?'}
 function level(p){const L=[[0,'Новичок'],[100,'Наблюдатель'],[300,'Хранитель тепла'],[700,'Тепловой разведчик'],[1500,'Легенда степи']];
   let i=0;while(i<L.length-1&&p>=L[i+1][0])i++;const nx=L[i+1];return{name:L[i][1],idx:i,next:nx?nx[0]:null,prev:L[i][0],nextName:nx?nx[1]:null}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- шапка / подвал ---------- */
 const NAV=[['index.html','Главная'],['problem.html','Проблема'],['map.html','Карта'],['how.html','Как работает'],['cities.html','Для городов'],['journal.html','Журнал'],['about.html','О нас']];
-function page(){const p=location.pathname.split('/').pop()||'index.html';return p}
+function page(){return location.pathname.split('/').pop()||'index.html'}
+function avatarStyle(u){return u&&u.avatar?`background-image:url('${esc(u.avatar)}')`:''}
 function renderHeader(){
-  const u=Auth.current(),p=page();
+  const u=user,p=page();
   const nav=NAV.map(([h,t])=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}">${t}</a>`).join('');
   const right=u?`<a href="report.html" class="btn btn-red btn-sm hide-s">+ Сообщить</a>
-    <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}" style="width:30px;height:30px;font-size:12px${u.avatar?`;background-image:url(${u.avatar})`:''}">${initials(u.name)}</div><span class="hide-s">${u.name.split(' ')[0]}</span>
+    <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}" style="width:30px;height:30px;font-size:12px;${avatarStyle(u)}">${esc(initials(u.name))}</div><span class="hide-s">${esc((u.name||'').split(' ')[0])}</span>
      <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a><hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
   const el=document.createElement('div');
@@ -74,10 +182,10 @@ function renderHeader(){
   <nav class="main">${nav}</nav><div class="hdr-r">${right}<button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button></div></div></header>
   <nav class="mnav" id="mnav">${nav}${u?'<a href="profile.html">Профиль</a>':'<a href="login.html">Войти</a><a href="register.html">Регистрация</a>'}</nav>`;
   document.body.prepend(el);
-  $('#tb-count').textContent=allReports().filter(r=>r.status!=='done').length;
+  Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
   $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
   if(u){$('#uchip').onclick=e=>{e.stopPropagation();$('#udd').classList.toggle('open')};document.addEventListener('click',()=>$('#udd')?.classList.remove('open'));
-    $('#logout').onclick=()=>{Auth.logout();toast('Вы вышли из аккаунта');setTimeout(()=>location.href='index.html',600)}}
+    $('#logout').onclick=async()=>{await Auth.logout();toast('Вы вышли из аккаунта');setTimeout(()=>location.href='index.html',600)}}
 }
 function renderFooter(){
   const f=document.createElement('footer');f.className='site';
@@ -87,12 +195,13 @@ function renderFooter(){
    <div><h5>Проект</h5><a href="problem.html">Проблема</a><a href="about.html">Команда</a><a href="journal.html">Журнал</a><a href="about.html#faq">FAQ</a></div>
    <div><h5>Аккаунт</h5><a href="login.html">Вход</a><a href="register.html">Регистрация</a><a href="profile.html">Профиль</a></div>
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
-   <form class="newsletter" onsubmit="event.preventDefault();this.reset();JYLU.toast('Готово! Первая сводка — в понедельник')"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
+   <form class="newsletter" id="nl"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
   </div><div class="foot-word">ZHILU</div>
-  <div class="foot-bot"><span>© 2026 ZHILU · MVP-прототип. Данные на карте частично демонстрационные.</span><span>Сделано в Казахстане ✳ Астана · Экибастуз</span></div></div>`;
+  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><span>Сделано в Казахстане ✳ Астана · Экибастуз</span></div></div>`;
   document.body.append(f);
+  $('#nl').onsubmit=async e=>{e.preventDefault();const em=e.target.querySelector('input').value;
+    try{await Data.lead('newsletter',{email:em});e.target.reset();toast('Готово! Первая сводка — в понедельник')}catch(x){toast(x.message)}};
 }
-
 /* ---------- тепловизор ---------- */
 const PAL=(()=>{const st=[[0,[5,5,8]],[.25,[40,8,60]],[.45,[150,10,40]],[.62,[227,30,11]],[.78,[255,120,20]],[.9,[255,210,63]],[1,[255,250,230]]];
   const p=new Uint8ClampedArray(256*3);for(let i=0;i<256;i++){const t=i/255;let k=0;while(k<st.length-2&&t>st[k+1][0])k++;
@@ -116,27 +225,29 @@ function thermal(el,opt={}){
   let visible=true;new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was)frame()}).observe(el);
   frame();return cv;
 }
-function thermalAll(){$$('[data-thermal]').forEach((el,i)=>{let o={};try{o=el.dataset.thermal?JSON.parse(el.dataset.thermal):{}}catch(e){};el.classList.add('thermal');thermal(el,Object.assign({seed:11+i*7},o))})}
+function thermalAll(root=document){$$('[data-thermal]',root).forEach((el,i)=>{if(el._th)return;el._th=1;let o={};try{o=el.dataset.thermal?JSON.parse(el.dataset.thermal):{}}catch(e){};el.classList.add('thermal');thermal(el,Object.assign({seed:11+i*7},o))})}
 
 /* ---------- мелочи ---------- */
 function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}
-  t.textContent=msg;requestAnimationFrame(()=>t.classList.add('show'));clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
-function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.dataset.d||0)+'ms';io.observe(el)})}
-function counters(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,dur=1400,s=performance.now();
-  const step=n=>{const k=Math.min(1,(n-s)/dur),v=to*(1-Math.pow(1-k,3));el.textContent=(to%1?v.toFixed(1):Math.round(v).toLocaleString('ru-RU'));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{el.textContent=to.toLocaleString('ru-RU')},dur+300);io.unobserve(el)}),{threshold:.4});
-  $$('[data-count]').forEach(el=>io.observe(el))}
-function requireAuth(){if(!Auth.current()){location.href='login.html?next='+encodeURIComponent(page()+location.hash);return false}return true}
+  t.textContent=msg;requestAnimationFrame(()=>t.classList.add('show'));clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{threshold:.12});
+function reveal(root=document){$$('.rv:not(.in)',root).forEach(el=>{if(el._rv)return;el._rv=1;el.style.transitionDelay=(el.dataset.d||0)+'ms';revIO.observe(el)})}
+const cntIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,dur=1400,s=performance.now();
+  const step=n=>{const k=Math.min(1,(n-s)/dur),v=to*(1-Math.pow(1-k,3));el.textContent=(to%1?v.toFixed(1):Math.round(v).toLocaleString('ru-RU'));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);setTimeout(()=>{el.textContent=to.toLocaleString('ru-RU')},dur+300);cntIO.unobserve(el)}),{threshold:.4});
+function counters(root=document){$$('[data-count]',root).forEach(el=>{if(el._c)return;el._c=1;cntIO.observe(el)})}
+async function requireAuth(){await ready;if(!user){location.href='login.html?next='+encodeURIComponent(page()+location.hash);return false}return true}
 function fmtDate(iso){return new Date(iso).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}
+function formData(form){const o={};$$('.field',form).forEach(f=>{const l=f.querySelector('label'),i=f.querySelector('input,select,textarea');if(l&&i)o[l.textContent.trim()]=i.value});return o}
 
 /* аватар: сжать картинку в квадрат 256px */
 function squareImage(src,size=256){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;
   const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=src})}
-/* тепловая аватарка: кадр тепловизора по seed */
 function thermalAvatar(seed){const box=document.createElement('div');const cv=thermal(box,{seed,n:4,still:true,w:96,h:96,pipes:false,gain:1.15});
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,256,256);return c.toDataURL('image/jpeg',.85)}
-function paintAvatar(el,u){el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url(${u.avatar})`:''}
+function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:''}
 
-window.JYLU={squareImage,thermalAvatar,paintAvatar,$,$$,LS,Auth,CITIES,TYPES,STATUS,allReports,addReport,toast,thermal,initials,level,requireAuth,fmtDate,rng};
-document.addEventListener('DOMContentLoaded',()=>{if(!document.body.dataset.bare){renderHeader();renderFooter()}else renderHeader();thermalAll();reveal();counters()});
+window.JYLU={$,$$,LS,Auth,Data,ready,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
+  squareImage,thermalAvatar,paintAvatar,get user(){return user}};
+document.addEventListener('DOMContentLoaded',async()=>{thermalAll();reveal();counters();await ready;renderHeader();if(!document.body.dataset.bare)renderFooter()});
 })();

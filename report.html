@@ -44,45 +44,6 @@
   </div>
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/app.js"></script>
-<script>
-(()=>{const J=JYLU,$=J.$;if(!J.requireAuth())return;const u=J.Auth.current();
-const st={type:'melt',photo:null,lat:null,lng:null,sev:2,loss:30};
-$('#types').innerHTML=Object.entries(J.TYPES).map(([k,v],i)=>`<button class="chip ${i?'':'on'}" data-v="${k}"><span style="color:${v.c}">●</span> ${v.t}</button>`).join('');
-J.$$('#types .chip').forEach(b=>b.onclick=()=>{J.$$('#types .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.type=b.dataset.v});
-
-/* фото: сжимаем до 720px, чтобы влезло в localStorage */
-function load(f){if(!f||!f.type.startsWith('image/'))return J.toast('Нужна картинка');const img=new Image();img.onload=()=>{const k=Math.min(1,720/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);st.photo=c.toDataURL('image/jpeg',.72);$('#dropin').innerHTML=`<img src="${st.photo}"><p class="muted" style="font-size:13px;margin-top:10px">Нажмите, чтобы заменить</p>`};img.src=URL.createObjectURL(f)}
-$('#file').onchange=e=>load(e.target.files[0]);
-const d=$('#drop');['dragover','dragenter'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));d.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
-
-/* шаги */
-function go(n){J.$$('.panel').forEach((p,i)=>p.classList.toggle('on',i===n-1));J.$$('.steps div').forEach((s,i)=>s.classList.toggle('on',i<n));scrollTo({top:0,behavior:'smooth'});if(n===2&&map)setTimeout(()=>map.invalidateSize(),50);if(n===3)analyze()}
-J.$$('[data-back]').forEach(b=>b.onclick=()=>go(+b.dataset.back));
-$('#n1').onclick=()=>go(2);
-
-/* карта выбора точки */
-const sel=$('#city');Object.keys(J.CITIES).forEach(c=>sel.add(new Option(c,c)));sel.value=u.city;
-let map=null,pin=null;
-if(window.L){map=L.map('pmap').setView(J.CITIES[u.city],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-  const put=(ll)=>{st.lat=ll.lat;st.lng=ll.lng;if(pin)pin.setLatLng(ll);else pin=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="heat-pin" style="width:18px;height:18px;background:#ff3b1f"></div>',iconSize:[18,18]})}).addTo(map)};
-  map.on('click',e=>put(e.latlng));sel.onchange=()=>map.flyTo(J.CITIES[sel.value],12);
-  $('#geo').onclick=e=>{e.preventDefault();if(!navigator.geolocation)return J.toast('Геолокация недоступна');navigator.geolocation.getCurrentPosition(p=>{const ll=L.latLng(p.coords.latitude,p.coords.longitude);put(ll);map.flyTo(ll,15)},()=>J.toast('Не удалось определить местоположение'))};
-}
-$('#n2').onclick=()=>{if(!$('#addr').value.trim())return J.toast('Укажите адрес или ориентир');go(3)};
-
-/* «ИИ» — в MVP эвристика по типу и яркости фото */
-function analyze(){$('#send').disabled=true;$('#ai').innerHTML='<div class="mono">Анализируем снимок…</div><div style="overflow:hidden;margin-top:14px"><div class="scan"></div></div>';
-  setTimeout(()=>{const base={melt:.86,steam:.91,burst:.97,cold:.64,ice:.72}[st.type];const conf=Math.round((base-(st.photo?0:.15)+Math.random()*.06)*100);
-    st.sev=st.type==='burst'?3:st.type==='cold'?1:2;st.loss=Math.round({melt:40,steam:65,burst:140,cold:12,ice:25}[st.type]*(.7+Math.random()*.6));
-    $('#ai').innerHTML=`<div class="mono" style="color:var(--sun)">✓ Готово · модель ZHILU-v0.3 (демо)</div>
-     <div class="kpis" style="margin:18px 0 0;grid-template-columns:repeat(3,1fr)"><div class="kpi"><span class="mono muted">Вероятность утечки</span><div class="v">${conf}%</div></div><div class="kpi"><span class="mono muted">Потери, Гкал/сут</span><div class="v">~${st.loss}</div></div><div class="kpi"><span class="mono muted">Риск прорыва</span><div class="v" style="color:${['','#ffd23f','#ff8a1f','#ff1f6a'][st.sev]}">${['','Низкий','Средний','Высокий'][st.sev]}</div></div></div>
-     <p class="muted" style="font-size:14px;margin-top:14px">${st.type==='burst'?'Похоже на аварийный прорыв — заявка уйдёт в теплосеть с пометкой «срочно».':'Заявка попадёт на карту и в очередь теплосети вашего города.'}</p>`;$('#send').disabled=false},1800)}
-
-$('#send').onclick=()=>{const c=sel.value,[la,lo]=J.CITIES[c];
-  const rep={id:'R-'+Date.now().toString().slice(-6),city:c,lat:st.lat??la+(Math.random()-.5)*.02,lng:st.lng??lo+(Math.random()-.5)*.03,type:st.type,sev:st.sev,status:'new',addr:$('#addr').value.trim(),date:new Date().toISOString(),author:u.email,anon:$('#anon').checked,loss:st.loss,votes:0,photo:st.photo,comment:$('#cm').value};
-  try{J.addReport(rep)}catch(e){rep.photo=null;try{J.addReport(rep)}catch(e2){$('#err').textContent='Не хватает места в браузере. Удалите старые заявки.';return}}
-  J.Auth.update({points:J.Auth.current().points+50});J.toast('Заявка '+rep.id+' отправлена · +50 баллов');setTimeout(()=>location.href='map.html?id='+rep.id+'&city='+encodeURIComponent(c),900)};
-})();
-</script>
+<script src="assets/config.js"></script><script src="assets/app.js"></script>
+<script src="assets/pages/report.js"></script>
 </body></html>

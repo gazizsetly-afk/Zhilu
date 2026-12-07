@@ -117,10 +117,6 @@
   </div>
 </section>
 
-<script src="assets/app.js"></script>
-<script>
-{const r=JYLU.allReports();
-  const set=(id,v)=>{document.getElementById(id).dataset.count=v};
-  set('k1',r.length);set('k3',r.filter(x=>x.status==='done').length);set('k4',r.filter(x=>x.status==='done').reduce((s,x)=>s+x.loss,0));}
-</script>
+<script src="assets/config.js"></script><script src="assets/app.js"></script>
+<script src="assets/pages/index.js"></script>
 </body></html>

@@ -15,16 +15,6 @@
   <div style="max-width:760px;margin:80px auto 0;border-top:1px solid var(--line);padding-top:30px"><span class="mono muted">Следующая статья</span><a id="nx" class="h2" style="display:block;margin-top:10px"></a></div>
 </div></section>
 <script src="assets/posts.js"></script>
-<script src="assets/app.js"></script>
-<script>
-const J=JYLU,$=J.$,id=new URLSearchParams(location.search).get('id');const i=Math.max(0,POSTS.findIndex(p=>p.id===id)),p=POSTS[i];
-document.title=p.title+' — ZHILU';$('#cc').textContent=p.cat;$('#tt').textContent=p.title;$('#mt').textContent=p.cat+' · '+p.date+' · '+p.read+' чтения';$('#ld').textContent=p.lead;$('#bd').innerHTML=p.body;
-$('#hero').classList.add('thermal');J.thermal($('#hero'),{seed:p.seed,n:6});
-const n=POSTS[(i+1)%POSTS.length];$('#nx').textContent=n.title+' →';$('#nx').href='article.html?id='+n.id;
-const key='zhilu_c_'+p.id;function draw(){const c=J.LS.get(key,[]);$('#cm').innerHTML=c.length?c.map(x=>`<div class="list-row" style="grid-template-columns:44px 1fr"><div class="avatar">${J.initials(x.n)}</div><div><b>${x.n}</b> <span class="mono muted">${J.fmtDate(x.d)}</span><p style="font-size:16px;margin:4px 0 0">${x.t.replace(/</g,'&lt;')}</p></div></div>`).join(''):'<p class="muted" style="font-size:16px">Пока нет комментариев. Будьте первым.</p>'}draw();
-$('#cf').onsubmit=e=>{e.preventDefault();const u=J.Auth.current();if(!u){location.href='login.html?next='+encodeURIComponent('article.html?id='+p.id);return}
-  const t=$('#ct').value.trim();if(!t)return;const c=J.LS.get(key,[]);c.push({n:u.name,t,d:new Date().toISOString()});J.LS.set(key,c);$('#ct').value='';draw();J.toast('Комментарий опубликован')};
-$('#like').onclick=e=>{e.target.textContent='♥ Спасибо!';e.target.style.borderColor='var(--red2)'};
-$('#share').onclick=()=>{navigator.clipboard?.writeText(location.href);J.toast('Ссылка скопирована')};
-</script>
+<script src="assets/config.js"></script><script src="assets/app.js"></script>
+<script src="assets/pages/article.js"></script>
 </body></html>

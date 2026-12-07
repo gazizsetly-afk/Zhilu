@@ -22,16 +22,6 @@
     </form>
   </div>
 </main>
-<script src="assets/app.js"></script>
-<script>
-const next=new URLSearchParams(location.search).get('next')||'profile.html';
-if(JYLU.Auth.current())location.replace(next);
-document.getElementById('f').onsubmit=async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='';
-  const em=document.getElementById('em').value,p=document.getElementById('pw').value;
-  if(!em||!p){err.textContent='Введите почту и пароль.';return}
-  try{await JYLU.Auth.login(em,p);JYLU.toast('Добро пожаловать!');setTimeout(()=>location.href=next,500)}catch(x){err.textContent=x.message}};
-document.getElementById('demo').onclick=async()=>{const A=JYLU.Auth;
-  try{await A.login('demo@zhilu.kz','demo1234')}catch(x){await A.register({name:'Айгерим Демо',email:'demo@zhilu.kz',password:'demo1234',city:'Экибастуз'});A.update({points:340})}
-  location.href=next};
-</script>
+<script src="assets/config.js"></script><script src="assets/app.js"></script>
+<script src="assets/pages/login.js"></script>
 </body></html>
