@@ -53,6 +53,33 @@ const fail=e=>{throw new Error(ruErr(e))};
 
 let user=null;
 
+/* ---------- настройки сайта из админ-панели ---------- */
+const PALETTES={
+ fire:[[0,[5,5,8]],[.25,[40,8,60]],[.45,[150,10,40]],[.62,[227,30,11]],[.78,[255,120,20]],[.9,[255,210,63]],[1,[255,250,230]]],
+ ice:[[0,[3,6,12]],[.3,[10,30,80]],[.55,[30,90,200]],[.75,[80,180,255]],[.9,[190,235,255]],[1,[255,255,255]]],
+ toxic:[[0,[4,8,4]],[.3,[10,50,20]],[.55,[40,160,40]],[.75,[170,240,40]],[.9,[240,255,120]],[1,[255,255,230]]],
+ violet:[[0,[5,3,10]],[.3,[40,10,90]],[.55,[140,30,200]],[.75,[255,60,170]],[.9,[255,180,220]],[1,[255,245,250]]],
+ mono:[[0,[6,6,6]],[.4,[50,50,50]],[.7,[150,150,150]],[.9,[220,220,220]],[1,[255,255,255]]]};
+function buildPal(st){const p=new Uint8ClampedArray(256*3);for(let i=0;i<256;i++){const t=i/255;let k=0;while(k<st.length-2&&t>st[k+1][0])k++;
+  const [a,ca]=st[k],[b,cb]=st[k+1],f=(t-a)/(b-a);for(let j=0;j<3;j++)p[i*3+j]=ca[j]+(cb[j]-ca[j])*f}return p}
+let PAL=buildPal(PALETTES.fire);
+let site=LS.get('zhilu_site',{})||{}, ads=LS.get('zhilu_ads',[])||[];
+const sitePromise=(async()=>{if(!REMOTE)return;
+  try{const h={apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey},u=CFG.supabaseUrl+'/rest/v1/';
+    const [s,a]=await Promise.all([fetch(u+'site_settings?key=eq.site&select=value',{headers:h}).then(r=>r.ok?r.json():null),
+      fetch(u+'ads?active=eq.true&select=*&order=sort.asc,created_at.desc',{headers:h}).then(r=>r.ok?r.json():null)]);
+    if(s){site=(s[0]&&s[0].value)||{};LS.set('zhilu_site',site)}
+    if(a){ads=a;LS.set('zhilu_ads',ads)}}catch(e){console.warn('настройки сайта не загрузились',e)}})();
+function hexRgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return null;const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]}
+function lighten(h,k){const c=hexRgb(h);return c?'#'+c.map(v=>Math.round(v+(255-v)*k).toString(16).padStart(2,'0')).join(''):h}
+function applyTheme(s=site){const t=s.theme||{},r=document.documentElement.style;
+  const set=(k,v)=>v?r.setProperty(k,v):r.removeProperty(k);
+  set('--red',hexRgb(t.accent)&&t.accent);set('--red2',hexRgb(t.accent)&&lighten(t.accent,.18));
+  set('--ink',hexRgb(t.bg)&&t.bg);set('--paper',hexRgb(t.paper)&&t.paper);
+  set('--logo',t.logo?`url('${String(t.logo).replace(/'/g,'%27')}')`:'');
+  PAL=buildPal(PALETTES[t.palette]||PALETTES.fire)}
+applyTheme();
+
 /* ================= Локальный режим (localStorage) ================= */
 const Local={
   name:'локально (демо-режим)',
@@ -94,7 +121,7 @@ const Local={
 
 /* ================= Облачный режим (Supabase) ================= */
 let sb=null;
-const mapProfile=(p,email)=>p&&({id:p.id,email,name:p.name,city:p.city,role:p.role,verified:p.verified,bio:p.bio,avatar:p.avatar_url,points:p.points,notify:p.notify,created:p.created_at});
+const mapProfile=(p,email)=>p&&({id:p.id,email,name:p.name,city:p.city,role:p.role,verified:p.verified,isAdmin:!!p.is_admin,bio:p.bio,avatar:p.avatar_url,points:p.points,notify:p.notify,created:p.created_at});
 const mapReport=r=>({id:r.id,city:r.city,lat:r.lat,lng:r.lng,type:r.type,sev:r.sev,status:r.status,addr:r.addr,date:r.created_at,author:r.author,loss:r.loss,votes:r.votes,photo:r.photo_url,comment:r.comment,anon:r.anon});
 const Remote={
   name:'облако (Supabase)',
@@ -169,6 +196,28 @@ const Data={
   addComment:(pid,t)=>B.addComment(pid,t),
   deleteComment:(pid,cid)=>B.deleteComment(pid,cid),
   async deleteReport(id){await B.deleteReport(id);repCache=null},
+  ads:placement=>ads.filter(a=>a.placement===placement),
+};
+
+/* ================= Админ-операции (только облако; права проверяет база) ================= */
+function needRemote(){if(B!==Remote||!sb)throw new Error('Админ-панель работает только с подключённым сервером.')}
+async function uploadSite(dataUrl,name){needRemote();const mime=dataUrl.slice(5,dataUrl.indexOf(';')),ext=mime.split('/')[1]||'jpg';
+  const path=`site/${name}-${Date.now()}.${ext==='jpeg'?'jpg':ext}`;
+  const {error}=await sb.storage.from('media').upload(path,dataURLtoBlob(dataUrl),{contentType:mime});if(error)fail(error);
+  return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
+const Admin={
+  async getSite(){needRemote();const {data,error}=await sb.from('site_settings').select('value').eq('key','site').maybeSingle();if(error)fail(error);return (data&&data.value)||{}},
+  async saveSite(v){needRemote();const {error}=await sb.from('site_settings').upsert({key:'site',value:v,updated_at:new Date().toISOString()});if(error)fail(error);site=v;LS.set('zhilu_site',v)},
+  uploadSite,
+  async ads(){needRemote();const {data,error}=await sb.from('ads').select('*').order('placement').order('sort');if(error)fail(error);return data||[]},
+  async saveAd(a){needRemote();const row={placement:a.placement,title:a.title||'',body:a.body||'',image_url:a.image_url||null,link:a.link||null,cta:a.cta||'Подробнее',active:!!a.active,sort:+a.sort||0};
+    const {error}=a.id?await sb.from('ads').update(row).eq('id',a.id):await sb.from('ads').insert(row);if(error)fail(error)},
+  async deleteAd(id){needRemote();const {error}=await sb.from('ads').delete().eq('id',id);if(error)fail(error)},
+  async users(){needRemote();const {data,error}=await sb.rpc('admin_users');if(error)fail(error);return data||[]},
+  async setUser(uid,verified,admin){needRemote();const {error}=await sb.rpc('admin_set_user',{uid,p_verified:verified,p_admin:admin});if(error)fail(error)},
+  async leads(){needRemote();const {data,error}=await sb.from('leads').select('*').order('created_at',{ascending:false}).limit(500);if(error)fail(error);return data||[]},
+  async deleteLead(id){needRemote();const {error}=await sb.from('leads').delete().eq('id',id);if(error)fail(error)},
+  async reports(){needRemote();repCache=null;return (await B.reports())},
   lead:(k,p)=>B.lead(k,p),
   rating:c=>B.rating(c),
 };
@@ -185,10 +234,11 @@ function page(){return location.pathname.split('/').pop()||'index.html'}
 function avatarStyle(u){return u&&u.avatar?`background-image:url('${esc(u.avatar)}')`:''}
 function renderHeader(){
   const u=user,p=page();
-  const nav=NAV.map(([h,t])=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}">${t}</a>`).join('');
+  const hiddenNav=(site.nav&&site.nav.hidden)||[];
+  const nav=NAV.filter(([h])=>!hiddenNav.includes(h)).map(([h,t])=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}">${esc((site.nav&&site.nav.labels&&site.nav.labels[h])||t)}</a>`).join('');
   const right=u?`<a href="report.html" class="btn btn-red btn-sm hide-s">+ Сообщить</a>
     <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}" style="width:30px;height:30px;font-size:12px;${avatarStyle(u)}">${esc(initials(u.name))}</div><span class="hide-s">${esc((u.name||'').split(' ')[0])}</span>
-     <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a><hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
+     <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a>${u.isAdmin?'<a href="zh-control.html">⛭ Админ-панель</a>':''}<hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
   const el=document.createElement('div');
   el.innerHTML=`<div class="topbar"><div class="wrap"><span class="live">Сезон 2026–27 · <b id="tb-count">—</b>&nbsp;активных утечек</span><span class="hide-s">Сейчас в Экибастузе −27°C · ветер 9 м/с</span><span class="hide-s">KZ / RU</span></div></div>
@@ -196,10 +246,32 @@ function renderHeader(){
   <nav class="main">${nav}</nav><div class="hdr-r">${right}<button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button></div></div></header>
   <nav class="mnav" id="mnav">${nav}${u?'<a href="profile.html">Профиль</a>':'<a href="login.html">Войти</a><a href="register.html">Регистрация</a>'}</nav>`;
   document.body.prepend(el);
+  const an=site.announce||{};
+  if(an.on&&an.text){const b=document.createElement('a');b.className='announce';b.href=an.link||'#';if(!an.link)b.onclick=e=>e.preventDefault();
+    if(hexRgb(an.color))b.style.background=an.color;b.textContent=an.text;el.prepend(b)}
+  const top=Data.ads('top')[0];
+  if(top&&!sessionStorage.getItem('zhilu_ad_closed_'+top.id)){const d=document.createElement('div');d.className='ad-top';d.innerHTML=adHTML(top,'top')+`<button class="ad-x" aria-label="Закрыть рекламу">×</button>`;
+    el.append(d);d.querySelector('.ad-x').onclick=()=>{sessionStorage.setItem('zhilu_ad_closed_'+top.id,1);d.remove()}}
   Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
   $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
   if(u){$('#uchip').onclick=e=>{e.stopPropagation();$('#udd').classList.toggle('open')};document.addEventListener('click',()=>$('#udd')?.classList.remove('open'));
     $('#logout').onclick=async()=>{await Auth.logout();toast('Вы вышли из аккаунта');setTimeout(()=>location.href='index.html',600)}}
+}
+/* ---------- реклама и контент из админки ---------- */
+const safeUrl=u=>/^(https?:\/\/|mailto:|tel:|[a-z0-9-]+\.html)/i.test(u||'')?u:'';
+function adHTML(a,variant){const link=safeUrl(a.link),img=safeUrl(a.image_url);
+  return `<div class="ad ad-${variant}">${img?`<div class="ad-img" style="background-image:url('${esc(img)}')"></div>`:''}<div class="ad-txt"><span class="ad-lbl">Реклама</span>${a.title?`<b>${esc(a.title)}</b>`:''}${a.body?`<p>${esc(a.body)}</p>`:''}</div>${link?`<a class="btn btn-red btn-sm" href="${esc(link)}" target="_blank" rel="noopener sponsored">${esc(a.cta||'Подробнее')} →</a>`:''}</div>`}
+function renderAdSlots(){$$('[data-ads]').forEach(box=>{const list=Data.ads(box.dataset.ads);box.innerHTML=list.map(a=>adHTML(a,box.dataset.ads)).join('');box.style.display=list.length?'':'none'})}
+function applyContent(){
+  const tx=site.text||{};
+  $$('[data-k]').forEach(el=>{if(el._def===undefined)el._def=el.innerHTML;const v=tx[el.dataset.k];el.innerHTML=(v!=null&&String(v).trim()!=='')?esc(v).replace(/\n/g,'<br>'):el._def});
+  const home=$('#home');
+  if(home){const H=site.home||{},order=H.order||[],hidden=H.hidden||[],secs=$$(':scope > [data-sec]',home),orig=secs.slice();
+    secs.sort((a,b)=>{const ia=order.indexOf(a.dataset.sec),ib=order.indexOf(b.dataset.sec);return(ia<0?100+orig.indexOf(a):ia)-(ib<0?100+orig.indexOf(b):ib)})
+      .forEach(s=>{home.append(s);s.style.display=hidden.includes(s.dataset.sec)?'none':''});
+    const bg=$('#hero-bg'),img=safeUrl(H.heroImage);
+    if(bg){bg.style.background=img?`#000 url('${esc(img)}') center/cover no-repeat`:'';const cv=bg.querySelector('canvas');if(cv)cv.style.display=img?'none':''}}
+  renderAdSlots();
 }
 function renderFooter(){
   const f=document.createElement('footer');f.className='site';
@@ -217,9 +289,6 @@ function renderFooter(){
     try{await Data.lead('newsletter',{email:em});e.target.reset();toast('Готово! Первая сводка — в понедельник')}catch(x){toast(x.message)}};
 }
 /* ---------- тепловизор ---------- */
-const PAL=(()=>{const st=[[0,[5,5,8]],[.25,[40,8,60]],[.45,[150,10,40]],[.62,[227,30,11]],[.78,[255,120,20]],[.9,[255,210,63]],[1,[255,250,230]]];
-  const p=new Uint8ClampedArray(256*3);for(let i=0;i<256;i++){const t=i/255;let k=0;while(k<st.length-2&&t>st[k+1][0])k++;
-  const [a,ca]=st[k],[b,cb]=st[k+1],f=(t-a)/(b-a);for(let j=0;j<3;j++)p[i*3+j]=ca[j]+(cb[j]-ca[j])*f}return p})();
 function thermal(el,opt={}){
   const cv=document.createElement('canvas');el.appendChild(cv);
   const W=opt.w||200,H=opt.h||120;cv.width=W;cv.height=H;const ctx=cv.getContext('2d');const img=ctx.createImageData(W,H);
@@ -261,7 +330,11 @@ function thermalAvatar(seed){const box=document.createElement('div');const cv=th
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,256,256);return c.toDataURL('image/jpeg',.85)}
 function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:''}
 
-window.JYLU={$,$$,LS,Auth,Data,ready,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
+window.JYLU={$,$$,LS,Auth,Data,Admin,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
   squareImage,thermalAvatar,paintAvatar,get user(){return user}};
-document.addEventListener('DOMContentLoaded',async()=>{thermalAll();reveal();counters();await ready;renderHeader();if(!document.body.dataset.bare)renderFooter()});
+document.addEventListener('DOMContentLoaded',async()=>{applyContent();thermalAll();applyContent();reveal();counters();
+  const first=JSON.stringify([site,ads]);
+  await Promise.all([ready,Promise.race([sitePromise,new Promise(r=>setTimeout(r,2500))])]);
+  renderHeader();if(!document.body.dataset.bare)renderFooter();
+  await sitePromise;if(JSON.stringify([site,ads])!==first){applyTheme();applyContent()}});
 })();
