@@ -332,11 +332,19 @@ function renderFooter(){
     try{await Data.lead('newsletter',{email:em});e.target.reset();toast('Готово! Первая сводка — в понедельник')}catch(x){toast(x.message)}};
 }
 /* ---------- тепловизор ---------- */
+/* анимации: уважаем «Уменьшить движение», но ?motion=on включает их принудительно (запоминается), ?motion=off — сброс */
+(()=>{const q=new URLSearchParams(location.search).get('motion');try{if(q==='on')localStorage.setItem('zhilu_motion','on');if(q==='off')localStorage.removeItem('zhilu_motion');
+  if(localStorage.getItem('zhilu_motion')==='on')document.documentElement.classList.add('force-motion')}catch(e){}})();
+const NO_MOTION=()=>matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('force-motion');
+const PTR={x:-1,y:-1,on:false,down:false};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){PTR.x=e.clientX;PTR.y=e.clientY;PTR.on=true}},{passive:true});
+addEventListener('pointerdown',()=>{PTR.down=true});addEventListener('pointerup',()=>{PTR.down=false});
+document.addEventListener('mouseleave',()=>{PTR.on=false});
 function thermal(el,opt={}){
   const cv=document.createElement('canvas');el.appendChild(cv);
   const W=opt.w||200,H=opt.h||120;cv.width=W;cv.height=H;const ctx=cv.getContext('2d');const img=ctx.createImageData(W,H);
   const r=rng(opt.seed||7);const blobs=Array.from({length:opt.n||7},()=>({x:r()*W,y:r()*H,rad:(.12+r()*.28)*W,a:.5+r()*.6,vx:(r()-.5)*.25,vy:(r()-.5)*.18,ph:r()*6}));
-  const pipes=opt.pipes!==false;const buf=new Float32Array(W*H);let t=0;
+  const pipes=opt.pipes!==false;const buf=new Float32Array(W*H);let t=0;const hp={x:W/2,y:H/2,a:0};
   function frame(){t+=.016;buf.fill(opt.base||.08);
     if(pipes){for(let y=0;y<H;y++){const row=y*W;for(let x=0;x<W;x++){
       const d1=Math.abs(y-H*.72-Math.sin(x*.03+1)*4),d2=Math.abs(x-W*.38-Math.sin(y*.05)*3),d3=Math.abs(y-H*.3);
@@ -344,10 +352,16 @@ function thermal(el,opt={}){
     for(const b of blobs){b.x+=b.vx;b.y+=b.vy;if(b.x<0||b.x>W)b.vx*=-1;if(b.y<0||b.y>H)b.vy*=-1;
       const R=b.rad*(1+.08*Math.sin(t*1.3+b.ph)),R2=R*R,x0=Math.max(0,b.x-R|0),x1=Math.min(W,b.x+R|0),y0=Math.max(0,b.y-R|0),y1=Math.min(H,b.y+R|0);
       for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const dx=x-b.x,dy=y-b.y,d=(dx*dx+dy*dy)/R2;if(d<1)buf[y*W+x]+=b.a*(1-d)*(1-d)}}
+    /* курсор — источник тепла: пятно плавно следует за мышью и тает, когда мышь уходит */
+    if(!opt.still){const rc=el.getBoundingClientRect(),inside=PTR.on&&PTR.x>=rc.left&&PTR.x<=rc.right&&PTR.y>=rc.top&&PTR.y<=rc.bottom;
+      if(inside){const tx=(PTR.x-rc.left)/rc.width*W,ty=(PTR.y-rc.top)/rc.height*H;hp.x+=(tx-hp.x)*.18;hp.y+=(ty-hp.y)*.18}
+      hp.a+=((inside?(PTR.down?1.25:.85):0)-hp.a)*.06;
+      if(hp.a>.01){const R=W*(PTR.down?.2:.15),R2=R*R,x0=Math.max(0,hp.x-R|0),x1=Math.min(W,hp.x+R|0),y0=Math.max(0,hp.y-R|0),y1=Math.min(H,hp.y+R|0);
+        for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const dx=x-hp.x,dy=y-hp.y,d=(dx*dx+dy*dy)/R2;if(d<1)buf[y*W+x]+=hp.a*(1-d)*(1-d)}}}
     for(let i=0;i<W*H;i++){let v=buf[i]+(Math.random()-.5)*.03;v=Math.max(0,Math.min(1,v*(opt.gain||1)));const c=(v*255)|0;
       img.data[i*4]=PAL[c*3];img.data[i*4+1]=PAL[c*3+1];img.data[i*4+2]=PAL[c*3+2];img.data[i*4+3]=255}
     ctx.putImageData(img,0,0);
-    if(!opt.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&visible)requestAnimationFrame(frame)}
+    if(!opt.still&&!NO_MOTION()&&visible)requestAnimationFrame(frame)}
   let visible=true;new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was)frame()}).observe(el);
   frame();return cv;
 }

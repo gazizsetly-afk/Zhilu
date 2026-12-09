@@ -336,9 +336,11 @@ footer.site{border-top:1px solid var(--line);padding:80px 0 30px;background:#070
   .circle{width:96px;height:96px}
   .col{min-height:240px}
 }
+/* «Уменьшить движение» в системе — анимации выключены. Ссылка с ?motion=on включает их для этого браузера */
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
+  html:not(.force-motion) *{animation:none!important;transition:none!important}
+  html:not(.force-motion) .rv{opacity:1;transform:none}
+  html:not(.force-motion)::view-transition-old(root),html:not(.force-motion)::view-transition-new(root){animation:none!important}
 }
 .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.78) contrast(1.1) saturate(.35)}
 
@@ -395,3 +397,76 @@ footer.site{border-top:1px solid var(--line);padding:80px 0 30px;background:#070
 
 .topbar .wrap>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1200px){#tb-fx{display:none}}
+
+/* =================== ЖИВОЙ САЙТ: анимации =================== */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+
+/* переходы между страницами (Chrome, Edge, Safari 18+) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .6s var(--ease) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-24px) scale(.985);filter:blur(6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(36px);clip-path:inset(18% 0 0 0)}}
+@supports not (view-transition-name:none){body{animation:page-in .6s var(--ease) both}}
+@keyframes page-in{from{opacity:0;transform:translateY(16px)}}
+
+/* шапка выезжает и прячется при прокрутке вниз */
+header.site{transition:transform .45s var(--ease),background .3s;animation:hdr-in .7s var(--ease) backwards}
+header.site.hdr-hide{transform:translateY(-100%)}
+.topbar{animation:fade-in .8s ease both}
+@keyframes hdr-in{from{transform:translateY(-100%);opacity:0}}
+@keyframes fade-in{from{opacity:0}}
+nav.main a{transition:background .25s,color .25s,transform .25s var(--ease)}
+
+/* заголовок главной: строки поднимаются по очереди */
+.hero-title>span{display:inline-block;animation:line-up 1s var(--ease) both}
+.hero-title>span:nth-of-type(2){animation-delay:.1s}.hero-title>span:nth-of-type(3){animation-delay:.2s}.hero-title>span:nth-of-type(4){animation-delay:.3s}
+@keyframes line-up{from{opacity:0;transform:translateY(60%) rotate(2deg);filter:blur(8px)}}
+.hero .wrap,#hero-bg{will-change:transform}
+
+/* появление блоков при прокрутке */
+.mv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .75s var(--ease) var(--mvd,0ms),transform .75s var(--ease) var(--mvd,0ms)}
+.mv.in{opacity:1;transform:none}
+
+/* полоса прогресса прокрутки */
+.scroll-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:1001;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--ember),var(--sun));box-shadow:0 0 12px rgba(255,90,31,.7);pointer-events:none}
+
+/* волна от клика */
+.btn,.chip,.tabs button,.adm-side button,nav.main a,.circle,.mnav a{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* блеск, пробегающий по кнопке при наведении */
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .7s var(--ease);pointer-events:none}
+.btn:hover::after{left:130%}
+.btn{transition:transform .35s var(--ease),background .2s,box-shadow .3s}
+
+/* тепловой курсор */
+.heat-cursor,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;opacity:0;transition:opacity .3s}
+.has-cursor .heat-cursor,.has-cursor .cur-ring{opacity:1}
+.heat-cursor{width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,rgba(255,120,40,.16) 0%,rgba(227,18,11,.08) 35%,transparent 68%);mix-blend-mode:screen}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px}
+.cur-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,140,80,.85);transition:transform .35s var(--ease),background .3s,border-color .3s}
+.cur-ring.hov::before{transform:scale(1.9);background:rgba(255,59,31,.12);border-color:var(--red2)}
+.cur-ring.down::before{transform:scale(.7);background:rgba(255,59,31,.35)}
+.cur-ring.txt::before{transform:scale(.5)}
+.sec-paper .cur-ring::before{border-color:rgba(227,18,11,.8)}
+
+/* наклон карточек и блик */
+.tilt{position:relative;transform-style:preserve-3d;transition:transform .55s var(--ease),border-color .3s,box-shadow .3s}
+.tilt.tilting{transition:transform .12s linear,border-color .3s,box-shadow .3s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,170,110,.22),transparent 55%)}
+.tilt.tilting::before{opacity:1}
+.member .ph.tilt,.post .img.tilt{overflow:hidden}
+
+/* мелкая жизнь */
+.logo-mark{transition:transform .8s var(--ease)}
+.logo:hover .logo-mark{transform:rotate(180deg) scale(1.1)}
+.tag i,.topbar .live::before{animation:pulse 1.6s infinite}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .25s var(--ease)}
+.chip:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.input{transition:border-color .2s,background .2s,box-shadow .3s}
+.input:focus{box-shadow:0 0 0 4px rgba(255,59,31,.15)}
+.wx .t{transition:transform .4s var(--ease)}
+.wx:hover .t{transform:scale(1.08)}
+@media (hover:none){.heat-cursor,.cur-ring{display:none}}
