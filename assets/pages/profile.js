@@ -57,7 +57,24 @@ $('#pf').onsubmit=async e=>{e.preventDefault();const er=$('#perr');er.textConten
   try{await A.changePassword($('#p-old').value,$('#p-new').value);e.target.reset();J.toast('Пароль обновлён')}catch(x){er.textContent=x.message}};
 const out=async()=>{await A.logout();location.href='index.html'};$('#lo2').onclick=out;$('#lo3').onclick=out;
 $('#del').onclick=async()=>{if(!confirm('Удалить аккаунт и все ваши заявки? Это нельзя отменить.'))return;try{await A.remove();location.href='index.html'}catch(x){J.toast(x.message)}};
-$('#sos').onclick=async()=>{try{await J.Data.lead('sos',{city:u.city,name:u.name});J.toast('SOS отправлен: теплосеть и ОСИ получили сигнал')}catch(x){J.toast(x.message)}};
+/* Telegram */
+const tgBtn=$('#tg-link');
+if(tgBtn){if(!(window.ZHILU_CONFIG||{}).telegramBot){tgBtn.textContent='Бот скоро появится';tgBtn.disabled=true}
+  tgBtn.onclick=async()=>{try{const url=await A.telegramLink();window.open(url,'_blank','noopener');J.toast('Откройте Telegram и нажмите «Start»')}catch(x){J.toast(x.message)}}}
+/* SOS: экстренные номера + заявка «нет отопления в доме» на карте + готовая жалоба в акимат */
+$('#sos').onclick=()=>{const m=J.modal(`<div style="display:flex;justify-content:space-between;gap:12px"><h3 class="h3">Пропало отопление</h3><button class="btn btn-ghost btn-sm" data-close>✕</button></div>
+  <p class="muted" style="font-size:14px;margin-top:6px">Если есть угроза жизни (дети, пожилые, прорыв горячей воды) — сразу звоните:</p>
+  <div class="share-row" style="margin:12px 0 18px">${J.EMERGENCY.map(([n,t])=>`<a class="btn ${n==='112'?'btn-red':'btn-ghost'} btn-sm" href="tel:${n}">📞 ${n} · ${t}</a>`).join('')}</div>
+  <form id="sos-f"><div class="field"><label>Адрес дома</label><input class="input" id="sos-a" required placeholder="ул. Абая, 45"></div>
+  <div class="field" style="max-width:260px"><label>Температура в квартире, °C</label><input class="input" id="sos-t" type="number" step="0.5" min="-30" max="40" required placeholder="12"></div>
+  <p class="muted" style="font-size:13px;margin-bottom:12px">Мы поставим ваш дом на карту как «Холодно в квартире» (риск высокий), соседи смогут подтвердить, а вы — сразу отправить жалобу в 109 или eOtinish.</p>
+  <button class="btn btn-red">Поставить дом на карту и подать жалобу</button></form>`);
+  m.el.querySelector('#sos-f').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+    const [la,lo]=J.CITIES[u.city]||J.CITIES['Астана'],t=+m.el.querySelector('#sos-t').value;
+    try{const rep=await J.Data.addReport({city:J.CITIES[u.city]?u.city:'Астана',lat:la+(Math.random()-.5)*.02,lng:lo+(Math.random()-.5)*.03,type:'apt',sev:t<14?3:2,addr:m.el.querySelector('#sos-a').value.trim(),loss:8,comment:'SOS: отопление пропало',roomTemp:t});
+      J.Data.lead('sos',{city:u.city,addr:rep.addr,temp:t,report:rep.id}).catch(()=>{});
+      m.close();J.toast('Дом на карте · +50 баллов');J.openReportActions(rep,{title:'Теперь отправьте жалобу — так её обязаны рассмотреть'})}
+    catch(x){J.toast(x.message);b.disabled=false}}};
 
 /* табы */
 function show(t){J.$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));J.$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t))}

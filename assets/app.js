@@ -14,7 +14,16 @@ const CITIES={
  'Петропавловск':[54.866,69.135],'Уральск':[51.233,51.367],'Кокшетау':[53.283,69.383]};
 const TYPES={
  melt:{t:'Проталина на снегу',c:'#ff3b1f'},steam:{t:'Пар из грунта / люка',c:'#ff8a1f'},
- burst:{t:'Прорыв трубы',c:'#ff1f6a'},cold:{t:'Холодные батареи',c:'#4d7cff'},ice:{t:'Наледь у теплотрассы',c:'#9fd3ff'}};
+ burst:{t:'Прорыв трубы',c:'#ff1f6a'},cold:{t:'Холодные батареи',c:'#4d7cff'},ice:{t:'Наледь у теплотрассы',c:'#9fd3ff'},
+ apt:{t:'Холодно в квартире',c:'#b07cff'}};
+/* куда жаловаться официально: работает по всему Казахстану */
+const OFFICIAL={
+ eotinish:{t:'eOtinish',d:'Официальное обращение в госорган онлайн (вход через ЭЦП или eGov mobile)',url:'https://eotinish.kz/'},
+ '109':{t:'Служба 109',d:'Единый контакт-центр акимата вашего города — звонок бесплатный',tel:'109'},
+ akimat:{t:'Акимат',d:'Приёмная или сайт акимата города',url:'https://www.gov.kz/'},
+ utility:{t:'Теплосеть',d:'Аварийно-диспетчерская служба вашей теплосети',tel:''},
+ other:{t:'Другое',d:'Соцсети акимата, депутат маслихата, местные СМИ'}};
+const EMERGENCY=[['112','Единая служба спасения'],['109','Контакт-центр акимата'],['101','Пожарная служба'],['104','Газовая служба']];
 const STATUS={new:{t:'Новая',k:'st-new'},work:{t:'В работе',k:'st-work'},done:{t:'Устранено',k:'st-done'}};
 const STREETS=['ул. Ленина','пр. Абая','ул. Кунаева','ул. Сатпаева','мкр. Восток-2','ул. Торайгырова','пр. Независимости','ул. Мира','ул. Ауэзова','мкр. Строитель','ул. Гагарина','ул. Бухар-жырау','пр. Назарбаева','ул. Жамбыла','мкр. Юго-Восток'];
 
@@ -115,6 +124,10 @@ const Local={
   async comments(pid){return LS.get('zhilu_c_'+pid,[]).map(c=>({...c,mine:!!user&&c.author===user.id}))},
   async addComment(pid,text){const c=LS.get('zhilu_c_'+pid,[]);c.push({id:'c'+Date.now(),mine:true,author:user.id,name:user.name,avatar:user.avatar,text,date:new Date().toISOString()});LS.set('zhilu_c_'+pid,c)},
   async lead(kind,payload){const a=LS.get('zhilu_leads',[]);a.push({kind,payload,date:new Date().toISOString()});LS.set('zhilu_leads',a)},
+  async notifications(){return LS.get('zhilu_notif_'+(user&&user.id),[])},
+  async markRead(){const k='zhilu_notif_'+(user&&user.id);LS.set(k,LS.get(k,[]).map(n=>({...n,read:true})))},
+  async forward(id,channel){const m=LS.get('zhilu_fwd',{});const a=m[id]||[];if(a.includes(channel))return 'already';a.push(channel);m[id]=a;LS.set('zhilu_fwd',m);return 'ok'},
+  async forwards(){return LS.get('zhilu_fwd',{})},
   async rating(city){const rr=rng(city.length*97),nm=['Ерлан К.','Дина М.','Арман Т.','Сауле Ж.','Тимур Б.','Алия Н.','Данияр О.','Мадина С.'];
     const top=nm.map(n=>({n,p:Math.round(200+rr()*1300)}));if(user&&user.city===city)top.push({n:user.name,p:user.points,me:1,avatar:user.avatar});return top.sort((a,b)=>b.p-a.p)}
 };
@@ -122,7 +135,7 @@ const Local={
 /* ================= Облачный режим (Supabase) ================= */
 let sb=null;
 const mapProfile=(p,email)=>p&&({id:p.id,email,name:p.name,city:p.city,role:p.role,verified:p.verified,isAdmin:!!p.is_admin,bio:p.bio,avatar:p.avatar_url,points:p.points,notify:p.notify,created:p.created_at});
-const mapReport=r=>({id:r.id,city:r.city,lat:r.lat,lng:r.lng,type:r.type,sev:r.sev,status:r.status,addr:r.addr,date:r.created_at,author:r.author,loss:r.loss,votes:r.votes,photo:r.photo_url,comment:r.comment,anon:r.anon});
+const mapReport=r=>({id:r.id,city:r.city,lat:r.lat,lng:r.lng,type:r.type,sev:r.sev,status:r.status,addr:r.addr,date:r.created_at,author:r.author,loss:r.loss,votes:r.votes,photo:r.photo_url,comment:r.comment,anon:r.anon,roomTemp:r.room_temp??null});
 const Remote={
   name:'облако (Supabase)',
   async init(){
@@ -155,8 +168,17 @@ const Remote={
     return sb.storage.from('media').getPublicUrl(path).data.publicUrl},
   async reports(){const {data,error}=await sb.from('reports').select('*').order('created_at',{ascending:false}).limit(2000);if(error){console.error(error);return[]}return data.map(mapReport)},
   async addReport(rep){let photo_url=null;if(rep.photo){try{photo_url=await this.upload(rep.photo,'report')}catch(e){console.warn('фото не загрузилось',e)}}
-    const {data,error}=await sb.from('reports').insert({city:rep.city,lat:rep.lat,lng:rep.lng,type:rep.type,sev:rep.sev,addr:rep.addr,loss:rep.loss,comment:rep.comment||'',anon:!!rep.anon,photo_url}).select().single();
-    if(error)fail(error);await this.refresh();return mapReport(data)},
+    const row={city:rep.city,lat:rep.lat,lng:rep.lng,type:rep.type,sev:rep.sev,addr:rep.addr,loss:rep.loss,comment:rep.comment||'',anon:!!rep.anon,photo_url};
+    if(rep.roomTemp!=null&&rep.roomTemp!=='')row.room_temp=+rep.roomTemp;
+    const {data,error}=await sb.from('reports').insert(row).select().single();
+    if(error){if(/reports_type_check|room_temp/.test(error.message||''))throw new Error('Этот тип заявки ещё не включён на сервере. Администратору нужно применить supabase/v3.sql.');fail(error)}
+    await this.refresh();return mapReport(data)},
+  /* уведомления (колокольчик) */
+  async notifications(){const {data,error}=await sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);if(error)return null;return data},
+  async markRead(){const {error}=await sb.from('notifications').update({read:true}).eq('read',false);if(error)console.warn(error)},
+  /* передача заявки в органы */
+  async forward(id,channel){const {error}=await sb.from('report_events').insert({report_id:id,channel});if(error){if(error.code==='23505')return 'already';fail(error)}return 'ok'},
+  async forwards(){const {data,error}=await sb.from('report_events').select('report_id,channel');if(error)return {};const m={};(data||[]).forEach(e=>{(m[e.report_id]??=[]).push(e.channel)});return m},
   async vote(id){const {error}=await sb.from('votes').insert({report_id:id});if(error){if(error.code==='23505')return 'already';fail(error)}await this.refresh();return 'ok'},
   async setStatus(id,status){const {data,error}=await sb.from('reports').update({status}).eq('id',id).select();if(error)fail(error);if(!data||!data.length)throw new Error('Нет прав: нужен проверенный аккаунт теплосети.')},
   async comments(pid){const {data,error}=await sb.from('comments').select('id,user_id,body,created_at,profiles(name,avatar_url)').eq('post_id',pid).order('created_at');if(error)console.error(error);
@@ -182,6 +204,12 @@ const Auth={
   changePassword:(o,n)=>B.changePassword(o,n),
   async remove(){await B.remove();user=null},
   async uploadAvatar(dataUrl){return B.upload(dataUrl,'avatar')},
+  /* Telegram: одноразовый код привязки → ссылка t.me/<бот>?start=<код> */
+  async telegramLink(){const bot=(CFG.telegramBot||'').replace(/^@/,'');if(!bot)throw new Error('Telegram-бот ещё не запущен — скоро появится.');
+    if(B!==Remote)throw new Error('Telegram работает только с подключённым сервером.');
+    const code=[...crypto.getRandomValues(new Uint8Array(9))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+    const {error}=await sb.from('profiles').update({tg_link_code:code}).eq('id',user.id);if(error)fail(error);
+    return 'https://t.me/'+bot+'?start='+code},
   requestReset:email=>B.requestReset(email),
   setNewPassword:pw=>B.setNewPassword(pw),
 };
@@ -237,6 +265,11 @@ const Data={
   async deleteReport(id){await B.deleteReport(id);repCache=null},
   ads:placement=>ads.filter(a=>a.placement===placement),
   lead:(k,p)=>B.lead(k,p),
+  notifications:()=>B.notifications(),
+  markRead:()=>B.markRead(),
+  async forward(id,ch){if(String(id).startsWith('D-'))return 'demo';return B.forward(id,ch)},
+  forwards:()=>B.forwards(),
+  async flag(id,reason){return B.lead('abuse',{report:id,reason,page:location.href})},
   rating:c=>B.rating(c),
 };
 
@@ -276,6 +309,7 @@ function renderHeader(){
   const hiddenNav=(site.nav&&site.nav.hidden)||[];
   const nav=NAV.filter(([h])=>!hiddenNav.includes(h)).map(([h,t])=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}">${esc((site.nav&&site.nav.labels&&site.nav.labels[h])||t)}</a>`).join('');
   const right=u?`<a href="report.html" class="btn btn-red btn-sm hide-s">+ Сообщить</a>
+    <div class="bell" id="bell" hidden><button class="bell-b" id="bell-b" aria-label="Уведомления">🔔<i id="bell-n" hidden></i></button><div class="dd bell-dd" id="bell-dd"><div class="mono muted" style="padding:10px 12px">Уведомления</div><div id="bell-list"></div></div></div>
     <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}" style="width:30px;height:30px;font-size:12px;${avatarStyle(u)}">${esc(initials(u.name))}</div><span class="hide-s">${esc((u.name||'').split(' ')[0])}</span>
      <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a>${u.isAdmin?'<a href="zh-control.html">⛭ Админ-панель</a>':''}<hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
@@ -297,6 +331,12 @@ function renderHeader(){
   Weather.city(wc).then(w=>{const e=$('#tb-wx');if(!e)return;e.textContent=w&&w.temp!=null?`Сейчас в ${Weather.in(wc)} ${Weather.fmt(w.temp)}C · ${Weather.text(w.code).text} · ветер ${Math.round(w.wind)} м/с`:'Погода временно недоступна'});
   Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
   $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
+  if(u)Data.notifications().then(list=>{if(!list)return;const bell=$('#bell');if(!bell)return;bell.hidden=false;
+    const draw=()=>{const n=list.filter(x=>!x.read).length;$('#bell-n').hidden=!n;$('#bell-n').textContent=n>9?'9+':n;
+      $('#bell-list').innerHTML=list.length?list.map(x=>`<a href="${esc(safeUrl(x.link)||'#')}" class="bell-it${x.read?'':' new'}"><span>${esc(x.text)}</span><small>${new Date(x.created_at||x.date).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></a>`).join(''):'<p class="muted" style="padding:12px;font-size:14px">Пока пусто. Здесь будут статусы ваших заявок и подтверждения соседей.</p>'};
+    draw();$('#bell-b').onclick=e=>{e.stopPropagation();$('#udd')?.classList.remove('open');$('#bell-dd').classList.toggle('open');
+      if(list.some(x=>!x.read)){Data.markRead();setTimeout(()=>{list=list.map(x=>({...x,read:true}));draw()},1500)}};
+    document.addEventListener('click',()=>$('#bell-dd')?.classList.remove('open'))});
   if(u){$('#uchip').onclick=e=>{e.stopPropagation();$('#udd').classList.toggle('open')};document.addEventListener('click',()=>$('#udd')?.classList.remove('open'));
     $('#logout').onclick=async()=>{await Auth.logout();toast('Вы вышли из аккаунта');setTimeout(()=>location.href='index.html',600)}}
 }
@@ -322,7 +362,7 @@ function renderFooter(){
    <div><a href="index.html" class="logo"><span class="logo-mark"></span>ZHILU</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:14px">Народная тепловая карта Казахстана. Находим утечки до того, как город замёрзнет.</p></div>
    <div><h5>Продукт</h5><a href="map.html">Карта утечек</a><a href="report.html">Сообщить</a><a href="how.html">Технология</a><a href="cities.html">Тарифы</a></div>
    <div><h5>Проект</h5><a href="problem.html">Проблема</a><a href="news.html">Новости и курсы</a><a href="about.html">Команда</a><a href="journal.html">Журнал</a><a href="about.html#faq">FAQ</a></div>
-   <div><h5>Аккаунт</h5><a href="login.html">Вход</a><a href="register.html">Регистрация</a><a href="profile.html">Профиль</a></div>
+   <div><h5>Аккаунт</h5><a href="login.html">Вход</a><a href="register.html">Регистрация</a><a href="profile.html">Профиль</a><a href="rules.html">Правила</a><a href="privacy.html">Конфиденциальность</a></div>
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
    <form class="newsletter" id="nl"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
   </div><div class="foot-word">ZHILU</div>
@@ -387,8 +427,61 @@ function thermalAvatar(seed){const box=document.createElement('div');const cv=th
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,256,256);return c.toDataURL('image/jpeg',.85)}
 function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:''}
 
-window.JYLU={$,$$,LS,Auth,Data,Admin,Weather,Live,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
+/* ---------- окно действий по заявке: передать в органы, поделиться, пожаловаться ---------- */
+function modal(html){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  const close=()=>{bg.remove();document.removeEventListener('keydown',esc_)};const esc_=e=>{if(e.key==='Escape')close()};
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))close()});document.addEventListener('keydown',esc_);document.body.append(bg);return{el:bg,close}}
+function reportLink(r){return new URL('map.html?id='+encodeURIComponent(r.id)+'&city='+encodeURIComponent(r.city),location.href).href}
+function complaintText(r){const d=new Date(r.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  return `Обращение о возможной утечке тепла / неисправности теплоснабжения
+
+Адрес: ${r.city}, ${r.addr}
+Признак: ${TYPES[r.type].t}${r.roomTemp!=null?` (в квартире ${r.roomTemp}°C)`:''}
+Дата обнаружения: ${d}
+Подтверждений от жителей: ${r.votes||0}
+Фото и точка на карте: ${reportLink(r)}
+
+Прошу проверить участок теплосети по указанному адресу, устранить неисправность и сообщить о принятых мерах.
+
+Отправлено через народную карту ZHILU.`}
+async function openReportActions(r,opts={}){
+  const fw=(await Data.forwards())[r.id]||[];
+  const m=modal(`<div style="display:flex;justify-content:space-between;align-items:start;gap:14px"><div><span class="mono muted">${esc(r.id)} · ${esc(r.city)}</span><h3 class="h3" style="margin-top:6px">${opts.title||'Что сделать с заявкой'}</h3></div><button class="btn btn-ghost btn-sm" data-close>✕</button></div>
+   <p class="muted" style="font-size:14px;margin-top:8px">Пока теплосеть не подключена к ZHILU напрямую, заявку отправляете вы — это официальные каналы, обязанные ответить. Отметьте, куда отправили: соседи увидят, а заявка получит статус «передано».</p>
+   <div class="field" style="margin-top:16px"><label>Готовый текст обращения</label><textarea class="input" id="ra-text">${esc(complaintText(r))}</textarea></div>
+   <button class="btn btn-ghost btn-sm" id="ra-copy">📋 Скопировать текст</button>
+   <div class="ch-grid">${Object.entries(OFFICIAL).map(([k,o])=>`<button class="ch${fw.includes(k)?' done':''}" data-ch="${k}"><b>${fw.includes(k)?'✓ ':''}${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join('')}</div>
+   <div class="mono muted" style="margin:18px 0 8px">Поделиться с соседями</div>
+   <div class="share-row"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(reportLink(r))}&text=${encodeURIComponent('Утечка тепла: '+r.city+', '+r.addr+'. Подтвердите на карте ZHILU:')}">Telegram</a>
+   <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Утечка тепла: '+r.city+', '+r.addr+'. Подтвердите на карте ZHILU: '+reportLink(r))}">WhatsApp</a>
+   <button class="btn btn-ghost btn-sm" id="ra-link">🔗 Ссылка</button></div>
+   <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="muted" style="font-size:13px">Фейк, спам или чужое фото?</span><button class="btn btn-ghost btn-sm" id="ra-flag" style="color:var(--red2)">Пожаловаться</button></div>`);
+  const $m=s=>m.el.querySelector(s);
+  const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Скопировано')).catch(()=>{$m('#ra-text').select();toast('Выделено — нажмите Ctrl+C')})};
+  $m('#ra-copy').onclick=()=>copy($m('#ra-text').value);
+  $m('#ra-link').onclick=()=>copy(reportLink(r));
+  m.el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ch,o=OFFICIAL[k];
+    copy($m('#ra-text').value);
+    if(o.url)window.open(o.url,'_blank','noopener');else if(o.tel)location.href='tel:'+o.tel;
+    if(!user){toast('Текст скопирован. Войдите, чтобы отметить отправку');return}
+    try{const res=await Data.forward(r.id,k);if(res==='demo')return toast('Это демо-точка — отмечать можно настоящие заявки');
+      b.classList.add('done');b.querySelector('b').textContent='✓ '+o.t;toast(res==='already'?'Вы уже отмечали этот канал':'Отмечено: передано в «'+o.t+'»')}catch(x){toast(x.message)}});
+  $m('#ra-flag').onclick=async()=>{const reason=prompt('Что не так с заявкой? (фейк, спам, чужое фото, уже починили)');if(!reason)return;
+    try{await Data.flag(r.id,reason.slice(0,300));toast('Спасибо! Модератор проверит заявку')}catch(x){toast(x.message)}};
+}
+
+window.JYLU={$,$$,LS,Auth,Data,Admin,Weather,Live,OFFICIAL,EMERGENCY,safeUrl,openReportActions,modal,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
   squareImage,thermalAvatar,paintAvatar,get user(){return user}};
+/* приложение на телефон: сервис-воркер + подсказка «Установить» */
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;
+  if(LS.get('zhilu_install_hidden',false)||matchMedia('(display-mode: standalone)').matches)return;
+  setTimeout(()=>{if(!installEvt||$('.install-bar'))return;const b=document.createElement('div');b.className='install-bar';
+    b.innerHTML='<img src="brand/icon-192.png" alt="" width="40" height="40"><div><b>ZHILU на телефон</b><span>Иконка на экране — заявка за 10 секунд</span></div><button class="btn btn-red btn-sm" id="inst-y">Установить</button><button class="ad-x" id="inst-n" aria-label="Закрыть">×</button>';
+    document.body.append(b);
+    $('#inst-y').onclick=async()=>{b.remove();installEvt.prompt();await installEvt.userChoice;installEvt=null};
+    $('#inst-n').onclick=()=>{b.remove();LS.set('zhilu_install_hidden',true)}},4000)});
 document.addEventListener('DOMContentLoaded',async()=>{applyContent();thermalAll();applyContent();reveal();counters();
   const first=JSON.stringify([site,ads]);
   await Promise.all([ready,Promise.race([sitePromise,new Promise(r=>setTimeout(r,2500))])]);

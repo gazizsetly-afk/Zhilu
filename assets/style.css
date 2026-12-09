@@ -485,3 +485,41 @@ html.nav-in::after{content:"";position:fixed;inset:0;z-index:3000;background:#E3
 html.nav-in::after{animation:nav-safe 0s 2s forwards}
 @keyframes nav-safe{to{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){html:not(.force-motion).nav-in::after{display:none}}
+
+/* ---------- колокольчик уведомлений ---------- */
+.bell{position:relative}
+.bell-b{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:17px;position:relative}
+.bell-b i{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:700 11px/19px var(--f);font-style:normal;box-shadow:0 0 0 2px var(--ink);animation:pop .3s var(--ease)}
+.bell-dd{width:340px;max-height:420px;overflow:auto}
+.bell-it{display:flex!important;flex-direction:column;gap:3px;border-bottom:1px solid var(--line)}
+.bell-it span{font-size:14px;line-height:1.35}
+.bell-it small{font-family:var(--fm);font-size:10.5px;color:var(--muted)}
+.bell-it.new{background:rgba(255,59,31,.08)}
+.bell-it.new span::before{content:"● ";color:var(--red2)}
+/* ---------- модальное окно ---------- */
+.modal-bg{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fade .25s}
+.modal{width:100%;max-width:600px;max-height:92vh;overflow:auto;background:#141414;border:1px solid var(--line);border-radius:22px;padding:28px;animation:pop .3s var(--ease)}
+.modal h3{margin-bottom:6px}
+.modal textarea{min-height:170px;font-size:14px;line-height:1.5}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ch{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:var(--ink2);text-align:left;transition:border-color .2s,background .2s}
+.ch:hover{border-color:var(--red2)}
+.ch b{display:block;font-size:15px}
+.ch small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block;margin-top:4px}
+.ch.done{border-color:#7dffa8;background:rgba(125,255,168,.06)}
+.share-row{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){.ch-grid{grid-template-columns:1fr}.bell-dd{width:300px;right:-60px}}
+.home-card{margin-top:10px;border:1px solid rgba(255,59,31,.35);background:rgba(255,59,31,.06);border-radius:14px;padding:14px;font-size:13.5px;line-height:1.45}
+.legal h2{font-size:26px;margin:34px 0 10px}
+.legal p{font-size:17px;line-height:1.6;margin-bottom:12px}
+/* переключатель языка */
+.lang-sw{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.04);cursor:pointer;font-family:var(--fm);font-size:11px;letter-spacing:.08em}
+.lang-sw span{padding:6px 9px;border-radius:99px;color:var(--muted);transition:background .2s,color .2s}
+.lang-sw span.on{background:#fff;color:#000}
+/* подсказка установки приложения */
+.install-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1500;display:flex;align-items:center;gap:14px;background:#161616;border:1px solid var(--line);border-radius:18px;padding:12px 14px 12px 12px;box-shadow:0 20px 60px -10px rgba(0,0,0,.8);width:min(520px,calc(100% - 24px));animation:pop .35s var(--ease)}
+.install-bar img{border-radius:10px}
+.install-bar div{flex:1;min-width:0}
+.install-bar b{display:block;font-size:15px}
+.install-bar span{font-size:13px;color:var(--muted)}
+.install-bar .ad-x{position:static;transform:none}

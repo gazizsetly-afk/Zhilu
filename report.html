@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сообщить об утечке — ZHILU</title><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/style.css?v=1796831971"><script>try{if(sessionStorage.getItem("zhilu_nav"))document.documentElement.classList.add("nav-in")}catch(e){}</script></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1796834004"><script>try{if(sessionStorage.getItem("zhilu_nav"))document.documentElement.classList.add("nav-in")}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <section class="phero"><div data-thermal='{"n":5,"seed":77}' style="opacity:.6"></div>
   <div class="wrap" style="padding-bottom:40px"><div class="crumbs"><a href="index.html">Главная</a> / <a href="map.html">Карта</a> / Новая заявка</div>
   <h1 class="h1">Сообщить<br>об утечке</h1></div></section>
@@ -14,9 +14,10 @@
     <div class="panel on" id="s1">
       <div class="mono muted">Шаг 1 из 3</div><h2 class="h2" style="margin:8px 0 24px">Что вы видите?</h2>
       <div class="filters" id="types" style="margin-bottom:24px"></div>
+      <div class="field" id="rt-box" style="display:none;max-width:320px"><label for="rt">Температура в квартире, °C</label><input class="input" id="rt" type="number" min="-30" max="40" step="0.5" placeholder="например 15"><span class="muted" style="font-size:13px">Норма в отопительный сезон — не ниже +18 °C (в угловых комнатах +20 °C).</span></div>
       <label class="drop" id="drop"><input type="file" accept="image/*" capture="environment" id="file" hidden>
         <div id="dropin"><div style="font-size:42px">📸</div><b style="font-size:18px">Загрузите фото</b><p class="muted" style="font-size:14px;margin-top:6px">Перетащите сюда или нажмите. Лучше всего — проталина целиком, с ориентиром (дом, столб).</p></div></label>
-      <p class="mono muted" style="margin-top:10px">Нет фото? Можно отправить и без него — но ИИ-оценка будет грубее.</p>
+      <p class="mono muted" style="margin-top:10px">Нет фото? Можно отправить и без него — но оценка будет грубее, а соседям сложнее подтвердить.</p>
       <div style="display:flex;justify-content:flex-end;margin-top:30px"><button class="btn btn-red" id="n1">Дальше <span class="arr">→</span></button></div>
     </div>
 
@@ -29,12 +30,12 @@
       </div>
       <p class="muted" style="font-size:14px;margin-bottom:10px">Нажмите на карту, чтобы поставить точку точнее · <a href="#" id="geo" class="red">Определить моё местоположение</a></p>
       <div class="pick-map" id="pmap"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:30px"><button class="btn btn-ghost" data-back="1">← Назад</button><button class="btn btn-red" id="n2">Анализировать <span class="arr">→</span></button></div>
+      <div style="display:flex;justify-content:space-between;margin-top:30px"><button class="btn btn-ghost" data-back="1">← Назад</button><button class="btn btn-red" id="n2">Оценить <span class="arr">→</span></button></div>
     </div>
 
     <!-- шаг 3 -->
     <div class="panel" id="s3">
-      <div class="mono muted">Шаг 3 из 3</div><h2 class="h2" style="margin:8px 0 24px">ИИ-оценка</h2>
+      <div class="mono muted">Шаг 3 из 3</div><h2 class="h2" style="margin:8px 0 24px">Оценка утечки</h2>
       <div class="ai-box" id="ai"><div class="mono">Анализируем снимок…</div><div style="overflow:hidden;margin-top:14px"><div class="scan"></div></div></div>
       <div class="field" style="margin-top:24px"><label>Комментарий (необязательно)</label><textarea class="input" id="cm" placeholder="Например: пар идёт третий день, утром наледь на тротуаре"></textarea></div>
       <label class="check"><input type="checkbox" id="anon"> Не показывать моё имя на карте</label>
@@ -44,6 +45,6 @@
   </div>
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/config.js?v=1796831971"></script><script src="assets/app.js?v=1796831971"></script><script src="assets/motion.js?v=1796831971"></script>
-<script src="assets/pages/report.js?v=1796831971"></script>
+<script src="assets/config.js?v=1796834004"></script><script src="assets/app.js?v=1796834004"></script><script src="assets/i18n.js?v=1796834004"></script><script src="assets/motion.js?v=1796834004"></script>
+<script src="assets/pages/report.js?v=1796834004"></script>
 </body></html>
