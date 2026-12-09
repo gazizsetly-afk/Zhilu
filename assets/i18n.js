@@ -69,7 +69,7 @@ function addSwitch(){const h=document.querySelector('header.site .hdr-r');if(!h|
   b.onclick=()=>{try{localStorage.setItem('zhilu_lang',KK?'ru':'kk')}catch(e){}location.reload()};h.prepend(b)}
 let pend=false;
 new MutationObserver(ms=>{if(KK)ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)tr(n);else if(n.nodeType===3&&n.parentElement)tr(n.parentElement)}));
-  if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;addSwitch()})}}).observe(document.documentElement,{childList:true,subtree:true,characterData:false});
+  if(!pend){pend=true;setTimeout(()=>{pend=false;addSwitch()},30)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:false});
 document.addEventListener('DOMContentLoaded',()=>{tr(document.body);addSwitch();
   if(KK&&!sessionStorage.getItem('zhilu_kk_note')){sessionStorage.setItem('zhilu_kk_note','1');setTimeout(()=>window.JYLU&&JYLU.toast('Қазақша нұсқа: мәзір, карта және өтінімдер аударылды. Ұзын мақалалар әзірге орыс тілінде.'),1200)}});
 window.ZHILU_LANG=lang;
