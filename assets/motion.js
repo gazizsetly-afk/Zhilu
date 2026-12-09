@@ -46,6 +46,20 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip
   const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,w=document.createElement('span');w.className='ripple';
   w.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(w);setTimeout(()=>w.remove(),700)});
 
+/* ---------- 4а. Занавес между страницами: красная волна с логотипом ---------- */
+const cur=document.createElement('div');cur.className='curtain';
+cur.innerHTML='<div class="curtain-in"><span class="logo-mark"></span><b>ZHILU</b><i></i></div>';
+document.body.append(cur);
+const html=document.documentElement;
+if(html.classList.contains('nav-in')){cur.classList.add('cover');html.classList.remove('nav-in');sessionStorage.removeItem('zhilu_nav');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{cur.classList.remove('cover');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),900)}))}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
+  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;
+  if(u.pathname===location.pathname&&u.search===location.search&&u.hash)return; /* якорь на этой же странице */
+  e.preventDefault();sessionStorage.setItem('zhilu_nav','1');cur.classList.add('go');setTimeout(()=>{location.href=a.href},520)});
+addEventListener('pageshow',e=>{if(e.persisted){cur.className='curtain'}}); /* назад/вперёд из кэша */
+
 if(!FINE)return; /* дальше — только для мыши */
 
 /* ---------- 4. Тепловой курсор: мягкое пятно + кольцо, растущее над кликабельным ---------- */

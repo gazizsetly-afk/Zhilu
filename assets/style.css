@@ -402,7 +402,7 @@ footer.site{border-top:1px solid var(--line);padding:80px 0 30px;background:#070
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 
 /* переходы между страницами (Chrome, Edge, Safari 18+) */
-@view-transition{navigation:auto}
+/* переходы между страницами делает занавес в motion.js */
 ::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
 ::view-transition-new(root){animation:vt-in .6s var(--ease) both}
 @keyframes vt-out{to{opacity:0;transform:translateY(-24px) scale(.985);filter:blur(6px)}}
@@ -425,7 +425,7 @@ nav.main a{transition:background .25s,color .25s,transform .25s var(--ease)}
 .hero .wrap,#hero-bg{will-change:transform}
 
 /* появление блоков при прокрутке */
-.mv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .75s var(--ease) var(--mvd,0ms),transform .75s var(--ease) var(--mvd,0ms)}
+.mv{opacity:0;transform:translateY(70px) scale(.94);transition:opacity .9s var(--ease) var(--mvd,0ms),transform .9s var(--ease) var(--mvd,0ms)}
 .mv.in{opacity:1;transform:none}
 
 /* полоса прогресса прокрутки */
@@ -444,7 +444,7 @@ nav.main a{transition:background .25s,color .25s,transform .25s var(--ease)}
 /* тепловой курсор */
 .heat-cursor,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;opacity:0;transition:opacity .3s}
 .has-cursor .heat-cursor,.has-cursor .cur-ring{opacity:1}
-.heat-cursor{width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,rgba(255,120,40,.16) 0%,rgba(227,18,11,.08) 35%,transparent 68%);mix-blend-mode:screen}
+.heat-cursor{width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,50,.30) 0%,rgba(227,18,11,.14) 35%,transparent 68%);mix-blend-mode:screen}
 .cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px}
 .cur-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,140,80,.85);transition:transform .35s var(--ease),background .3s,border-color .3s}
 .cur-ring.hov::before{transform:scale(1.9);background:rgba(255,59,31,.12);border-color:var(--red2)}
@@ -470,3 +470,18 @@ nav.main a{transition:background .25s,color .25s,transform .25s var(--ease)}
 .wx .t{transition:transform .4s var(--ease)}
 .wx:hover .t{transform:scale(1.08)}
 @media (hover:none){.heat-cursor,.cur-ring{display:none}}
+
+/* ---------- занавес между страницами ---------- */
+html.nav-in::after{content:"";position:fixed;inset:0;z-index:3000;background:#E3140D}
+.curtain{position:fixed;inset:0;z-index:2999;pointer-events:none;transform:translateY(105%);background:linear-gradient(180deg,#ff3b1f 0%,#e3120b 45%,#7a0806 100%);display:grid;place-items:center}
+.curtain.go{transform:translateY(0);transition:transform .5s cubic-bezier(.7,0,.3,1)}
+.curtain.cover{transform:translateY(0);transition:none}
+.curtain.out{transform:translateY(-105%);transition:transform .8s cubic-bezier(.7,0,.2,1) .05s}
+.curtain-in{display:flex;align-items:center;gap:18px;color:#fff;font-weight:900;font-size:64px;letter-spacing:-.04em;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .4s var(--ease)}
+.curtain.go .curtain-in,.curtain.cover .curtain-in{opacity:1;transform:none;transition-delay:.15s}
+.curtain-in .logo-mark{width:72px;height:72px;animation:spin 1.6s linear infinite}
+.curtain-in i{display:block;width:0;height:4px;background:#fff;border-radius:4px;align-self:flex-end;margin-bottom:14px;transition:width .5s var(--ease) .2s}
+.curtain.go .curtain-in i{width:80px}
+html.nav-in::after{animation:nav-safe 0s 2s forwards}
+@keyframes nav-safe{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){html:not(.force-motion).nav-in::after{display:none}}
