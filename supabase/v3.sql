@@ -128,3 +128,8 @@ begin
   if new.author is null then raise exception 'author required'; end if;
   return new;
 end $$;
+
+-- ───────── Безопасность: служебные поля Telegram никому не видны ─────────
+-- (публично читаются только поля для рейтинга и профиля; tg_chat_id и tg_link_code — нет)
+revoke select on public.profiles from anon, authenticated;
+grant select (id, name, city, role, verified, is_admin, bio, avatar_url, points, notify, created_at) on public.profiles to anon, authenticated;

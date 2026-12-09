@@ -143,7 +143,7 @@ const Remote={
     sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
     const {data:{session}}=await sb.auth.getSession();
     return session?this.profile(session.user):null},
-  async profile(au){const {data,error}=await sb.from('profiles').select('*').eq('id',au.id).maybeSingle();if(error)console.error(error);return mapProfile(data,au.email)},
+  async profile(au){const {data,error}=await sb.from('profiles').select('id,name,city,role,verified,is_admin,bio,avatar_url,points,notify,created_at').eq('id',au.id).maybeSingle();if(error)console.error(error);return mapProfile(data,au.email)},
   async refresh(){if(user){const u=await this.profile({id:user.id,email:user.email});if(u)user=u}},
   async register({name,email,password,city,role}){
     const {data,error}=await sb.auth.signUp({email:email.trim().toLowerCase(),password,
