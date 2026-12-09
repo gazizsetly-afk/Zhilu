@@ -11,6 +11,10 @@ const SECRET = Deno.env.get("TELEGRAM_WEBHOOK_SECRET") ?? "";
 const SITE = Deno.env.get("ZHILU_SITE") ?? "https://gazizsetly-afk.github.io/Zhilu/";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const TG = `https://api.telegram.org/bot${TOKEN}`;
+// Telegram принимает в secret_token только A-Z a-z 0-9 _ -, поэтому отдаём ему SHA-256 от нашего секрета (hex) — подойдёт любой секрет
+const TG_SECRET = SECRET
+  ? [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(SECRET)))].map((b) => b.toString(16).padStart(2, "0")).join("")
+  : "";
 
 const CITIES: Record<string, [number, number]> = {
   "Экибастуз": [51.729, 75.322], "Риддер": [50.344, 83.513], "Алматы": [43.238, 76.889], "Астана": [51.128, 71.43],
@@ -134,14 +138,14 @@ Deno.serve(async (req) => {
     if (u.searchParams.get("setup") === "1") {
       if (!TOKEN || !SECRET) return json({ ok: false, hint: "Нужны оба секрета: TELEGRAM_BOT_TOKEN и TELEGRAM_WEBHOOK_SECRET" });
       const self = `${Deno.env.get("SUPABASE_URL")}/functions/v1/telegram-bot`;
-      const r = await tg("setWebhook", { url: self, secret_token: SECRET, allowed_updates: ["message", "callback_query"] });
+      const r = await tg("setWebhook", { url: self, secret_token: TG_SECRET, allowed_updates: ["message", "callback_query"] });
       await tg("setMyCommands", { commands: [{ command: "start", description: "Начать / привязать аккаунт" }, { command: "cancel", description: "Отменить заявку" }] });
       return json({ ok: r.ok, description: r.description });
     }
     return new Response("ZHILU bot is running");
   }
   if (!SECRET) return new Response("bot is not configured", { status: 503 });
-  if (req.headers.get("x-telegram-bot-api-secret-token") !== SECRET && req.headers.get("x-zhilu-secret") !== SECRET)
+  if (req.headers.get("x-telegram-bot-api-secret-token") !== TG_SECRET && req.headers.get("x-zhilu-secret") !== SECRET)
     return new Response("forbidden", { status: 403 });
   const body = await req.json();
   try {

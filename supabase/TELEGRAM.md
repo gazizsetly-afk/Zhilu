@@ -23,7 +23,7 @@ Supabase → **Edge Functions → Secrets** → добавить:
 ## 4. Подключить бота к функции (один раз)
 Откройте в браузере, подставив свои значения:
 ```
-https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://vwfkzqrwrkuxtvvarwgx.supabase.co/functions/v1/telegram-bot&secret_token=<ВАШ_СЕКРЕТ>
+(или проще: откройте https://vwfkzqrwrkuxtvvarwgx.supabase.co/functions/v1/telegram-bot?setup=1 — функция подключит себя сама; состояние: ...?status=1)
 ```
 Ответ должен быть `"ok":true`.
 
