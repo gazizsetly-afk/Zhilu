@@ -204,6 +204,18 @@ const Weather={
   risk(t){if(t==null)return{k:0,t:'нет данных',c:'#888'};if(t<=-25)return{k:3,t:'критический',c:'#ff1f6a'};if(t<=-15)return{k:2,t:'высокий',c:'#ff8a1f'};if(t<=-5)return{k:1,t:'повышенный',c:'#ffd23f'};return{k:0,t:'обычный',c:'#7dffa8'}},
   text:wxText, in:n=>IN_CITY[n]||n,
 };
+/* ================= Курсы НБ РК и новости Казахстана (data/live.json, обновляет GitHub Actions) ================= */
+let livePromise=null;
+const Live={
+  load(){return livePromise||(livePromise=fetch('data/live.json?t='+Math.floor(Date.now()/300e3)).then(r=>{if(!r.ok)throw new Error('live '+r.status);return r.json()})
+    .then(d=>{LS.set('zhilu_live',d);return d}).catch(e=>{console.warn('живые данные недоступны',e);return LS.get('zhilu_live',{})}))},
+  async rates(){return ((await this.load()).rates)||{items:[]}},
+  async news(){return ((await this.load()).news)||{items:[],sources:[]}},
+  ago(iso){const m=Math.round((Date.now()-new Date(iso))/60e3);if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})},
+  arrow(ch){return ch==null||ch===0?'<span class="muted">●</span>':ch>0?'<span style="color:#ff6a4d">▲</span>':'<span style="color:#7dffa8">▼</span>'},
+  num(v,d=2){return Number(v).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d})},
+};
+
 /* реальная статистика из базы (без демо-точек) */
 async function stats(){await ready;
   if(B!==Remote||!sb){const r=await B.reports();return{reports:r.length,done:r.filter(x=>x.status==='done').length,users:Object.keys(LS.get('zhilu_users',{})).length,loss:r.filter(x=>x.status==='done').reduce((s,x)=>s+(x.loss||0),0)}}
@@ -256,7 +268,7 @@ function level(p){const L=[[0,'Новичок'],[100,'Наблюдатель'],[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- шапка / подвал ---------- */
-const NAV=[['index.html','Главная'],['problem.html','Проблема'],['map.html','Карта'],['how.html','Как работает'],['cities.html','Для городов'],['journal.html','Журнал'],['about.html','О нас']];
+const NAV=[['index.html','Главная'],['problem.html','Проблема'],['map.html','Карта'],['how.html','Как работает'],['cities.html','Для городов'],['news.html','Новости'],['journal.html','Журнал'],['about.html','О нас']];
 function page(){return location.pathname.split('/').pop()||'index.html'}
 function avatarStyle(u){return u&&u.avatar?`background-image:url('${esc(u.avatar)}')`:''}
 function renderHeader(){
@@ -268,7 +280,7 @@ function renderHeader(){
      <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a>${u.isAdmin?'<a href="zh-control.html">⛭ Админ-панель</a>':''}<hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
   const el=document.createElement('div');
-  el.innerHTML=`<div class="topbar"><div class="wrap"><span class="live">Сезон 2026–27 · <b id="tb-count">—</b>&nbsp;активных утечек</span><span class="hide-s" id="tb-wx" title="Погода: Open-Meteo, обновляется каждые 10 минут">Загружаем погоду…</span><span class="hide-s">KZ / RU</span></div></div>
+  el.innerHTML=`<div class="topbar"><div class="wrap"><span class="live">Сезон 2026–27 · <b id="tb-count">—</b>&nbsp;активных утечек</span><span class="hide-s" id="tb-wx" title="Погода: Open-Meteo, обновляется каждые 10 минут">Загружаем погоду…</span><a class="hide-s" id="tb-fx" href="news.html#rates" title="Официальный курс Национального банка РК">KZ / RU</a></div></div>
   <header class="site"><div class="wrap"><a href="index.html" class="logo"><span class="logo-mark"></span>ZHILU<small>тепло<br>городов KZ</small></a>
   <nav class="main">${nav}</nav><div class="hdr-r">${right}<button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button></div></div></header>
   <nav class="mnav" id="mnav">${nav}${u?'<a href="profile.html">Профиль</a>':'<a href="login.html">Войти</a><a href="register.html">Регистрация</a>'}</nav>`;
@@ -280,6 +292,8 @@ function renderHeader(){
   if(top&&!sessionStorage.getItem('zhilu_ad_closed_'+top.id)){const d=document.createElement('div');d.className='ad-top';d.innerHTML=adHTML(top,'top')+`<button class="ad-x" aria-label="Закрыть рекламу">×</button>`;
     el.append(d);d.querySelector('.ad-x').onclick=()=>{sessionStorage.setItem('zhilu_ad_closed_'+top.id,1);d.remove()}}
   const wc=(u&&CITIES[u.city])?u.city:'Экибастуз';
+  Live.rates().then(r=>{const e=$('#tb-fx');if(!e||!r.items||!r.items.length)return;
+    e.innerHTML=r.items.filter(x=>['USD','EUR','RUB','CNY'].includes(x.code)).map(x=>`${x.code} ${Live.num(x.rate)} ${Live.arrow(x.change)}`).join(' &nbsp;·&nbsp; ')});
   Weather.city(wc).then(w=>{const e=$('#tb-wx');if(!e)return;e.textContent=w&&w.temp!=null?`Сейчас в ${Weather.in(wc)} ${Weather.fmt(w.temp)}C · ${Weather.text(w.code).text} · ветер ${Math.round(w.wind)} м/с`:'Погода временно недоступна'});
   Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
   $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
@@ -307,7 +321,7 @@ function renderFooter(){
   f.innerHTML=`<div class="wrap"><div class="foot-grid">
    <div><a href="index.html" class="logo"><span class="logo-mark"></span>ZHILU</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:14px">Народная тепловая карта Казахстана. Находим утечки до того, как город замёрзнет.</p></div>
    <div><h5>Продукт</h5><a href="map.html">Карта утечек</a><a href="report.html">Сообщить</a><a href="how.html">Технология</a><a href="cities.html">Тарифы</a></div>
-   <div><h5>Проект</h5><a href="problem.html">Проблема</a><a href="about.html">Команда</a><a href="journal.html">Журнал</a><a href="about.html#faq">FAQ</a></div>
+   <div><h5>Проект</h5><a href="problem.html">Проблема</a><a href="news.html">Новости и курсы</a><a href="about.html">Команда</a><a href="journal.html">Журнал</a><a href="about.html#faq">FAQ</a></div>
    <div><h5>Аккаунт</h5><a href="login.html">Вход</a><a href="register.html">Регистрация</a><a href="profile.html">Профиль</a></div>
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
    <form class="newsletter" id="nl"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
@@ -359,7 +373,7 @@ function thermalAvatar(seed){const box=document.createElement('div');const cv=th
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,256,256);return c.toDataURL('image/jpeg',.85)}
 function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:''}
 
-window.JYLU={$,$$,LS,Auth,Data,Admin,Weather,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
+window.JYLU={$,$$,LS,Auth,Data,Admin,Weather,Live,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
   squareImage,thermalAvatar,paintAvatar,get user(){return user}};
 document.addEventListener('DOMContentLoaded',async()=>{applyContent();thermalAll();applyContent();reveal();counters();
   const first=JSON.stringify([site,ads]);

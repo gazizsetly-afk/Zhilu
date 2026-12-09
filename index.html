@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZHILU — народная тепловая карта Казахстана</title><meta property="og:image" content="brand/avatar-text.png"><meta name="description" content="Жители фотографируют проталины на снегу — мы находим утечки тепла до аварии.">
 <link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
-<link rel="stylesheet" href="assets/style.css?v=1796791731"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1796792115"></head><body>
 <main id="home">
 <section class="hero" data-sec="hero" data-sec-name="Первый экран">
   <div id="hero-bg" data-thermal='{"n":8,"gain":1.05}'></div>
@@ -40,6 +40,18 @@
       <div style="max-width:420px"><p class="lead rv" data-k="live.lead">Реальная температура в 15 городах. Чем сильнее мороз, тем выше нагрузка на трубы и тем опаснее любая утечка.</p>
       <div id="wx-cold" class="mono" style="margin-top:14px;color:var(--sun)"></div></div></div>
     <div class="wx-grid" id="wx-grid"><p class="muted">Загружаем погоду…</p></div>
+  </div>
+</section>
+
+<!-- news & rates -->
+<section class="sec" data-sec="news" data-sec-name="Новости Казахстана и курс тенге" style="padding:90px 0;border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:30px"><div><div class="num-label"><span class="mono">●</span><span class="mono muted">Обновляется каждые 30 минут</span></div><h2 class="h1 rv" data-k="news.homeTitle">Казахстан<br>сегодня</h2></div>
+      <a href="news.html" class="btn btn-ghost">Все новости и курсы →</a></div>
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:30px" class="home-news">
+      <div id="h-news"><p class="muted">Загружаем новости…</p></div>
+      <a href="news.html#rates" class="card" style="transform:none;display:block"><span class="mono muted">Курс Нацбанка РК</span><div class="mono" id="h-fx-date" style="font-size:11px;color:var(--sun);margin:4px 0 8px"></div><div id="h-fx"></div></a>
+    </div>
   </div>
 </section>
 
@@ -131,6 +143,6 @@
 </section>
 </main>
 
-<script src="assets/config.js?v=1796791731"></script><script src="assets/app.js?v=1796791731"></script>
-<script src="assets/pages/index.js?v=1796791731"></script>
+<script src="assets/config.js?v=1796792115"></script><script src="assets/app.js?v=1796792115"></script>
+<script src="assets/pages/index.js?v=1796792115"></script>
 </body></html>
