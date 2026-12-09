@@ -188,7 +188,7 @@ const Auth={
 const Data={
   backend:()=>B.name+(B.offline?' — сервер недоступен':''),
   remote:()=>B===Remote,
-  reports(){return repCache||(repCache=B.reports().then(a=>[...a,...seedReports()]))},
+  reports(){return repCache||(repCache=ready.then(()=>B.reports()).catch(e=>{console.error(e);return[]}).then(a=>[...a,...seedReports()]))},
   async addReport(r){const x=await B.addReport(r);repCache=null;return x},
   async vote(id){if(String(id).startsWith('D-'))return 'demo';const x=await B.vote(id);repCache=null;return x},
   async setStatus(id,s){await B.setStatus(id,s);repCache=null},
