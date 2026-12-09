@@ -133,3 +133,11 @@ end $$;
 -- (публично читаются только поля для рейтинга и профиля; tg_chat_id и tg_link_code — нет)
 revoke select on public.profiles from anon, authenticated;
 grant select (id, name, city, role, verified, is_admin, bio, avatar_url, points, notify, created_at) on public.profiles to anon, authenticated;
+
+-- ───────── Серверная роль (Telegram-бот, функции) — в новых проектах Supabase права не выдаются сами ─────────
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
