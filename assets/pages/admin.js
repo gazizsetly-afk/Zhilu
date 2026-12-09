@@ -163,4 +163,5 @@ async leads(m){let ls=await A.leads();const K={pilot:'Пилот',contact:'Ко�
     $$('[data-ld]',m).forEach(b=>b.onclick=async()=>{if(!confirm('Удалить обращение?'))return;try{await A.deleteLead(+b.dataset.ld);ls=ls.filter(l=>l.id!=b.dataset.ld);draw()}catch(x){J.toast(x.message)}})};draw()},
 };
 const h=location.hash.slice(1);show(VIEWS[h]?h:'dash');
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(VIEWS[t]&&t!==cur)show(t)});
 })();
