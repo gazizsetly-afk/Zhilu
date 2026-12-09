@@ -115,9 +115,33 @@ async function onNotification(rec: any) {
   if (data?.tg_chat_id) await say(data.tg_chat_id, `🔔 ${rec.text}${rec.link ? `\n${SITE}${rec.link}` : ""}`);
 }
 
+const json = (o: unknown) => new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json; charset=utf-8" } });
+
 Deno.serve(async (req) => {
-  if (req.method !== "POST") return new Response("ZHILU bot is running");
-  if (SECRET && req.headers.get("x-telegram-bot-api-secret-token") !== SECRET && req.headers.get("x-zhilu-secret") !== SECRET)
+  if (req.method === "GET") {
+    const u = new URL(req.url);
+    // ?status=1 — состояние бота без раскрытия токена
+    if (u.searchParams.get("status") === "1") {
+      if (!TOKEN) return json({ ok: false, token_set: false, secret_set: !!SECRET, hint: "Нет секрета TELEGRAM_BOT_TOKEN" });
+      const me = await tg("getMe", {});
+      const info = await tg("getWebhookInfo", {});
+      return json({ ok: me.ok, token_set: true, secret_set: !!SECRET, bot: me.result?.username ?? null, token_error: me.ok ? null : me.description,
+        webhook_url: info.result?.url || null, pending_updates: info.result?.pending_update_count ?? null,
+        last_error: info.result?.last_error_message ?? null,
+        last_error_at: info.result?.last_error_date ? new Date(info.result.last_error_date * 1000).toISOString() : null });
+    }
+    // ?setup=1 — функция сама подключает бота к себе (setWebhook) и задаёт меню команд
+    if (u.searchParams.get("setup") === "1") {
+      if (!TOKEN || !SECRET) return json({ ok: false, hint: "Нужны оба секрета: TELEGRAM_BOT_TOKEN и TELEGRAM_WEBHOOK_SECRET" });
+      const self = `${Deno.env.get("SUPABASE_URL")}/functions/v1/telegram-bot`;
+      const r = await tg("setWebhook", { url: self, secret_token: SECRET, allowed_updates: ["message", "callback_query"] });
+      await tg("setMyCommands", { commands: [{ command: "start", description: "Начать / привязать аккаунт" }, { command: "cancel", description: "Отменить заявку" }] });
+      return json({ ok: r.ok, description: r.description });
+    }
+    return new Response("ZHILU bot is running");
+  }
+  if (!SECRET) return new Response("bot is not configured", { status: 503 });
+  if (req.headers.get("x-telegram-bot-api-secret-token") !== SECRET && req.headers.get("x-zhilu-secret") !== SECRET)
     return new Response("forbidden", { status: 403 });
   const body = await req.json();
   try {
