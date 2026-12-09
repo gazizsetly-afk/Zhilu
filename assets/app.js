@@ -197,6 +197,8 @@ const Data={
   deleteComment:(pid,cid)=>B.deleteComment(pid,cid),
   async deleteReport(id){await B.deleteReport(id);repCache=null},
   ads:placement=>ads.filter(a=>a.placement===placement),
+  lead:(k,p)=>B.lead(k,p),
+  rating:c=>B.rating(c),
 };
 
 /* ================= Админ-операции (только облако; права проверяет база) ================= */
@@ -218,8 +220,6 @@ const Admin={
   async leads(){needRemote();const {data,error}=await sb.from('leads').select('*').order('created_at',{ascending:false}).limit(500);if(error)fail(error);return data||[]},
   async deleteLead(id){needRemote();const {error}=await sb.from('leads').delete().eq('id',id);if(error)fail(error)},
   async reports(){needRemote();repCache=null;return (await B.reports())},
-  lead:(k,p)=>B.lead(k,p),
-  rating:c=>B.rating(c),
 };
 
 /* ---------- уровни ---------- */
