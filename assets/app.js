@@ -432,7 +432,20 @@ function modal(html){const bg=document.createElement('div');bg.className='modal-
   const close=()=>{bg.remove();document.removeEventListener('keydown',esc_)};const esc_=e=>{if(e.key==='Escape')close()};
   bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))close()});document.addEventListener('keydown',esc_);document.body.append(bg);return{el:bg,close}}
 function reportLink(r){return new URL('map.html?id='+encodeURIComponent(r.id)+'&city='+encodeURIComponent(r.city),location.href).href}
+function shareMsg(r){return window.ZHILU_LANG==='kk'?'Жылу ағып жатыр: '+((window.ZHILU_TR||(x=>x))(r.city))+', '+r.addr+'. ZHILU картасында растаңыз:':'Утечка тепла: '+r.city+', '+r.addr+'. Подтвердите на карте ZHILU:'}
 function complaintText(r){const d=new Date(r.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  if(window.ZHILU_LANG==='kk'){const T=window.ZHILU_TR||(x=>x);const dk=new Date(r.date).toLocaleDateString('kk-KZ',{day:'numeric',month:'long',year:'numeric'});
+    return `Жылудың ағуы / жылумен жабдықтаудағы ақау туралы өтініш
+
+Мекенжай: ${T(r.city)}, ${r.addr}
+Белгісі: ${T(TYPES[r.type].t)}${r.roomTemp!=null?` (пәтерде ${r.roomTemp}°C)`:''}
+Анықталған күні: ${dk}
+Тұрғындардың растауы: ${r.votes||0}
+Сурет пен картадағы нүкте: ${reportLink(r)}
+
+Көрсетілген мекенжайдағы жылу желісінің учаскесін тексеруді, ақауды жоюды және қабылданған шаралар туралы хабарлауды сұраймын.
+
+ZHILU халықтық картасы арқылы жіберілді.`}
   return `Обращение о возможной утечке тепла / неисправности теплоснабжения
 
 Адрес: ${r.city}, ${r.addr}
@@ -452,8 +465,8 @@ async function openReportActions(r,opts={}){
    <button class="btn btn-ghost btn-sm" id="ra-copy">📋 Скопировать текст</button>
    <div class="ch-grid">${Object.entries(OFFICIAL).map(([k,o])=>`<button class="ch${fw.includes(k)?' done':''}" data-ch="${k}"><b>${fw.includes(k)?'✓ ':''}${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join('')}</div>
    <div class="mono muted" style="margin:18px 0 8px">Поделиться с соседями</div>
-   <div class="share-row"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(reportLink(r))}&text=${encodeURIComponent('Утечка тепла: '+r.city+', '+r.addr+'. Подтвердите на карте ZHILU:')}">Telegram</a>
-   <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Утечка тепла: '+r.city+', '+r.addr+'. Подтвердите на карте ZHILU: '+reportLink(r))}">WhatsApp</a>
+   <div class="share-row"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(reportLink(r))}&text=${encodeURIComponent(shareMsg(r))}">Telegram</a>
+   <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareMsg(r)+' '+reportLink(r))}">WhatsApp</a>
    <button class="btn btn-ghost btn-sm" id="ra-link">🔗 Ссылка</button></div>
    <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="muted" style="font-size:13px">Фейк, спам или чужое фото?</span><button class="btn btn-ghost btn-sm" id="ra-flag" style="color:var(--red2)">Пожаловаться</button></div>`);
   const $m=s=>m.el.querySelector(s);
