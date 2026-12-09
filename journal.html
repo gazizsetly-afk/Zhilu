@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Журнал — ZHILU</title><meta name="description" content="Истории о тепле, отоплении и городах Казахстана."><link rel="canonical" href="https://gazizsetly-afk.github.io/Zhilu/journal.html"><meta property="og:type" content="website"><meta property="og:site_name" content="ZHILU"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Журнал — ZHILU"><meta property="og:description" content="Истории о тепле, отоплении и городах Казахстана."><meta property="og:url" content="https://gazizsetly-afk.github.io/Zhilu/journal.html"><meta property="og:image" content="https://gazizsetly-afk.github.io/Zhilu/brand/avatar-text.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
-<link rel="stylesheet" href="assets/style.css?v=1796834186"><script>try{if(sessionStorage.getItem("zhilu_nav"))document.documentElement.classList.add("nav-in")}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1796834230"><script>try{if(sessionStorage.getItem("zhilu_nav"))document.documentElement.classList.add("nav-in")}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <section class="sec" style="padding-bottom:40px">
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Главная</a> / Журнал</div>
@@ -8,8 +8,8 @@
   </div>
 </section>
 <section style="padding-bottom:120px"><div class="wrap"><div class="posts" id="posts"></div></div></section>
-<script src="assets/posts.js?v=1796834186"></script>
-<script src="assets/config.js?v=1796834186"></script><script src="assets/app.js?v=1796834186"></script><script src="assets/i18n.js?v=1796834186"></script><script src="assets/motion.js?v=1796834186"></script>
+<script src="assets/posts.js?v=1796834230"></script>
+<script src="assets/config.js?v=1796834230"></script><script src="assets/app.js?v=1796834230"></script><script src="assets/i18n.js?v=1796834230"></script><script src="assets/motion.js?v=1796834230"></script>
 <script>
 const cats=['Все',...new Set(POSTS.map(p=>p.cat))];let cur='Все';
 function draw(){document.getElementById('posts').innerHTML=POSTS.filter(p=>cur==='Все'||p.cat===cur).map((p,i)=>`<a class="post rv in" href="article.html?id=${p.id}"><div class="img"><div data-th='${p.seed}'></div><span class="tag" style="position:absolute;left:14px;top:14px;z-index:2;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)">${p.cat}</span></div><div class="meta"><span>${p.date}</span><span>${p.read}</span></div><h3>${p.title}</h3><p class="muted" style="font-size:14.5px;margin-top:8px">${p.lead}</p></a>`).join('');

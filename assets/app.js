@@ -248,7 +248,7 @@ const Live={
 async function stats(){await ready;
   if(B!==Remote||!sb){const r=await B.reports();return{reports:r.length,done:r.filter(x=>x.status==='done').length,users:Object.keys(LS.get('zhilu_users',{})).length,loss:r.filter(x=>x.status==='done').reduce((s,x)=>s+(x.loss||0),0)}}
   const c=q=>q.then(({count})=>count||0);
-  const [reports,done,users]=await Promise.all([c(sb.from('reports').select('*',{count:'exact',head:true})),c(sb.from('reports').select('*',{count:'exact',head:true}).eq('status','done')),c(sb.from('profiles').select('*',{count:'exact',head:true}))]);
+  const [reports,done,users]=await Promise.all([c(sb.from('reports').select('*',{count:'exact',head:true})),c(sb.from('reports').select('*',{count:'exact',head:true}).eq('status','done')),c(sb.from('profiles').select('id',{count:'exact',head:true}))]);
   const r=await B.reports();return{reports,done,users,loss:r.filter(x=>x.status==='done').reduce((s,x)=>s+(x.loss||0),0)}}
 
 const Data={
