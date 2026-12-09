@@ -23,11 +23,21 @@ $('#n2').onclick=()=>{if(!$('#addr').value.trim())return J.toast('Укажите
 
 /* «ИИ» — в MVP эвристика по типу и наличию фото */
 function analyze(){$('#send').disabled=true;$('#ai').innerHTML='<div class="mono">Анализируем снимок…</div><div style="overflow:hidden;margin-top:14px"><div class="scan"></div></div>';
-  setTimeout(()=>{const base={melt:.86,steam:.91,burst:.97,cold:.64,ice:.72}[st.type];const conf=Math.round((base-(st.photo?0:.15)+Math.random()*.06)*100);
-    st.sev=st.type==='burst'?3:st.type==='cold'?1:2;st.loss=Math.round({melt:40,steam:65,burst:140,cold:12,ice:25}[st.type]*(.7+Math.random()*.6));
+  const wxP=J.Weather.city(sel.value);
+  setTimeout(async()=>{const w=await wxP,T=w&&w.temp!=null?w.temp:null;
+    const base={melt:.86,steam:.91,burst:.97,cold:.64,ice:.72}[st.type];
+    /* проталина при сильном морозе — более уверенный признак утечки */
+    const coldBoost=T==null?0:Math.max(0,Math.min(.06,(-T)/400));
+    const conf=Math.min(99,Math.round((base-(st.photo?0:.15)+coldBoost+Math.random()*.04)*100));
+    /* потери растут с разницей температур теплоносителя (~70°) и воздуха */
+    const dT=T==null?80:Math.max(40,70-T),k=dT/80;
+    st.sev=st.type==='burst'?3:st.type==='cold'?1:(T!=null&&T<=-20?3:2);
+    st.loss=Math.round({melt:40,steam:65,burst:140,cold:12,ice:25}[st.type]*k*(.85+Math.random()*.3));
+    st.air=T;
     $('#ai').innerHTML=`<div class="mono" style="color:var(--sun)">✓ Готово · модель ZHILU-v0.3 (демо)</div>
      <div class="kpis" style="margin:18px 0 0;grid-template-columns:repeat(3,1fr)"><div class="kpi"><span class="mono muted">Вероятность утечки</span><div class="v">${conf}%</div></div><div class="kpi"><span class="mono muted">Потери, Гкал/сут</span><div class="v">~${st.loss}</div></div><div class="kpi"><span class="mono muted">Риск прорыва</span><div class="v" style="color:${['','#ffd23f','#ff8a1f','#ff1f6a'][st.sev]}">${['','Низкий','Средний','Высокий'][st.sev]}</div></div></div>
-     <p class="muted" style="font-size:14px;margin-top:14px">${st.type==='burst'?'Похоже на аварийный прорыв — заявка уйдёт в теплосеть с пометкой «срочно».':'Заявка попадёт на карту и в очередь теплосети вашего города.'}</p>`;$('#send').disabled=false},1800)}
+     <p class="mono" style="font-size:11px;margin-top:14px;color:var(--sun)">${T!=null?`Воздух в ${J.Weather.in(sel.value)} сейчас ${J.Weather.fmt(T)}C (Open-Meteo) — учтено в расчёте потерь`:'Погода недоступна — расчёт по средней зимней температуре'}</p>
+     <p class="muted" style="font-size:14px;margin-top:8px">${st.type==='burst'?'Похоже на аварийный прорыв — заявка уйдёт в теплосеть с пометкой «срочно».':'Заявка попадёт на карту и в очередь теплосети вашего города.'}</p>`;$('#send').disabled=false},1800)}
 
 $('#send').onclick=async()=>{const b=$('#send'),c=sel.value,[la,lo]=J.CITIES[c];b.disabled=true;b.firstChild.textContent='Отправляем… ';$('#err').textContent='';
   try{const rep=await J.Data.addReport({city:c,lat:st.lat??la+(Math.random()-.5)*.02,lng:st.lng??lo+(Math.random()-.5)*.03,type:st.type,sev:st.sev,addr:$('#addr').value.trim(),anon:$('#anon').checked,loss:st.loss,photo:st.photo,comment:$('#cm').value.trim()});

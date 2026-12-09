@@ -17,6 +17,8 @@ head();document.addEventListener('DOMContentLoaded',paint);setTimeout(paint,300)
 const all=await J.Data.reports(),mine=all.filter(r=>r.author===u.id);
 $('#o1').textContent=mine.length;$('#o2').textContent=mine.filter(r=>r.status==='done').length;$('#o4').textContent=mine.reduce((s,r)=>s+(r.loss||0),0);
 $('#oc').textContent=u.city;
+J.Weather.city(u.city).then(w=>{if(!w||w.temp==null)return;const W=J.Weather,r=W.risk(w.temp),tx=W.text(w.code);
+  $('#owx').innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:44px;font-weight:800;letter-spacing:-.04em;color:${r.c}">${W.fmt(w.temp)}</span><div><div>${tx.icon} ${tx.text}, ощущается ${W.fmt(w.feels)}</div><div class="muted" style="font-size:13px">ветер ${Math.round(w.wind)} м/с · мин. за 3 дня ${W.fmt(Math.min(...w.min))}</div></div><span class="wx-badge" style="color:${r.c}">риск для труб: ${r.t}</span></div>`});
 const sevRow=r=>`<div class="list-row" style="grid-template-columns:14px 1fr auto;padding:12px 0"><span style="width:10px;height:10px;border-radius:50%;background:${J.TYPES[r.type].c}"></span><div><b style="font-size:14.5px">${J.TYPES[r.type].t}</b><div class="muted" style="font-size:13px">${esc(r.addr)}</div></div><span class="status ${J.STATUS[r.status].k}">${J.STATUS[r.status].t}</span></div>`;
 const cityAct=all.filter(r=>r.city===u.city&&r.status!=='done').slice(0,5);
 $('#ocity').innerHTML=cityAct.length?cityAct.map(sevRow).join(''):'<p class="muted">Активных утечек нет — тепло держится 🔥</p>';

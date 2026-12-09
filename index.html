@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZHILU — народная тепловая карта Казахстана</title><meta property="og:image" content="brand/avatar-text.png"><meta name="description" content="Жители фотографируют проталины на снегу — мы находим утечки тепла до аварии.">
 <link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
-<link rel="stylesheet" href="assets/style.css?v=1796791146"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1796791731"></head><body>
 <main id="home">
 <section class="hero" data-sec="hero" data-sec-name="Первый экран">
   <div id="hero-bg" data-thermal='{"n":8,"gain":1.05}'></div>
@@ -32,6 +32,16 @@
 </section>
 
 <div class="marquee" data-sec="marquee" data-sec-name="Бегущая строка городов"><div class="track"><span>Экибастуз</span><span>Риддер</span><span>Караганда</span><span>Темиртау</span><span>Павлодар</span><span>Усть-Каменогорск</span><span>Семей</span><span>Астана</span><span>Алматы</span><span>Экибастуз</span><span>Риддер</span><span>Караганда</span><span>Темиртау</span><span>Павлодар</span><span>Усть-Каменогорск</span><span>Семей</span><span>Астана</span><span>Алматы</span></div></div>
+
+<!-- live weather -->
+<section class="sec" data-sec="live" data-sec-name="Мороз прямо сейчас (погода)" style="padding:90px 0;border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:34px"><div><div class="num-label"><span class="mono">●</span><span class="mono muted">Прямо сейчас · Open-Meteo</span></div><h2 class="h1 rv" data-k="live.title">Мороз<br>сейчас</h2></div>
+      <div style="max-width:420px"><p class="lead rv" data-k="live.lead">Реальная температура в 15 городах. Чем сильнее мороз, тем выше нагрузка на трубы и тем опаснее любая утечка.</p>
+      <div id="wx-cold" class="mono" style="margin-top:14px;color:var(--sun)"></div></div></div>
+    <div class="wx-grid" id="wx-grid"><p class="muted">Загружаем погоду…</p></div>
+  </div>
+</section>
 
 <!-- editorial -->
 <section class="sec sec-paper" data-sec="insight" data-sec-name="Инсайт «Снег знает»">
@@ -83,14 +93,14 @@
 <!-- live numbers -->
 <section class="sec sec-red" style="overflow:hidden" data-sec="numbers" data-sec-name="Сезон в цифрах">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h1 rv" data-k="num.title">Сезон<br>в цифрах</h2><span class="mono">[ живые данные MVP ]</span></div>
+    <div class="sec-head"><h2 class="h1 rv" data-k="num.title">Сезон<br>в цифрах</h2><span class="mono">[ живые данные · обновлено <span id="k-upd">—</span> ]</span></div>
     <div class="kpis" style="margin:0">
-      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Заявок</span><div class="v" id="k1">0</div></div>
-      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Городов</span><div class="v" data-count="15">0</div></div>
-      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Устранено</span><div class="v" id="k3">0</div></div>
-      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Гкал/сут спасено*</span><div class="v" id="k4">0</div></div>
+      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Заявок от жителей</span><div class="v" id="k1">0</div></div>
+      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Пользователей</span><div class="v" id="k2">0</div></div>
+      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Утечек устранено</span><div class="v" id="k3">0</div></div>
+      <div class="kpi" style="background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)"><span class="mono">Городов на карте</span><div class="v" data-count="15">0</div></div>
     </div>
-    <p class="mono" style="margin-top:16px;opacity:.7">* оценка ИИ по площади проталины, демо</p>
+    <p class="mono" style="margin-top:16px;opacity:.7">Считаются только настоящие заявки и аккаунты из базы, без демо-точек.</p>
   </div>
 </section>
 
@@ -121,6 +131,6 @@
 </section>
 </main>
 
-<script src="assets/config.js?v=1796791146"></script><script src="assets/app.js?v=1796791146"></script>
-<script src="assets/pages/index.js?v=1796791146"></script>
+<script src="assets/config.js?v=1796791731"></script><script src="assets/app.js?v=1796791731"></script>
+<script src="assets/pages/index.js?v=1796791731"></script>
 </body></html>

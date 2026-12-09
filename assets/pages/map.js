@@ -52,5 +52,17 @@ document.addEventListener('change',async e=>{const s=e.target.closest('[data-st]
   try{await J.Data.setStatus(s.dataset.st,s.value);const r=all.find(x=>x.id===s.dataset.st);if(r)r.status=s.value;stats();draw();J.toast('Статус обновлён')}catch(x){J.toast(x.message)}});
 
 draw(!!fCity);
+
+/* живая погода: подписи температур на карте + строка по выбранному городу */
+const W=J.Weather,wxLine=document.createElement('div');wxLine.className='mono';wxLine.style.cssText='margin-top:12px;font-size:11px;color:var(--sun)';$('#sflt').after(wxLine);
+const wxLayer=window.L?L.layerGroup():null;let wxOn=true;
+const wxChip=document.createElement('button');wxChip.className='chip on';wxChip.textContent='🌡 Температура на карте';$('#sflt').append(wxChip);
+W.all().then(wx=>{
+  if(wxLayer){Object.entries(wx).forEach(([n,w])=>{if(w.temp==null)return;const r=W.risk(w.temp);
+    wxLayer.addLayer(L.marker(J.CITIES[n],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<span class="wx-pin" style="border-color:${r.c}">${W.fmt(w.temp)} <span style="opacity:.6;font-weight:500">${esc(n)}</span></span>`,iconSize:[0,0]})}))});
+    wxLayer.addTo(map)}
+  const upd=()=>{const n=$('#city').value,w=n&&wx[n];wxLine.textContent=w?`Сейчас в ${W.in(n)}: ${W.fmt(w.temp)}, ощущается ${W.fmt(w.feels)} · ветер ${Math.round(w.wind)} м/с · риск для труб: ${W.risk(w.temp).t}`:''};
+  upd();$('#city').addEventListener('change',upd)});
+wxChip.onclick=()=>{wxOn=!wxOn;wxChip.classList.toggle('on',wxOn);if(wxLayer)wxOn?wxLayer.addTo(map):wxLayer.remove()};
 const hid=q.get('id');if(hid&&markers[hid]){setTimeout(()=>{map.setView(markers[hid].getLatLng(),14);markers[hid].openPopup()},300)}
 })();

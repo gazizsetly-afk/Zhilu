@@ -185,7 +185,34 @@ const Auth={
   requestReset:email=>B.requestReset(email),
   setNewPassword:pw=>B.setNewPassword(pw),
 };
+/* ================= Погода (Open-Meteo, CC BY 4.0) — реальные данные ================= */
+const IN_CITY={'Экибастуз':'Экибастузе','Риддер':'Риддере','Алматы':'Алматы','Астана':'Астане','Караганда':'Караганде','Павлодар':'Павлодаре','Усть-Каменогорск':'Усть-Каменогорске','Семей':'Семее','Темиртау':'Темиртау','Шымкент':'Шымкенте','Актобе':'Актобе','Костанай':'Костанае','Петропавловск':'Петропавловске','Уральск':'Уральске','Кокшетау':'Кокшетау'};
+const WX_CODES=[[0,'☀','ясно'],[1,'🌤','малооблачно'],[2,'⛅','облачно'],[3,'☁','пасмурно'],[48,'🌫','туман'],[57,'🌦','морось'],[67,'🌧','дождь'],[77,'❄','снег'],[82,'🌧','ливень'],[86,'🌨','снегопад'],[99,'⛈','гроза']];
+const wxText=c=>{for(const [m,i,t] of WX_CODES)if(c<=m)return{icon:i,text:t};return{icon:'☁',text:''}};
+let wxPromise=null;
+const Weather={
+  all(){if(wxPromise)return wxPromise;
+    const c=LS.get('zhilu_wx',null);if(c&&Date.now()-c.t<10*60e3)return wxPromise=Promise.resolve(c.d);
+    const names=Object.keys(CITIES),q=k=>names.map(n=>CITIES[n][k].toFixed(3)).join(',');
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${q(0)}&longitude=${q(1)}&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_min,temperature_2m_max&wind_speed_unit=ms&timezone=auto&forecast_days=3`;
+    return wxPromise=fetch(url).then(r=>{if(!r.ok)throw new Error('weather '+r.status);return r.json()}).then(arr=>{
+      const d={};(Array.isArray(arr)?arr:[arr]).forEach((x,i)=>{const cu=x.current||{};d[names[i]]={temp:cu.temperature_2m,feels:cu.apparent_temperature,wind:cu.wind_speed_10m,code:cu.weather_code,time:cu.time,min:(x.daily||{}).temperature_2m_min||[],max:(x.daily||{}).temperature_2m_max||[],days:(x.daily||{}).time||[]}});
+      LS.set('zhilu_wx',{t:Date.now(),d});return d}).catch(e=>{console.warn('погода недоступна',e);wxPromise=null;return c?c.d:{}})},
+  async city(n){return (await this.all())[n]||null},
+  fmt:t=>t==null?'—':(t>0?'+':t<0?'−':'')+Math.abs(Math.round(t))+'°',
+  /* риск для теплосетей: чем холоднее, тем выше нагрузка и опаснее прорыв */
+  risk(t){if(t==null)return{k:0,t:'нет данных',c:'#888'};if(t<=-25)return{k:3,t:'критический',c:'#ff1f6a'};if(t<=-15)return{k:2,t:'высокий',c:'#ff8a1f'};if(t<=-5)return{k:1,t:'повышенный',c:'#ffd23f'};return{k:0,t:'обычный',c:'#7dffa8'}},
+  text:wxText, in:n=>IN_CITY[n]||n,
+};
+/* реальная статистика из базы (без демо-точек) */
+async function stats(){await ready;
+  if(B!==Remote||!sb){const r=await B.reports();return{reports:r.length,done:r.filter(x=>x.status==='done').length,users:Object.keys(LS.get('zhilu_users',{})).length,loss:r.filter(x=>x.status==='done').reduce((s,x)=>s+(x.loss||0),0)}}
+  const c=q=>q.then(({count})=>count||0);
+  const [reports,done,users]=await Promise.all([c(sb.from('reports').select('*',{count:'exact',head:true})),c(sb.from('reports').select('*',{count:'exact',head:true}).eq('status','done')),c(sb.from('profiles').select('*',{count:'exact',head:true}))]);
+  const r=await B.reports();return{reports,done,users,loss:r.filter(x=>x.status==='done').reduce((s,x)=>s+(x.loss||0),0)}}
+
 const Data={
+  stats,
   backend:()=>B.name+(B.offline?' — сервер недоступен':''),
   remote:()=>B===Remote,
   reports(){return repCache||(repCache=ready.then(()=>B.reports()).catch(e=>{console.error(e);return[]}).then(a=>[...a,...seedReports()]))},
@@ -241,7 +268,7 @@ function renderHeader(){
      <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a>${u.isAdmin?'<a href="zh-control.html">⛭ Админ-панель</a>':''}<hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
   const el=document.createElement('div');
-  el.innerHTML=`<div class="topbar"><div class="wrap"><span class="live">Сезон 2026–27 · <b id="tb-count">—</b>&nbsp;активных утечек</span><span class="hide-s">Сейчас в Экибастузе −27°C · ветер 9 м/с</span><span class="hide-s">KZ / RU</span></div></div>
+  el.innerHTML=`<div class="topbar"><div class="wrap"><span class="live">Сезон 2026–27 · <b id="tb-count">—</b>&nbsp;активных утечек</span><span class="hide-s" id="tb-wx" title="Погода: Open-Meteo, обновляется каждые 10 минут">Загружаем погоду…</span><span class="hide-s">KZ / RU</span></div></div>
   <header class="site"><div class="wrap"><a href="index.html" class="logo"><span class="logo-mark"></span>ZHILU<small>тепло<br>городов KZ</small></a>
   <nav class="main">${nav}</nav><div class="hdr-r">${right}<button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button></div></div></header>
   <nav class="mnav" id="mnav">${nav}${u?'<a href="profile.html">Профиль</a>':'<a href="login.html">Войти</a><a href="register.html">Регистрация</a>'}</nav>`;
@@ -252,6 +279,8 @@ function renderHeader(){
   const top=Data.ads('top')[0];
   if(top&&!sessionStorage.getItem('zhilu_ad_closed_'+top.id)){const d=document.createElement('div');d.className='ad-top';d.innerHTML=adHTML(top,'top')+`<button class="ad-x" aria-label="Закрыть рекламу">×</button>`;
     el.append(d);d.querySelector('.ad-x').onclick=()=>{sessionStorage.setItem('zhilu_ad_closed_'+top.id,1);d.remove()}}
+  const wc=(u&&CITIES[u.city])?u.city:'Экибастуз';
+  Weather.city(wc).then(w=>{const e=$('#tb-wx');if(!e)return;e.textContent=w&&w.temp!=null?`Сейчас в ${Weather.in(wc)} ${Weather.fmt(w.temp)}C · ${Weather.text(w.code).text} · ветер ${Math.round(w.wind)} м/с`:'Погода временно недоступна'});
   Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
   $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
   if(u){$('#uchip').onclick=e=>{e.stopPropagation();$('#udd').classList.toggle('open')};document.addEventListener('click',()=>$('#udd')?.classList.remove('open'));
@@ -283,7 +312,7 @@ function renderFooter(){
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
    <form class="newsletter" id="nl"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
   </div><div class="foot-word">ZHILU</div>
-  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><span>Сделано в Казахстане ✳ Астана · Экибастуз</span></div></div>`;
+  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><span>Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="text-decoration:underline">Open-Meteo</a> (CC BY 4.0) · Сделано в Казахстане ✳</span></div></div>`;
   document.body.append(f);
   $('#nl').onsubmit=async e=>{e.preventDefault();const em=e.target.querySelector('input').value;
     try{await Data.lead('newsletter',{email:em});e.target.reset();toast('Готово! Первая сводка — в понедельник')}catch(x){toast(x.message)}};
@@ -330,7 +359,7 @@ function thermalAvatar(seed){const box=document.createElement('div');const cv=th
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,256,256);return c.toDataURL('image/jpeg',.85)}
 function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:''}
 
-window.JYLU={$,$$,LS,Auth,Data,Admin,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
+window.JYLU={$,$$,LS,Auth,Data,Admin,Weather,ready,siteReady:sitePromise,get site(){return site},PALETTES,applyTheme,applyContent,adHTML,NAV,CITIES,TYPES,STATUS,toast,thermal,thermalAll,reveal,counters,initials,level,requireAuth,fmtDate,rng,esc,formData,
   squareImage,thermalAvatar,paintAvatar,get user(){return user}};
 document.addEventListener('DOMContentLoaded',async()=>{applyContent();thermalAll();applyContent();reveal();counters();
   const first=JSON.stringify([site,ads]);

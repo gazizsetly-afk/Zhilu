@@ -373,3 +373,16 @@ footer.site{border-top:1px solid var(--line);padding:80px 0 30px;background:#070
 .ad-map .ad-img{width:52px;height:52px}
 .ad-map .btn{padding:7px 12px;font-size:12px}
 @media (max-width:640px){.ad-top .ad{padding:10px 50px 10px 18px}.ad-top .btn{display:none}}
+
+/* ---------- живая погода ---------- */
+.wx-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.wx{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--ink2);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.wx:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.wx .t{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 4px}
+.wx .c{font-weight:600;font-size:14px}
+.wx .s{font-size:12px;color:var(--muted)}
+.wx i{position:absolute;left:0;right:0;bottom:0;height:3px}
+.wx-badge{display:inline-flex;gap:6px;align-items:center;font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid currentColor}
+.wx-pin{font:700 12px var(--f);color:#fff;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:3px 8px;white-space:nowrap;transform:translate(-50%,-50%);display:inline-block}
+@media (max-width:1080px){.wx-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.wx-grid{grid-template-columns:repeat(2,1fr)}}
