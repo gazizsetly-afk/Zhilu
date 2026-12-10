@@ -14,7 +14,7 @@ $('#n1').onclick=()=>{if(st.type==='apt'){const t=$('#rt').value;if(t===''||isNa
 
 const sel=$('#city');Object.keys(J.CITIES).forEach(c=>sel.add(new Option(c,c)));sel.value=J.CITIES[u.city]?u.city:'Астана';
 let map=null,pin=null;
-if(window.L){map=L.map('pmap').setView(J.CITIES[sel.value],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+if(window.L){const touch=matchMedia('(pointer:coarse)').matches&&innerWidth<=1080;map=L.map('pmap',{dragging:!touch,tap:false,scrollWheelZoom:!touch}).setView(J.CITIES[sel.value],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
   const put=ll=>{st.lat=ll.lat;st.lng=ll.lng;if(pin)pin.setLatLng(ll);else pin=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="heat-pin" style="width:18px;height:18px;background:#ff3b1f"></div>',iconSize:[18,18]})}).addTo(map)};
   map.on('click',e=>put(e.latlng));sel.onchange=()=>map.flyTo(J.CITIES[sel.value],12);
   $('#geo').onclick=e=>{e.preventDefault();if(!navigator.geolocation)return J.toast('Геолокация недоступна');navigator.geolocation.getCurrentPosition(p=>{const ll=L.latLng(p.coords.latitude,p.coords.longitude);put(ll);map.flyTo(ll,15)},()=>J.toast('Не удалось определить местоположение'))};

@@ -331,7 +331,7 @@ function renderHeader(){
     e.innerHTML=r.items.filter(x=>['USD','EUR','RUB','CNY'].includes(x.code)).map(x=>`${x.code} ${Live.num(x.rate)} ${Live.arrow(x.change)}`).join(' &nbsp;·&nbsp; ')});
   Weather.city(wc).then(w=>{const e=$('#tb-wx');if(!e)return;e.textContent=w&&w.temp!=null?`Сейчас в ${Weather.in(wc)} ${Weather.fmt(w.temp)}C · ${Weather.text(w.code).text} · ветер ${Math.round(w.wind)} м/с`:'Погода временно недоступна'});
   Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
-  $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
+  $('#burger').onclick=()=>{const o=$('#mnav').classList.toggle('open');document.body.classList.toggle('menu-open',o)};
   if(u)Data.notifications().then(list=>{if(!list)return;const bell=$('#bell');if(!bell)return;bell.hidden=false;
     const draw=()=>{const n=list.filter(x=>!x.read).length;$('#bell-n').hidden=!n;$('#bell-n').textContent=n>9?'9+':n;
       $('#bell-list').innerHTML=list.length?list.map(x=>`<a href="${esc(safeUrl(x.link)||'#')}" class="bell-it${x.read?'':' new'}"><span>${esc(x.text)}</span><small>${new Date(x.created_at||x.date).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></a>`).join(''):'<p class="muted" style="padding:12px;font-size:14px">Пока пусто. Здесь будут статусы ваших заявок и подтверждения соседей.</p>'};

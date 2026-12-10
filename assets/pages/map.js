@@ -11,7 +11,11 @@ $('#city').onchange=e=>{fCity=e.target.value;draw(true)};
 
 let map=null,layer=null;
 if(window.L){
-  map=L.map('map').setView([48.5,68],5);
+  /* на телефоне один палец листает страницу, а карту двигают двумя пальцами — иначе со страницы карты не уйти */
+  const touch=matchMedia('(pointer:coarse)').matches&&innerWidth<=1080;
+  map=L.map('map',{dragging:!touch,tap:false,scrollWheelZoom:!touch}).setView([48.5,68],5);
+  if(touch){const h=document.createElement('div');h.className='map-hint';h.textContent=window.ZHILU_LANG==='kk'?'Картаны екі саусақпен жылжытыңыз':'Двигайте карту двумя пальцами';$('#map').appendChild(h);
+    $('#map').addEventListener('touchstart',e=>{if(e.touches.length>1)h.style.opacity=0},{passive:true});}
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(map);
   layer=L.layerGroup().addTo(map);
 }else{$('#map').innerHTML='<div style="display:grid;place-items:center;height:100%;color:#888">Карта не загрузилась — проверьте интернет</div>'}

@@ -523,3 +523,49 @@ html.nav-in::after{animation:nav-safe 0s 2s forwards}
 .install-bar b{display:block;font-size:15px}
 .install-bar span{font-size:13px;color:var(--muted)}
 .install-bar .ad-x{position:static;transform:none}
+
+/* ===== Телефоны: меню поверх всего, карта не перекрывает интерфейс ===== */
+html,body{overflow-x:clip}
+.map-shell,#map,#pmap,.leaflet-container{isolation:isolate;position:relative;z-index:0}
+@media (max-width:1080px){
+  header.site{z-index:1300}
+  .mnav.open{position:fixed;inset:0;z-index:1250;padding:92px 22px 30px;overflow-y:auto;overscroll-behavior:contain}
+  .mnav a{font-size:28px}
+  body.menu-open{overflow:hidden}
+  body.menu-open header.site{transform:none!important;background:var(--ink)}
+  .burger{position:relative;flex:none}
+  .burger span{transition:transform .25s,opacity .25s}
+  body.menu-open .burger span:first-child{transform:translateY(2.75px) rotate(45deg)}
+  body.menu-open .burger span:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+}
+@media (max-width:640px){
+  header.site .wrap{height:60px;gap:10px}
+  .logo{font-size:19px;gap:8px;flex:none}
+  .logo-mark{width:32px;height:32px}
+  .logo small{display:none}
+  .hdr-r{gap:6px;min-width:0}
+  .hdr-r .btn-sm{padding:9px 13px;font-size:13px}
+  .lang-sw{flex:none}
+  .user-chip{padding:3px;gap:0}
+  .user-chip>span:not(.avatar){display:none}
+  .burger{width:40px;height:40px}
+  .mnav.open{padding-top:84px}
+  #map{height:56vh;min-height:320px}
+  .map-side .top{padding:18px}
+  .map-item{padding:14px 18px}
+  .map-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:1001;background:rgba(10,10,10,.82);color:#fff;font-size:12.5px;padding:7px 12px;border-radius:99px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+  .h1{word-break:break-word;hyphens:auto}
+  input,select,textarea,.input{font-size:16px!important}
+  .modal{max-height:calc(100dvh - 40px);overflow-y:auto}
+  .toast{max-width:calc(100vw - 32px);text-align:center}
+}
+@media (min-width:641px){.map-hint{display:none}}
+@media (max-width:640px){
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .foot-grid>:first-child,.foot-grid>:last-child{grid-column:1/-1}
+  .foot-grid input{min-width:0;width:100%}
+  .auth{grid-template-columns:minmax(0,1fr)}
+  .auth-art{min-height:240px}
+  .auth-art .inner{padding:24px}
+  .auth-form{padding:36px 18px}
+}
