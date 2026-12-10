@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Как работает — ZHILU</title><meta name="description" content="Снег как тепловизор: фото проталины, оценка потерь с учётом мороза, подтверждения соседей и ремонт."><link rel="canonical" href="https://gazizsetly-afk.github.io/Zhilu/how.html"><meta property="og:type" content="website"><meta property="og:site_name" content="ZHILU"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Как работает ZHILU"><meta property="og:description" content="Снег как тепловизор: фото проталины, оценка потерь с учётом мороза, подтверждения соседей и ремонт."><meta property="og:url" content="https://gazizsetly-afk.github.io/Zhilu/how.html"><meta property="og:image" content="https://gazizsetly-afk.github.io/Zhilu/brand/avatar-text.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg"><link rel="apple-touch-icon" href="brand/avatar.png">
-<link rel="stylesheet" href="assets/style.css?v=1796888680"><script>try{if(sessionStorage.getItem("zhilu_nav"))document.documentElement.classList.add("nav-in")}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1796889447"><script>try{if(sessionStorage.getItem("zhilu_nav"))document.documentElement.classList.add("nav-in")}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <section class="phero">
   <div data-thermal='{"n":7,"seed":13}'></div>
   <div style="position:absolute;inset:0;background:rgba(10,10,10,.55);z-index:1"></div>
@@ -30,7 +30,7 @@
       <div><div class="num-label"><span class="mono">Технология</span></div><h2 class="h1 rv">Физика<br>снега</h2>
         <p style="font-size:19px;margin-top:24px;max-width:38ch" class="rv">Снег — это бесплатный тепловизор размером с город. Если над трубой при −20° образуется проталина, значит через изоляцию уходит много тепла. Чем больше площадь и чем сильнее мороз, тем больше утечка.</p></div>
       <div class="card rv" style="transform:none;background:#111;color:#fff;border:0">
-        <div class="mono" style="opacity:.6">Модель потерь · v0.3</div>
+        <div class="mono" style="opacity:.6">Модель потерь · v0.3 · C++ → WebAssembly</div>
         <pre class="loss-model" style="font-family:var(--fm);font-size:13.5px;line-height:1.8;margin-top:16px;white-space:pre-wrap;color:#ffd9c9">Q ≈ k · S<sub>проталины</sub> · (T<sub>трубы</sub> − T<sub>воздуха</sub>)
 risk = f(Q, возраст_сети, история_прорывов,
          кол-во_подтверждений)
@@ -40,6 +40,7 @@ risk = f(Q, возраст_сети, история_прорывов,
 # возраст — из открытых данных акимата</span></pre>
         <div class="bar" style="margin-top:20px"><i style="left:72%"></i></div>
         <div class="mono" style="display:flex;justify-content:space-between;opacity:.6"><span>норма</span><span>прорыв</span></div>
+        <p class="mono" style="font-size:11.5px;line-height:1.6;opacity:.75;margin-top:16px">Модель написана на C++17 (cpp/zhilu_model.cpp): в браузере она работает через WebAssembly, на сервере ZHILU (server/main.cpp) — как обычная программа. Один код — одна оценка везде.</p>
       </div>
     </div>
   </div>
@@ -65,5 +66,5 @@ risk = f(Q, возраст_сети, история_прорывов,
     <details><summary>Мои данные в безопасности?</summary><p>На карте видны только тип утечки, адрес и фото. Имя автора на карте не показывается. Данные хранятся в защищённой базе, аккаунт можно удалить в любой момент.</p></details>
   </div>
 </section>
-<script src="assets/config.js?v=1796888680"></script><script src="assets/app.js?v=1796888680"></script><script src="assets/i18n.js?v=1796888680"></script><script src="assets/motion.js?v=1796888680"></script>
+<script src="assets/config.js?v=1796889447"></script><script src="assets/app.js?v=1796889447"></script><script src="assets/i18n.js?v=1796889447"></script><script src="assets/motion.js?v=1796889447"></script>
 </body></html>

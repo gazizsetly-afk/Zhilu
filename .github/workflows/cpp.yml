@@ -1,0 +1,59 @@
+name: C++ (модель → WebAssembly, сервер, тесты)
+
+on:
+  push:
+    branches: [main]
+    paths: ['cpp/**', 'server/**', '.github/workflows/cpp.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpp-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Тесты модели (g++)
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror cpp/test_model.cpp cpp/zhilu_model.cpp -o test_model
+          ./test_model
+
+      - name: Сборка и проверка HTTP-сервера (g++)
+        run: |
+          make -C server
+          ./server/zhilu-server --port 8099 --root . --data /tmp/zhilu-data &
+          sleep 1
+          curl -fsS http://127.0.0.1:8099/api/health
+          curl -fsS "http://127.0.0.1:8099/api/estimate?type=burst&air=-30&photo=1"
+          curl -fsS -o /dev/null http://127.0.0.1:8099/index.html
+          kill %1
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: Компиляция модели в WebAssembly (em++)
+        run: |
+          mkdir -p assets/wasm
+          em++ -std=c++17 -O2 --no-entry -sSTANDALONE_WASM -sFILESYSTEM=0 \
+            -sEXPORTED_FUNCTIONS=_zh_estimate,_zh_conf,_zh_loss,_zh_sev,_zh_risk,_zh_priority,_zh_version \
+            cpp/zhilu_model.cpp cpp/wasm_api.cpp -o assets/wasm/zhilu_model.wasm
+          ls -l assets/wasm
+
+      - name: Сохранить .wasm в репозиторий
+        run: |
+          if git diff --quiet --exit-code -- assets/wasm && git ls-files --error-unmatch assets/wasm/zhilu_model.wasm >/dev/null 2>&1; then
+            echo "WebAssembly не изменился"; exit 0; fi
+          git config user.name "zhilu-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/wasm/zhilu_model.wasm
+          git commit -m "C++ → WebAssembly: модель оценки утечки"
+          git pull --rebase origin main
+          git push

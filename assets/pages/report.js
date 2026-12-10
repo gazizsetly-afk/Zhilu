@@ -25,16 +25,12 @@ $('#n2').onclick=()=>{if(!$('#addr').value.trim())return J.toast('Укажите
 function analyze(){$('#send').disabled=true;$('#ai').innerHTML='<div class="mono">Считаем с учётом погоды…</div><div style="overflow:hidden;margin-top:14px"><div class="scan"></div></div>';
   const wxP=J.Weather.city(sel.value);
   setTimeout(async()=>{const w=await wxP,T=w&&w.temp!=null?w.temp:null;
-    const base={melt:.86,steam:.91,burst:.97,cold:.64,ice:.72,apt:.6}[st.type];
-    /* проталина при сильном морозе — более уверенный признак утечки */
-    const coldBoost=T==null?0:Math.max(0,Math.min(.06,(-T)/400));
-    const conf=Math.min(99,Math.round((base-(st.photo?0:.15)+coldBoost+Math.random()*.04)*100));
-    /* потери растут с разницей температур теплоносителя (~70°) и воздуха */
-    const dT=T==null?80:Math.max(40,70-T),k=dT/80;
-    st.sev=st.type==='burst'?3:st.type==='cold'?1:st.type==='apt'?(st.roomTemp<14?3:st.roomTemp<18?2:1):(T!=null&&T<=-20?3:2);
-    st.loss=Math.round({melt:40,steam:65,burst:140,cold:12,ice:25,apt:8}[st.type]*k*(.85+Math.random()*.3));
+    /* расчёт делает модель на C++ (WebAssembly), см. cpp/zhilu_model.cpp */
+    const M=window.ZHILU_MODEL;await M.ready;
+    const est=M.estimate({type:st.type,air:T,photo:!!st.photo,room:st.type==='apt'?st.roomTemp:null,seed:(Date.now()%2147483646)+1});
+    const conf=est.conf;st.sev=est.sev;st.loss=est.loss;
     st.air=T;
-    $('#ai').innerHTML=`<div class="mono" style="color:var(--sun)">✓ Готово · расчёт ZHILU: тип признака + мороз (не нейросеть)</div>
+    $('#ai').innerHTML=`<div class="mono" style="color:var(--sun)">✓ Готово · ${M.engine==='wasm'?'модель ZHILU на C++ (WebAssembly)':'модель ZHILU'}: тип признака + мороз (не нейросеть)</div>
      <div class="kpis" style="margin:18px 0 0;grid-template-columns:repeat(3,1fr)"><div class="kpi"><span class="mono muted">Похоже на утечку</span><div class="v">${conf}%</div></div><div class="kpi"><span class="mono muted">Потери, Гкал/сут</span><div class="v">~${st.loss}</div></div><div class="kpi"><span class="mono muted">Риск прорыва</span><div class="v" style="color:${['','#ffd23f','#ff8a1f','#ff1f6a'][st.sev]}">${['','Низкий','Средний','Высокий'][st.sev]}</div></div></div>
      <p class="mono" style="font-size:11px;margin-top:14px;color:var(--sun)">${T!=null?`Воздух в ${J.Weather.in(sel.value)} сейчас ${J.Weather.fmt(T)}C (Open-Meteo) — учтено в расчёте потерь`:'Погода недоступна — расчёт по средней зимней температуре'}</p>
      <p class="muted" style="font-size:14px;margin-top:8px">${st.type==='burst'?'Похоже на аварийный прорыв — заявка уйдёт в теплосеть с пометкой «срочно».':(st.type==='apt'?(st.roomTemp<18?`В квартире ${st.roomTemp}°C — ниже нормы (+18 °C). После отправки поможем передать жалобу в акимат или 109.`:'Температура в норме, но заявка поможет увидеть проблемы дома.'):'Заявка попадёт на карту. После отправки сможете сразу передать её в акимат или 109.')}</p>`;$('#send').disabled=false},1800)}

@@ -377,7 +377,7 @@ function renderFooter(){
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
    <form class="newsletter" id="nl"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
   </div><div class="foot-word">ZHILU</div>
-  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><span>Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="text-decoration:underline">Open-Meteo</a> (CC BY 4.0) · Сделано в Казахстане ✳</span></div></div>`;
+  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><span class="mono" id="cpp-badge" hidden title="Сайт отдаёт HTTP-сервер ZHILU, написанный на C++17">● Сервер: C++17</span><span>Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="text-decoration:underline">Open-Meteo</a> (CC BY 4.0) · Сделано в Казахстане ✳</span></div></div>`;
   document.body.append(f);
   $('#nl').onsubmit=async e=>{e.preventDefault();const em=e.target.querySelector('input').value;
     try{await Data.lead('newsletter',{email:em});e.target.reset();toast('Готово! Первая сводка — в понедельник')}catch(x){toast(x.message)}};
@@ -510,5 +510,7 @@ document.addEventListener('DOMContentLoaded',async()=>{applyContent();thermalAll
   const first=JSON.stringify([site,ads]);
   await Promise.all([ready,Promise.race([sitePromise,new Promise(r=>setTimeout(r,2500))])]);
   renderHeader();if(!document.body.dataset.bare)renderFooter();
+  /* если сайт открыт через C++-сервер ZHILU (server/main.cpp) — показываем это в подвале */
+  fetch('api/health',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(h=>{const b=document.getElementById('cpp-badge');if(b&&h&&/C\+\+/.test(h.server||''))b.hidden=false}).catch(()=>{});
   await sitePromise;if(JSON.stringify([site,ads])!==first){applyTheme();applyContent()}});
 })();
