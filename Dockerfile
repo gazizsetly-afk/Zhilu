@@ -7,7 +7,7 @@ COPY server ./server
 RUN make -C server CXXFLAGS="-std=c++17 -O2 -Wall -Wextra -pthread -static-libstdc++ -static-libgcc" \
  && g++ -std=c++17 cpp/test_model.cpp cpp/zhilu_model.cpp -o /tmp/t && /tmp/t
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 WORKDIR /app
 COPY --from=build /src/server/zhilu-server /app/zhilu-server
 COPY . /app/site
