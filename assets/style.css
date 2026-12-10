@@ -569,3 +569,62 @@ html,body{overflow-x:clip}
   .auth-art .inner{padding:24px}
   .auth-form{padding:36px 18px}
 }
+
+/* ===== Телефоны: компактная шкала шрифтов, кнопок и отступов ===== */
+@media (max-width:640px){
+  body{font-size:15px}
+  .hero-title{font-size:clamp(40px,12.5vw,54px);line-height:.86}
+  .h-giant{font-size:clamp(40px,12vw,52px);line-height:.88}
+  .h1{font-size:clamp(30px,9vw,38px);line-height:.95}
+  .h2{font-size:clamp(25px,7.2vw,30px);line-height:1}
+  .h3{font-size:19px}
+  .lead{font-size:15.5px;line-height:1.5}
+  .ed-big{font-size:clamp(36px,11vw,46px);line-height:.9}
+  .ed-script{font-size:clamp(34px,10vw,44px)}
+  .sticky-note{font-size:20px;padding:12px 14px}
+  .temp-card .big{font-size:44px}
+  .col .pct{font-size:44px}
+  .kpi .v{font-size:30px}
+  .plan .price{font-size:36px}
+  .wx .t{font-size:26px}
+  .article h2{font-size:22px}
+  .member .ph .ini{font-size:72px}
+  .foot-word{font-size:24vw;margin-top:36px}
+  .marquee .track{font-size:22px;gap:30px}
+  .curtain-in{font-size:40px}
+  .avatar-xl{width:88px;height:88px;font-size:32px}
+  .mnav a{font-size:22px;padding:11px 0}
+  .btn{padding:11px 17px;font-size:14px;gap:8px}
+  .btn-sm{padding:7px 12px;font-size:12.5px}
+  .hdr-r .btn-sm{padding:7px 12px;font-size:12.5px}
+  .chip{padding:6px 10px;font-size:12px}
+  .sec{padding:56px 0}
+  .phero .wrap{padding-top:48px;padding-bottom:36px}
+  .hero .wrap{padding-top:36px;padding-bottom:32px;gap:24px}
+  .card{padding:20px}
+  .sec-head{margin-bottom:28px}
+  p{line-height:1.5}
+}
+@media (max-width:640px){
+  [style*="font-size:44px"],[style*="font-size: 44px"],[style*="font-size:42px"],[style*="font-size: 42px"],[style*="font-size:40px"],[style*="font-size: 40px"],[style*="font-size:38px"],[style*="font-size: 38px"]{font-size:30px!important}
+  [style*="font-size:34px"],[style*="font-size: 34px"],[style*="font-size:30px"],[style*="font-size: 30px"]{font-size:24px!important}
+  [style*="font-size:26px"],[style*="font-size: 26px"],[style*="font-size:24px"],[style*="font-size: 24px"],[style*="font-size:23px"],[style*="font-size: 23px"],[style*="font-size:22px"],[style*="font-size: 22px"]{font-size:19px!important}
+  [style*="font-size:20px"],[style*="font-size: 20px"],[style*="font-size:19px"],[style*="font-size: 19px"],[style*="font-size:18px"],[style*="font-size: 18px"]{font-size:16px!important}
+  .faq summary{font-size:17px}
+  .faq summary::after{font-size:22px}
+  .faq details{padding:16px 0}
+}
+@media (max-width:640px){
+  .phero[style*="min-height"]{min-height:52vh!important}
+  .hero{min-height:0}
+  .prof-head .wrap{padding-top:36px;padding-bottom:28px;gap:18px}
+}
+@media (max-width:640px){
+  .auth-art{min-height:170px}
+  .auth-art .inner{padding:18px;gap:6px}
+  .auth-art .h-giant{font-size:clamp(30px,9.5vw,40px)!important}
+  .auth-art .hand{font-size:20px!important;margin-top:6px!important}
+  .auth-art .inner>.mono:last-child{display:none}
+  .auth-form{padding:26px 18px 40px}
+}
+@media (max-width:640px){.input{padding:10px 13px;border-radius:10px}.field{margin-bottom:12px}}
