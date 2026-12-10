@@ -236,7 +236,8 @@ const Weather={
 let livePromise=null;
 const Live={
   load(){return livePromise||(livePromise=fetch('data/live.json?t='+Math.floor(Date.now()/300e3)).then(r=>{if(!r.ok)throw new Error('live '+r.status);return r.json()})
-    .then(d=>{LS.set('zhilu_live',d);return d}).catch(e=>{console.warn('живые данные недоступны',e);return LS.get('zhilu_live',{})}))},
+    .then(d=>{LS.set('zhilu_live',d);return d}).catch(e=>{console.warn('живые данные недоступны',e);return LS.get('zhilu_live',{})})
+    .then(d=>{if(window.ZHILU_LANG==='kk'&&d&&d.news_kk&&(d.news_kk.items||[]).length)d=Object.assign({},d,{news:d.news_kk});return d}))},
   async rates(){return ((await this.load()).rates)||{items:[]}},
   async news(){return ((await this.load()).news)||{items:[],sources:[]}},
   ago(iso){const m=Math.round((Date.now()-new Date(iso))/60e3);if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})},

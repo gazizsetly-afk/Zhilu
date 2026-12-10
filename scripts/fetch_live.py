@@ -25,6 +25,12 @@ FEEDS = [
     ('Kursiv', 'https://kursiv.media/feed/'),
     ('NUR.KZ', 'https://www.nur.kz/rss/all.rss'),
 ]
+FEEDS_KK = [
+    ('Tengrinews', 'https://kaz.tengrinews.kz/news.rss'),
+    ('NUR.KZ', 'https://kaz.nur.kz/rss/all.rss'),
+    ('Egemen Qazaqstan', 'https://egemen.kz/rss'),
+]
+HEAT_KK = re.compile(r'(жылу|жылыт|ЖЭО|қазандық|аяз|коммунал|ТКШ|құбыр|газбен жабдық|жарықсыз|электрсіз)', re.I)
 HEAT = re.compile(r'\b(тепл|отоплен|тэц|котельн|теплосет|теплоснаб|мороз|холод|авари|коммунал|жкх|труб|газоснаб|электроснаб|энергоснаб|отключен)', re.I)
 
 
@@ -71,9 +77,9 @@ def clean(t):
     return re.sub(r'\s+', ' ', t)
 
 
-def news():
+def news(feeds=FEEDS, heat=HEAT):
     items, ok = [], []
-    for name, url in FEEDS:
+    for name, url in feeds:
         try:
             root = ET.fromstring(get(url))
         except Exception as e:  # источник недоступен — пропускаем
@@ -88,8 +94,10 @@ def news():
                 dt = parsedate_to_datetime(it.findtext('pubDate')).astimezone(timezone.utc)
             except Exception:
                 dt = datetime.now(timezone.utc)
+            if (datetime.now(timezone.utc) - dt).days > 7:  # старые записи в ленте не показываем
+                continue
             items.append({'title': title[:220], 'link': link, 'source': name, 'date': dt.isoformat(timespec='seconds'),
-                          'heat': bool(HEAT.search(title))})
+                          'heat': bool(heat.search(title))})
             n += 1
             if n >= 30:
                 break
@@ -128,9 +136,11 @@ def main():
         data['rates'] = old.get('rates')
     n = news()
     data['news'] = n if n['items'] else old.get('news', {'sources': [], 'items': []})
+    nk = news(FEEDS_KK, HEAT_KK)
+    data['news_kk'] = nk if nk['items'] else old.get('news_kk', {'sources': [], 'items': []})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(data, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('rates', len((data.get('rates') or {}).get('items', [])), 'news', len(data['news']['items']), 'sources', data['news']['sources'])
+    print('rates', len((data.get('rates') or {}).get('items', [])), 'news', len(data['news']['items']), 'sources', data['news']['sources'], 'kk', len(data['news_kk']['items']))
 
 
 if __name__ == '__main__':
