@@ -42,4 +42,6 @@ GitHub Actions (`.github/workflows/cpp.yml`) при каждом изменен�
 (результаты совпадают с C++ при одинаковом зерне).
 
 ## Хостинг сервера
-`Dockerfile` в корне репозитория: подходит для Render, Fly.io, Railway или любого VPS (порт берётся из `PORT`).
+Сервер работает на Render: **https://zhilu-cpp.onrender.com** (проверка: https://zhilu-cpp.onrender.com/api/health).
+`Dockerfile` и `render.yaml` в корне репозитория; после каждого push в `main` Render пересобирает сервер сам.
+Бесплатный тариф: после ~15 минут без посещений сервер засыпает, первое открытие — до минуты.
