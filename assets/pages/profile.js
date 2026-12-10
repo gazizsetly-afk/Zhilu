@@ -60,7 +60,16 @@ $('#del').onclick=async()=>{if(!confirm('Удалить аккаунт и все
 /* Telegram */
 const tgBtn=$('#tg-link');
 if(tgBtn){if(!(window.ZHILU_CONFIG||{}).telegramBot){tgBtn.textContent='Бот скоро появится';tgBtn.disabled=true}
-  tgBtn.onclick=async()=>{try{const url=await A.telegramLink();window.open(url,'_blank','noopener');J.toast('Откройте Telegram и нажмите «Start»')}catch(x){J.toast(x.message)}}}
+  tgBtn.onclick=async()=>{try{const url=await A.telegramLink();window.open(url,'_blank','noopener');J.toast('Откройте Telegram и нажмите «Start»')}catch(x){J.toast(x.message)}};
+  const bot=((window.ZHILU_CONFIG||{}).telegramBot||'').replace(/^@/,'');
+  /* статус привязки: проверяем при открытии и когда человек возвращается из Telegram */
+  const tgDraw=async()=>{const ok=await A.telegramLinked();if(ok===null)return;
+    $('#tg-state').hidden=!ok;tgBtn.hidden=ok;$('#tg-unlink').hidden=!ok;$('#tg-open').hidden=!ok||!bot;if(bot)$('#tg-open').href='https://t.me/'+bot;
+    tgBtn.closest('.card').classList.toggle('tg-linked',ok);return ok};
+  tgDraw();let was=null;
+  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;const ok=await tgDraw();if(ok&&was===false)J.toast('Telegram привязан ✓');was=ok});
+  A.telegramLinked().then(v=>{was=v});
+  $('#tg-unlink').onclick=async()=>{if(!confirm('Отвязать Telegram? Уведомления о заявках перестанут приходить в бот.'))return;try{await A.telegramUnlink();await tgDraw();J.toast('Telegram отвязан')}catch(x){J.toast(x.message)}}}
 /* SOS: экстренные номера + заявка «нет отопления в доме» на карте + готовая жалоба в акимат */
 $('#sos').onclick=()=>{const m=J.modal(`<div style="display:flex;justify-content:space-between;gap:12px"><h3 class="h3">Пропало отопление</h3><button class="btn btn-ghost btn-sm" data-close>✕</button></div>
   <p class="muted" style="font-size:14px;margin-top:6px">Если есть угроза жизни (дети, пожилые, прорыв горячей воды) — сразу звоните:</p>

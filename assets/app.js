@@ -210,6 +210,8 @@ const Auth={
     const code=[...crypto.getRandomValues(new Uint8Array(9))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
     const {error}=await sb.from('profiles').update({tg_link_code:code}).eq('id',user.id);if(error)fail(error);
     return 'https://t.me/'+bot+'?start='+code},
+  async telegramLinked(){if(B!==Remote||!user)return false;const {data,error}=await sb.rpc('my_telegram_linked');if(error){console.warn(error);return null}return !!data},
+  async telegramUnlink(){if(B!==Remote)return;const {error}=await sb.rpc('telegram_unlink');if(error)fail(error)},
   requestReset:email=>B.requestReset(email),
   setNewPassword:pw=>B.setNewPassword(pw),
 };
@@ -314,11 +316,16 @@ function renderHeader(){
     <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}" style="width:30px;height:30px;font-size:12px;${avatarStyle(u)}">${esc(initials(u.name))}</div><span class="hide-s">${esc((u.name||'').split(' ')[0])}</span>
      <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a>${u.isAdmin?'<a href="zh-control.html">⛭ Админ-панель</a>':''}<hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
+  const mnav=NAV.filter(([h])=>!hiddenNav.includes(h)).map(([h,t],i)=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}"><em>${String(i+1).padStart(2,'0')}</em><span>${esc((site.nav&&site.nav.labels&&site.nav.labels[h])||t)}</span><i>→</i></a>`).join('');
   const el=document.createElement('div');
   el.innerHTML=`<div class="topbar"><div class="wrap"><span class="live">Сезон 2026–27 · <b id="tb-count">—</b>&nbsp;активных утечек</span><span class="hide-s" id="tb-wx" title="Погода: Open-Meteo, обновляется каждые 10 минут">Загружаем погоду…</span><a class="hide-s" id="tb-fx" href="news.html#rates" title="Официальный курс Национального банка РК">KZ / RU</a></div></div>
   <header class="site"><div class="wrap"><a href="index.html" class="logo"><span class="logo-mark"></span>ZHILU<small>тепло<br>городов KZ</small></a>
   <nav class="main">${nav}</nav><div class="hdr-r">${right}<button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button></div></div></header>
-  <nav class="mnav" id="mnav">${nav}${u?'<a href="profile.html">Профиль</a>':'<a href="login.html">Войти</a><a href="register.html">Регистрация</a>'}</nav>`;
+  <nav class="mnav" id="mnav"><div class="mnav-list">${mnav}</div>
+   <a class="btn btn-red mnav-cta" href="report.html">＋ Сообщить об утечке</a>
+   ${u?`<a class="mnav-user" href="profile.html"><span class="avatar${u.avatar?' has-img':''}" style="width:40px;height:40px;font-size:14px;${avatarStyle(u)}">${esc(initials(u.name))}</span><span><b>${esc(u.name||'Профиль')}</b><small>Мой профиль и заявки</small></span><i>→</i></a>`
+     :`<div class="mnav-auth"><a class="btn btn-ghost" href="login.html">Войти</a><a class="btn btn-ghost" href="register.html">Регистрация</a></div>`}
+   <div class="mnav-foot"><span class="live" id="mn-live">—</span><span id="mn-wx"></span></div></nav>`;
   document.body.prepend(el);
   const an=site.announce||{};
   if(an.on&&an.text){const b=document.createElement('a');b.className='announce';b.href=an.link||'#';if(!an.link)b.onclick=e=>e.preventDefault();
@@ -331,7 +338,10 @@ function renderHeader(){
     e.innerHTML=r.items.filter(x=>['USD','EUR','RUB','CNY'].includes(x.code)).map(x=>`${x.code} ${Live.num(x.rate)} ${Live.arrow(x.change)}`).join(' &nbsp;·&nbsp; ')});
   Weather.city(wc).then(w=>{const e=$('#tb-wx');if(!e)return;e.textContent=w&&w.temp!=null?`Сейчас в ${Weather.in(wc)} ${Weather.fmt(w.temp)}C · ${Weather.text(w.code).text} · ветер ${Math.round(w.wind)} м/с`:'Погода временно недоступна'});
   Data.reports().then(r=>{$('#tb-count').textContent=r.filter(x=>x.status!=='done').length});
-  $('#burger').onclick=()=>{const o=$('#mnav').classList.toggle('open');document.body.classList.toggle('menu-open',o)};
+  $('#burger').onclick=()=>{const m=$('#mnav'),o=!m.classList.contains('open');
+    if(o){const tb=$('.topbar'),hd=$('header.site');hd.classList.remove('hdr-hide');const hb=Math.max(0,tb?tb.getBoundingClientRect().bottom:0)+hd.offsetHeight;m.style.top=Math.max(0,Math.round(hb))+'px';
+      const c=$('#tb-count'),w=$('#tb-wx');$('#mn-live').textContent=c?('Сезон 2026–27 · '+c.textContent+' активных утечек'):'';$('#mn-wx').textContent=w?w.textContent:''}
+    m.classList.toggle('open',o);document.body.classList.toggle('menu-open',o)};
   if(u)Data.notifications().then(list=>{if(!list)return;const bell=$('#bell');if(!bell)return;bell.hidden=false;
     const draw=()=>{const n=list.filter(x=>!x.read).length;$('#bell-n').hidden=!n;$('#bell-n').textContent=n>9?'9+':n;
       $('#bell-list').innerHTML=list.length?list.map(x=>`<a href="${esc(safeUrl(x.link)||'#')}" class="bell-it${x.read?'':' new'}"><span>${esc(x.text)}</span><small>${new Date(x.created_at||x.date).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></a>`).join(''):'<p class="muted" style="padding:12px;font-size:14px">Пока пусто. Здесь будут статусы ваших заявок и подтверждения соседей.</p>'};
