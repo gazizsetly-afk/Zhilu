@@ -3,7 +3,7 @@ name: C++ (модель → WebAssembly, сервер, тесты)
 on:
   push:
     branches: [main]
-    paths: ['cpp/**', 'server/**', '.github/workflows/cpp.yml']
+    paths: ['cpp/**', 'server/**', 'Dockerfile', '.github/workflows/cpp.yml']
   workflow_dispatch: {}
 
 permissions:
@@ -57,3 +57,18 @@ jobs:
           git commit -m "C++ → WebAssembly: модель оценки утечки"
           git pull --rebase origin main
           git push
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка Docker-образа (как на Render)
+        run: docker build -t zhilu-cpp .
+      - name: Запуск и проверка
+        run: |
+          docker run -d --name z -e PORT=10000 -p 10000:10000 zhilu-cpp
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:10000/api/health && break; sleep 1; done
+          curl -fsS "http://127.0.0.1:10000/api/estimate?type=melt&air=-20&photo=1"
+          curl -fsS -o /dev/null -w "index %{http_code}\n" http://127.0.0.1:10000/
+          docker logs z

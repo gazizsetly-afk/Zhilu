@@ -1,0 +1,9 @@
+# Render Blueprint: C++-сервер ZHILU (Docker, бесплатный план).
+services:
+  - type: web
+    name: zhilu-cpp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
