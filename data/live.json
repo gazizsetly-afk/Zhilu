@@ -1,71 +1,71 @@
 {
- "updated": "2026-12-10T17:59:33+00:00",
+ "updated": "2026-12-10T19:11:40+00:00",
  "rates": {
-  "date": "10.12.2026",
+  "date": "11.12.2026",
   "source": "Национальный банк РК",
   "items": [
    {
     "code": "USD",
     "name": "Доллар США",
-    "rate": 469.48,
+    "rate": 466.43,
     "quant": 1,
-    "change": 6.39
+    "change": -3.05
    },
    {
     "code": "EUR",
     "name": "Евро",
-    "rate": 510.18,
+    "rate": 507.15,
     "quant": 1,
-    "change": 7.54
+    "change": -3.03
    },
    {
     "code": "RUB",
     "name": "Российский рубль",
     "rate": 5.66,
     "quant": 1,
-    "change": 0.13
+    "change": 0.0
    },
    {
     "code": "CNY",
     "name": "Китайский юань",
-    "rate": 70.34,
+    "rate": 69.91,
     "quant": 1,
-    "change": 0.93
+    "change": -0.43
    },
    {
     "code": "KGS",
     "name": "Кыргызский сом",
-    "rate": 5.37,
+    "rate": 5.33,
     "quant": 1,
-    "change": 0.07
+    "change": -0.04
    },
    {
     "code": "UZS",
     "name": "Узбекский сум",
-    "rate": 3.88,
+    "rate": 3.85,
     "quant": 100,
-    "change": 0.05
+    "change": -0.03
    },
    {
     "code": "TRY",
     "name": "Турецкая лира",
-    "rate": 9.19,
+    "rate": 9.14,
     "quant": 1,
-    "change": 0.12
+    "change": -0.05
    },
    {
     "code": "GBP",
     "name": "Фунт стерлингов",
-    "rate": 611.4,
+    "rate": 607.9,
     "quant": 1,
-    "change": 9.15
+    "change": -3.5
    },
    {
     "code": "AED",
     "name": "Дирхам ОАЭ",
-    "rate": 127.83,
+    "rate": 127.0,
     "quant": 1,
-    "change": 1.74
+    "change": -0.83
    }
   ]
  },
@@ -81,7 +81,49 @@
     "title": "Назначен руководитель управления строительства Алматинской области",
     "link": "https://www.inform.kz/ru/naznachen-rukovoditel-upravleniya-stroitelstva-almatinskoy-oblasti-5f0651",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Штормовое предупреждение объявили по всему Казахстану из-за метелей, осадков и гололеда",
+    "link": "https://www.nur.kz/society/2467048-shtormovoe-preduprezhdenie-obyavili-po-vsemu-kazahstanu-iz-za-meteley-osadkov-i-gololeda/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T18:56:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Из-за непогоды расширяют ограничения движения на трассах Казахстана",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-closed-routes-december-10-3/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-closed-routes-december-10-3",
+    "source": "Kursiv",
+    "date": "2026-12-10T18:51:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "“Кайрат“ потерпел крупное поражение в Лиге конференций",
+    "link": "https://tengrisport.kz/tnsport/kayrat-poterpel-krupnoe-porajenie-v-lige-konferentsiy-615043/",
+    "source": "Tengrinews",
+    "date": "2026-12-10T18:48:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Продуктовая инфляция снижается третью неделю подряд в двух областях РК",
+    "link": "https://www.inform.kz/ru/produktovaya-inflyatsiya-snizhaetsya-tretyu-nedelyu-podryad-v-dvuh-oblastyah-rk-04f2f4",
+    "source": "Kazinform",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "\"Быстрые голы сломали игру\": тренер \"Кайрата\" извинился за разгром в Лиге конференций",
+    "link": "https://www.nur.kz/sport/football/2467041-arutyunyan/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T18:40:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "«Быстрые голы сломали игру»: тренер «Кайрата» объяснил поражение в Лиге конференций",
+    "link": "https://kz.kursiv.media/2026-12-10/mgpz-bystrye-goly-slomali-igru-trener-kairata-obyasnil-porazhenie-v-lige-konferenczii/?utm_source=rss&utm_medium=rss&utm_campaign=mgpz-bystrye-goly-slomali-igru-trener-kairata-obyasnil-porazhenie-v-lige-konferenczii",
+    "source": "Kursiv",
+    "date": "2026-12-10T18:42:06+00:00",
     "heat": false
    },
    {
@@ -92,24 +134,24 @@
     "heat": false
    },
    {
-    "title": "Дональд Трамп стал почетным специальным агентом ФБР",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-trump-fbi-agent/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-trump-fbi-agent",
-    "source": "Kursiv",
-    "date": "2026-12-10T17:50:43+00:00",
-    "heat": false
-   },
-   {
-    "title": "Три брата насиловали родственника-инвалида на юге Казахстана: суд изменил приговор",
-    "link": "https://www.nur.kz/incident/crime/2467033-tri-brata-nasilovali-rodstvennika-invalida-na-yuge-kazahstana-sud-izmenil-prigovor/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T17:41:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Продуктовая инфляция снижается третью неделю подряд в двух областях РК",
-    "link": "https://www.inform.kz/ru/produktovaya-inflyatsiya-snizhaetsya-tretyu-nedelyu-podryad-v-dvuh-oblastyah-rk-04f2f4",
+    "title": "Ушел из жизни известный казахстанский ученый Жайлаубай Кыдырбаев",
+    "link": "https://www.inform.kz/ru/ushel-iz-zhizni-izvestniy-kazahstanskiy-ucheniy-zhaylaubay-kidirbaev-c5072c",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Трамп получил звание специального агента ФБР в США",
+    "link": "https://www.nur.kz/world/2467042-tramp-poluchil-zvanie-specialnogo-agenta-fbr-v-ssha/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T18:31:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "В Алматы усилили профилактику домашнего насилия и сталкинга",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-almaty-domestic-violence-prevention/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-almaty-domestic-violence-prevention",
+    "source": "Kursiv",
+    "date": "2026-12-10T18:28:50+00:00",
     "heat": false
    },
    {
@@ -120,24 +162,24 @@
     "heat": false
    },
    {
-    "title": "Метель, сильный снег и грозы: штормовое предупреждение объявлено по всему Казахстану",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-storm-warning-december-11/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-storm-warning-december-11",
-    "source": "Kursiv",
-    "date": "2026-12-10T17:26:41+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Кайрат\" крупно проиграл чемпиону Румынии в матче Лиги конференций",
-    "link": "https://www.nur.kz/sport/football/2467027-kayrat-krupno-proigral-chempionu-rumynii-v-matche-ligi-konferenciy/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T17:18:58+00:00",
-    "heat": false
-   },
-   {
-    "title": "Ушел из жизни известный казахстанский ученый Жайлаубай Кыдырбаев",
-    "link": "https://www.inform.kz/ru/ushel-iz-zhizni-izvestniy-kazahstanskiy-ucheniy-zhaylaubay-kidirbaev-c5072c",
+    "title": "Комиссия по возврату незаконных активов: в доход Казахстана возвращены 40 млрд тенге",
+    "link": "https://www.inform.kz/ru/komissiya-povozvratu-nezakonnih-aktivov-vdohod-kazahstana-vozvrasheni-40mlrd-tenge-f819f5",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "\"Разбирали их систему\": тренер чемпиона Румынии - о разгромной победе над \"Кайратом\"",
+    "link": "https://www.nur.kz/sport/football/2467036-razbirali-ih-sistemu-trener-chempiona-rumynii-o-razgromnoy-pobede-nad-kayratom/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T18:16:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Главный тренер «Университати» прокомментировал разгромную победу над «Кайратом»",
+    "link": "https://kz.kursiv.media/2026-12-10/mgpz-glavnyi-trener-universitati-prokommentiroval-razgromnuyu-pobedu-nad-kairatom/?utm_source=rss&utm_medium=rss&utm_campaign=mgpz-glavnyi-trener-universitati-prokommentiroval-razgromnuyu-pobedu-nad-kairatom",
+    "source": "Kursiv",
+    "date": "2026-12-10T18:19:01+00:00",
     "heat": false
    },
    {
@@ -148,24 +190,24 @@
     "heat": false
    },
    {
-    "title": "«Кайрат» разгромно проиграл «Университате» в Лиге конференций",
-    "link": "https://kz.kursiv.media/2026-12-10/mgpz-kairat-razgromno-proigral-universitate-v-lige-konferenczii/?utm_source=rss&utm_medium=rss&utm_campaign=mgpz-kairat-razgromno-proigral-universitate-v-lige-konferenczii",
-    "source": "Kursiv",
-    "date": "2026-12-10T17:21:17+00:00",
-    "heat": false
-   },
-   {
-    "title": "Токаев предложил ввести 3-летний мораторий на проверки МСБ: рабочую группу создали в Казахстане",
-    "link": "https://www.nur.kz/nurfin/economy/2467030-tokaev-predlozhil-vvesti-3-letniy-moratoriy-na-proverki-msb-rabochuyu-gruppu-sozdali-v-kazahstane/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T17:16:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Комиссия по возврату незаконных активов: в доход Казахстана возвращены 40 млрд тенге",
-    "link": "https://www.inform.kz/ru/komissiya-povozvratu-nezakonnih-aktivov-vdohod-kazahstana-vozvrasheni-40mlrd-tenge-f819f5",
+    "title": "Казахстан намерен увеличить производство бытовой техники для экспорта на рынок ЕАЭС",
+    "link": "https://www.inform.kz/ru/kazahstan-nameren-uvelichit-proizvodstvo-bitovoy-tehniki-dlya-eksporta-narinok-eaes-c782b1",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Срочник из Актау попал в госпиталь: стали известны новые подробности",
+    "link": "https://www.nur.kz/incident/emergency/2467038-srochnik-iz-aktau-popal-v-gospital-stali-izvestnye-novye-podrobnosti/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T18:07:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Дональд Трамп стал почетным специальным агентом ФБР",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-trump-fbi-agent/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-trump-fbi-agent",
+    "source": "Kursiv",
+    "date": "2026-12-10T17:50:43+00:00",
     "heat": false
    },
    {
@@ -176,24 +218,24 @@
     "heat": false
    },
    {
-    "title": "Тысячи пациентов в Астане получили бесплатные лекарства после проверки",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-astana-prosecutors-office-medicines/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-astana-prosecutors-office-medicines",
-    "source": "Kursiv",
-    "date": "2026-12-10T16:51:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Time выбрал человека года: им стал глава Anthropic Дарио Амодеи с состоянием в 28 млрд долларов",
-    "link": "https://www.nur.kz/world/2467025-time-vybral-cheloveka-goda-im-stal-glava-anthropic-dario-amodei-s-sostoyaniem-v-28-mlrd-dollarov/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T16:50:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Казахстан намерен увеличить производство бытовой техники для экспорта на рынок ЕАЭС",
-    "link": "https://www.inform.kz/ru/kazahstan-nameren-uvelichit-proizvodstvo-bitovoy-tehniki-dlya-eksporta-narinok-eaes-c782b1",
+    "title": "Искусственный интеллект будет разрабатывать законы в Казахстане: миф или реальность?",
+    "link": "https://www.inform.kz/ru/iskusstvenniy-intellekt-budet-razrabativat-zakoni-v-kazahstane-mif-ili-realnost-0c1f49",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Три брата насиловали родственника-инвалида на юге Казахстана: суд изменил приговор",
+    "link": "https://www.nur.kz/incident/crime/2467033-tri-brata-nasilovali-rodstvennika-invalida-na-yuge-kazahstana-sud-izmenil-prigovor/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T17:41:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Метель, сильный снег и грозы: штормовое предупреждение объявлено по всему Казахстану",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-storm-warning-december-11/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-storm-warning-december-11",
+    "source": "Kursiv",
+    "date": "2026-12-10T17:26:41+00:00",
     "heat": false
    },
    {
@@ -204,24 +246,24 @@
     "heat": false
    },
    {
-    "title": "Малый бизнес в Казахстане хотят освободить от проверок на три года",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-small-business-inspection-moratorium/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-small-business-inspection-moratorium",
-    "source": "Kursiv",
-    "date": "2026-12-10T16:29:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Водитель врезался в припаркованные машины и скрылся с места ДТП в Костанае",
-    "link": "https://www.nur.kz/incident/road-accident/2467023-voditel-vrezalsya-v-priparkovannye-mashiny-i-skrylsya-s-mesta-dtp-v-kostanae-video/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T16:28:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Искусственный интеллект будет разрабатывать законы в Казахстане: миф или реальность?",
-    "link": "https://www.inform.kz/ru/iskusstvenniy-intellekt-budet-razrabativat-zakoni-v-kazahstane-mif-ili-realnost-0c1f49",
+    "title": "Исламский банк развития профинансирует водохозяйственные проекты в Казахстане",
+    "link": "https://www.inform.kz/ru/islamskiy-bank-razvitiya-profinansiruet-vodohozyaystvennie-proekti-v-kazahstane-acc35c",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "\"Кайрат\" крупно проиграл чемпиону Румынии в матче Лиги конференций",
+    "link": "https://www.nur.kz/sport/football/2467027-kayrat-krupno-proigral-chempionu-rumynii-v-matche-ligi-konferenciy/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T17:18:58+00:00",
+    "heat": false
+   },
+   {
+    "title": "«Кайрат» разгромно проиграл «Университате» в Лиге конференций",
+    "link": "https://kz.kursiv.media/2026-12-10/mgpz-kairat-razgromno-proigral-universitate-v-lige-konferenczii/?utm_source=rss&utm_medium=rss&utm_campaign=mgpz-kairat-razgromno-proigral-universitate-v-lige-konferenczii",
+    "source": "Kursiv",
+    "date": "2026-12-10T17:21:17+00:00",
     "heat": false
    },
    {
@@ -232,24 +274,24 @@
     "heat": false
    },
    {
-    "title": "Из-за ложного сообщения об угрозе на борту «Аэрофлота» возбудили дело",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-aeroflot-astana-airport-aircraft-inspection/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-aeroflot-astana-airport-aircraft-inspection",
-    "source": "Kursiv",
-    "date": "2026-12-10T15:57:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Поведение вызвало подозрение\": полиция показала кадры задержания мужчины на улицах Алматы",
-    "link": "https://www.nur.kz/incident/crime/2467021-povedenie-vyzvalo-podozrenie-zhitelya-almaty-zaderzhali-pryamo-na-ulice/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T16:02:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Исламский банк развития профинансирует водохозяйственные проекты в Казахстане",
-    "link": "https://www.inform.kz/ru/islamskiy-bank-razvitiya-profinansiruet-vodohozyaystvennie-proekti-v-kazahstane-acc35c",
+    "title": "Производство автомобилей Jetour, Changan, Chery и Haval хотят запустить в РК",
+    "link": "https://www.inform.kz/ru/proizvodstvo-avtomobiley-jetour-changan-chery-i-haval-hotyat-zapustit-v-rk-135e12",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Токаев предложил ввести 3-летний мораторий на проверки МСБ: рабочую группу создали в Казахстане",
+    "link": "https://www.nur.kz/nurfin/economy/2467030-tokaev-predlozhil-vvesti-3-letniy-moratoriy-na-proverki-msb-rabochuyu-gruppu-sozdali-v-kazahstane/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T17:16:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Тысячи пациентов в Астане получили бесплатные лекарства после проверки",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-astana-prosecutors-office-medicines/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-astana-prosecutors-office-medicines",
+    "source": "Kursiv",
+    "date": "2026-12-10T16:51:00+00:00",
     "heat": false
    },
    {
@@ -260,24 +302,24 @@
     "heat": false
    },
    {
-    "title": "Продолжительность жизни в Казахстане достигла исторического максимума",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-kazakhstan-life-expectancy-record/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-kazakhstan-life-expectancy-record",
-    "source": "Kursiv",
-    "date": "2026-12-10T15:33:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Путин назвал неплохой идеей перенос столицы России в другой город: он находится рядом с Казахстаном",
-    "link": "https://www.nur.kz/world/2467015-putin-nazval-neplohoy-ideey-perenos-stolicy-rossii-v-drugoy-gorod-on-nahoditsya-ryadom-s-kazahstanom/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T15:29:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Производство автомобилей Jetour, Changan, Chery и Haval хотят запустить в РК",
-    "link": "https://www.inform.kz/ru/proizvodstvo-avtomobiley-jetour-changan-chery-i-haval-hotyat-zapustit-v-rk-135e12",
+    "title": "Эскиз новой набережной у реки Есентай показали в Алматы",
+    "link": "https://www.inform.kz/ru/eskiz-novoy-naberezhnoy-u-reki-esentay-pokazali-v-almati-60a1ca",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Time выбрал человека года: им стал глава Anthropic Дарио Амодеи с состоянием в 28 млрд долларов",
+    "link": "https://www.nur.kz/world/2467025-time-vybral-cheloveka-goda-im-stal-glava-anthropic-dario-amodei-s-sostoyaniem-v-28-mlrd-dollarov/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T16:50:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Малый бизнес в Казахстане хотят освободить от проверок на три года",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-small-business-inspection-moratorium/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-small-business-inspection-moratorium",
+    "source": "Kursiv",
+    "date": "2026-12-10T16:29:00+00:00",
     "heat": false
    },
    {
@@ -288,24 +330,24 @@
     "heat": false
    },
    {
-    "title": "Волейбольный «Жетысу» одержал первую в истории победу на клубном чемпионате мира",
-    "link": "https://kz.kursiv.media/2026-12-10/mgpz-voleibolnyi-zhetysu-oderzhal-pervuyu-v-istorii-pobedu-na-klubnom-chempionate-mira/?utm_source=rss&utm_medium=rss&utm_campaign=mgpz-voleibolnyi-zhetysu-oderzhal-pervuyu-v-istorii-pobedu-na-klubnom-chempionate-mira",
-    "source": "Kursiv",
-    "date": "2026-12-10T15:05:25+00:00",
-    "heat": false
-   },
-   {
-    "title": "Самолет \"Аэрофлота\" подал сигнал тревоги: в Астане проверили информацию о взрывном устройстве на борту",
-    "link": "https://www.nur.kz/incident/emergency/2467016-samolet-aeroflot-podal-signal-trevogi-pered-astanoy-v-policii-proverili-informaciyu-o-vzryvnom-ustroystve/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T15:06:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Эскиз новой набережной у реки Есентай показали в Алматы",
-    "link": "https://www.inform.kz/ru/eskiz-novoy-naberezhnoy-u-reki-esentay-pokazali-v-almati-60a1ca",
+    "title": "За счет чего планируется нарастить производство в металлургической промышленности РК",
+    "link": "https://www.inform.kz/ru/kanat-sharlapaev-soobshil-za-schet-chego-planiruetsya-narastit-proizvodstvo-v-metallurgicheskoy-promishlennosti-4a019d",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Водитель врезался в припаркованные машины и скрылся с места ДТП в Костанае",
+    "link": "https://www.nur.kz/incident/road-accident/2467023-voditel-vrezalsya-v-priparkovannye-mashiny-i-skrylsya-s-mesta-dtp-v-kostanae-video/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T16:28:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Из-за ложного сообщения об угрозе на борту «Аэрофлота» возбудили дело",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-aeroflot-astana-airport-aircraft-inspection/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-aeroflot-astana-airport-aircraft-inspection",
+    "source": "Kursiv",
+    "date": "2026-12-10T15:57:00+00:00",
     "heat": false
    },
    {
@@ -316,24 +358,24 @@
     "heat": false
    },
    {
-    "title": "МИД предупредил казахстанцев, отдыхающих на Мальдивах",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-maldives-storm-mfa/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-maldives-storm-mfa",
-    "source": "Kursiv",
-    "date": "2026-12-10T15:03:13+00:00",
-    "heat": false
-   },
-   {
-    "title": "Искал знакомую, уснул в чужом доме и попал под суд: необычное дело рассмотрели в Павлодарской области",
-    "link": "https://www.nur.kz/incident/crime/2467009-iskal-znakomuyu-usnul-v-chuzhom-dome-i-popal-pod-sud-neobychnoe-delo-rassmotreli-v-pavlodarskoy-oblasti/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T14:53:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "За счет чего планируется нарастить производство в металлургической промышленности РК",
-    "link": "https://www.inform.kz/ru/kanat-sharlapaev-soobshil-za-schet-chego-planiruetsya-narastit-proizvodstvo-v-metallurgicheskoy-promishlennosti-4a019d",
+    "title": "Увеличение производства редкоземельных металлов: с какими компаниями намерен работать Казахстан",
+    "link": "https://www.inform.kz/ru/uvelichenie-proizvodstva-redkozemelnih-metallov-s-kakimi-kompaniyami-nameren-rabotat-kazahstan-79c9a2",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "\"Поведение вызвало подозрение\": полиция показала кадры задержания мужчины на улицах Алматы",
+    "link": "https://www.nur.kz/incident/crime/2467021-povedenie-vyzvalo-podozrenie-zhitelya-almaty-zaderzhali-pryamo-na-ulice/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T16:02:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Продолжительность жизни в Казахстане достигла исторического максимума",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-kazakhstan-life-expectancy-record/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-kazakhstan-life-expectancy-record",
+    "source": "Kursiv",
+    "date": "2026-12-10T15:33:00+00:00",
     "heat": false
    },
    {
@@ -344,24 +386,24 @@
     "heat": false
    },
    {
-    "title": "В Казахстане готовят к публикации новую академическую историю страны",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-tokaev-history-of-kazakhstan/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-tokaev-history-of-kazakhstan",
-    "source": "Kursiv",
-    "date": "2026-12-10T14:31:58+00:00",
-    "heat": false
-   },
-   {
-    "title": "Пенсионерка лишилась трехкомнатной квартиры и сбережений после звонка \"курьера\" в Петропавловске",
-    "link": "https://www.nur.kz/incident/crime/2467012-pensionerka-lishilas-trehkomnatnoy-kvartiry-i-sberezheniy-posle-zvonka-kurera-v-petropavlovske/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T14:42:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Увеличение производства редкоземельных металлов: с какими компаниями намерен работать Казахстан",
-    "link": "https://www.inform.kz/ru/uvelichenie-proizvodstva-redkozemelnih-metallov-s-kakimi-kompaniyami-nameren-rabotat-kazahstan-79c9a2",
+    "title": "Дело Бишимбаева: прения сторон перенесли из-за неявки обоих подсудимых",
+    "link": "https://www.inform.kz/ru/delo-bishimbaeva-preniya-storon-perenesli-iz-za-neyavki-oboih-podsudimih-467769",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Путин назвал неплохой идеей перенос столицы России в другой город: он находится рядом с Казахстаном",
+    "link": "https://www.nur.kz/world/2467015-putin-nazval-neplohoy-ideey-perenos-stolicy-rossii-v-drugoy-gorod-on-nahoditsya-ryadom-s-kazahstanom/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T15:29:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Волейбольный «Жетысу» одержал первую в истории победу на клубном чемпионате мира",
+    "link": "https://kz.kursiv.media/2026-12-10/mgpz-voleibolnyi-zhetysu-oderzhal-pervuyu-v-istorii-pobedu-na-klubnom-chempionate-mira/?utm_source=rss&utm_medium=rss&utm_campaign=mgpz-voleibolnyi-zhetysu-oderzhal-pervuyu-v-istorii-pobedu-na-klubnom-chempionate-mira",
+    "source": "Kursiv",
+    "date": "2026-12-10T15:05:25+00:00",
     "heat": false
    },
    {
@@ -372,24 +414,24 @@
     "heat": false
    },
    {
-    "title": "Гибель ученика Назарбаев Интеллектуальной школы расследуют в Шымкенте",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-shymkent-student-suicide/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-shymkent-student-suicide",
-    "source": "Kursiv",
-    "date": "2026-12-10T14:20:45+00:00",
-    "heat": false
-   },
-   {
-    "title": "Первый в стране технический хаб открыт в Акмолинской области",
-    "link": "https://www.nur.kz/society/2467002-pervyy-v-strane-tehnicheskiy-hab-otkryt-v-akmolinskoy-oblasti/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T14:24:47+00:00",
-    "heat": false
-   },
-   {
-    "title": "Дело Бишимбаева: прения сторон перенесли из-за неявки обоих подсудимых",
-    "link": "https://www.inform.kz/ru/delo-bishimbaeva-preniya-storon-perenesli-iz-za-neyavki-oboih-podsudimih-467769",
+    "title": "ЦОНы не будут работать во время майских праздников в Казахстане",
+    "link": "https://www.inform.kz/ru/tsoni-ne-budut-rabotat-vo-vremya-mayskih-prazdnikov-v-kazahstane-42ae62",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Самолет \"Аэрофлота\" подал сигнал тревоги: в Астане проверили информацию о взрывном устройстве на борту",
+    "link": "https://www.nur.kz/incident/emergency/2467016-samolet-aeroflot-podal-signal-trevogi-pered-astanoy-v-policii-proverili-informaciyu-o-vzryvnom-ustroystve/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T15:06:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "МИД предупредил казахстанцев, отдыхающих на Мальдивах",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-maldives-storm-mfa/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-maldives-storm-mfa",
+    "source": "Kursiv",
+    "date": "2026-12-10T15:03:13+00:00",
     "heat": false
    },
    {
@@ -400,24 +442,24 @@
     "heat": false
    },
    {
-    "title": "Сын известного бизнесмена открыл новую компанию в МФЦА",
-    "link": "https://kz.kursiv.media/2026-12-10/zhnb-syn-izvestnogo-biznesmena-otkryl-novuyu-kompaniyu-v-mfcza/?utm_source=rss&utm_medium=rss&utm_campaign=zhnb-syn-izvestnogo-biznesmena-otkryl-novuyu-kompaniyu-v-mfcza",
-    "source": "Kursiv",
-    "date": "2026-12-10T14:03:30+00:00",
-    "heat": false
-   },
-   {
-    "title": "Мужчина выехал на замерзшее озеро и провалился под лед на севере Казахстана",
-    "link": "https://www.nur.kz/incident/emergency/2467007-muzhchina-vyehal-na-zamerzshee-ozero-i-provalilsya-pod-led-na-severe-kazahstana-video/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T14:23:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "ЦОНы не будут работать во время майских праздников в Казахстане",
-    "link": "https://www.inform.kz/ru/tsoni-ne-budut-rabotat-vo-vremya-mayskih-prazdnikov-v-kazahstane-42ae62",
+    "title": "На большей части Казахстана пройдут дожди с грозами",
+    "link": "https://www.inform.kz/ru/na-bolshey-chasti-kazahstana-proydut-dozhdi-s-grozami-6fa735",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Искал знакомую, уснул в чужом доме и попал под суд: необычное дело рассмотрели в Павлодарской области",
+    "link": "https://www.nur.kz/incident/crime/2467009-iskal-znakomuyu-usnul-v-chuzhom-dome-i-popal-pod-sud-neobychnoe-delo-rassmotreli-v-pavlodarskoy-oblasti/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T14:53:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "В Казахстане готовят к публикации новую академическую историю страны",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-tokaev-history-of-kazakhstan/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-tokaev-history-of-kazakhstan",
+    "source": "Kursiv",
+    "date": "2026-12-10T14:31:58+00:00",
     "heat": false
    },
    {
@@ -428,24 +470,24 @@
     "heat": false
    },
    {
-    "title": "Еще один российский самолет подал сигнал бедствия над Казахстаном",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-aeroflot-plane-distress-signal/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-aeroflot-plane-distress-signal",
-    "source": "Kursiv",
-    "date": "2026-12-10T13:55:37+00:00",
-    "heat": false
-   },
-   {
-    "title": "Хаотичная парковка и закрытые шлагбаумы: полиция провела эксперимент во дворах Алматы",
-    "link": "https://www.nur.kz/society/2466997-haotichnaya-parkovka-i-zakrytye-shlagbaumy-policiya-provela-eksperiment-vo-dvorah-almaty-video/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T14:08:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "На большей части Казахстана пройдут дожди с грозами",
-    "link": "https://www.inform.kz/ru/na-bolshey-chasti-kazahstana-proydut-dozhdi-s-grozami-6fa735",
+    "title": "В Актюбинской области продезинфицировали 403 гектара — МЧС РК",
+    "link": "https://www.inform.kz/ru/v-aktyubinskoy-oblasti-prodezinfitsirovali-403-gektara-mchs-rk-f4c47e",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Пенсионерка лишилась трехкомнатной квартиры и сбережений после звонка \"курьера\" в Петропавловске",
+    "link": "https://www.nur.kz/incident/crime/2467012-pensionerka-lishilas-trehkomnatnoy-kvartiry-i-sberezheniy-posle-zvonka-kurera-v-petropavlovske/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T14:42:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Гибель ученика Назарбаев Интеллектуальной школы расследуют в Шымкенте",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-shymkent-student-suicide/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-shymkent-student-suicide",
+    "source": "Kursiv",
+    "date": "2026-12-10T14:20:45+00:00",
     "heat": false
    },
    {
@@ -456,24 +498,24 @@
     "heat": false
    },
    {
-    "title": "Миллионные счета за автомобили из Казахстана дошли до Путина",
-    "link": "https://kz.kursiv.media/2026-12-10/rmnm-putin-proverit-donachisleniya-utilsbora-za-avto-iz-kazakhstana/?utm_source=rss&utm_medium=rss&utm_campaign=rmnm-putin-proverit-donachisleniya-utilsbora-za-avto-iz-kazakhstana",
-    "source": "Kursiv",
-    "date": "2026-12-10T13:38:48+00:00",
-    "heat": false
-   },
-   {
-    "title": "Рейс \"Аэрофлота\" подал сигнал тревоги при подлете к Астане: в столичном аэропорту сделали заявление",
-    "link": "https://www.nur.kz/incident/emergency/2466977-v-aeroportu-astany-prinyali-mery-posle-informacii-o-vozmozhnoy-ugroze-na-reyse-iz-moskvy/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T13:52:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "В Актюбинской области продезинфицировали 403 гектара — МЧС РК",
-    "link": "https://www.inform.kz/ru/v-aktyubinskoy-oblasti-prodezinfitsirovali-403-gektara-mchs-rk-f4c47e",
+    "title": "Долг в 640 млн тенге взыскали с Экибастузской ГРЭС",
+    "link": "https://www.inform.kz/ru/dolg-v-640-mln-tenge-vziskali-s-ekibastuzskoy-gres-2d3df3",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Первый в стране технический хаб открыт в Акмолинской области",
+    "link": "https://www.nur.kz/society/2467002-pervyy-v-strane-tehnicheskiy-hab-otkryt-v-akmolinskoy-oblasti/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T14:24:47+00:00",
+    "heat": false
+   },
+   {
+    "title": "Сын известного бизнесмена открыл новую компанию в МФЦА",
+    "link": "https://kz.kursiv.media/2026-12-10/zhnb-syn-izvestnogo-biznesmena-otkryl-novuyu-kompaniyu-v-mfcza/?utm_source=rss&utm_medium=rss&utm_campaign=zhnb-syn-izvestnogo-biznesmena-otkryl-novuyu-kompaniyu-v-mfcza",
+    "source": "Kursiv",
+    "date": "2026-12-10T14:03:30+00:00",
     "heat": false
    },
    {
@@ -484,24 +526,24 @@
     "heat": false
    },
    {
-    "title": "Из-за непогоды ограничили движение на трассах в трех областях Казахстана",
-    "link": "https://kz.kursiv.media/2026-12-10/lngr-closed-routes-december-10-2/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-closed-routes-december-10-2",
-    "source": "Kursiv",
-    "date": "2026-12-10T13:29:34+00:00",
-    "heat": false
-   },
-   {
-    "title": "МИД обратился к казахстанцам, отдыхающим на Мальдивах",
-    "link": "https://www.nur.kz/society/2467000-mid-obratilsya-k-kazahstancam-otdyhayushchim-na-maldivah/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T13:50:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Долг в 640 млн тенге взыскали с Экибастузской ГРЭС",
-    "link": "https://www.inform.kz/ru/dolg-v-640-mln-tenge-vziskali-s-ekibastuzskoy-gres-2d3df3",
+    "title": "Фонтаны в Алматы запустят 1 мая",
+    "link": "https://www.inform.kz/ru/fontani-v-almati-zapustyat-1-maya-72e62f",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Мужчина выехал на замерзшее озеро и провалился под лед на севере Казахстана",
+    "link": "https://www.nur.kz/incident/emergency/2467007-muzhchina-vyehal-na-zamerzshee-ozero-i-provalilsya-pod-led-na-severe-kazahstana-video/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T14:23:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Еще один российский самолет подал сигнал бедствия над Казахстаном",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-aeroflot-plane-distress-signal/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-aeroflot-plane-distress-signal",
+    "source": "Kursiv",
+    "date": "2026-12-10T13:55:37+00:00",
     "heat": false
    },
    {
@@ -512,24 +554,24 @@
     "heat": false
    },
    {
-    "title": "Трудовые договоры в Казахстане будут заключать по-новому с 2028 года",
-    "link": "https://kz.kursiv.media/2026-12-10/zhnb-v-2028-godu-v-kazahstane-trudovoi-dogovor-mozhno-budet-zaklyuchit-po-novomu/?utm_source=rss&utm_medium=rss&utm_campaign=zhnb-v-2028-godu-v-kazahstane-trudovoi-dogovor-mozhno-budet-zaklyuchit-po-novomu",
-    "source": "Kursiv",
-    "date": "2026-12-10T13:07:36+00:00",
-    "heat": false
-   },
-   {
-    "title": "Обещали доход на Шанхайской бирже: жительница Косшы после рекламы в TikTok потеряла 1,2 млн тенге",
-    "link": "https://www.nur.kz/incident/crime/2466985-kazahstanka-vzyala-kredit-chtoby-zarabotat-na-shanhayskoy-birzhe-i-lishilas-bolee-1-2-mln-tenge/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T13:36:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Фонтаны в Алматы запустят 1 мая",
-    "link": "https://www.inform.kz/ru/fontani-v-almati-zapustyat-1-maya-72e62f",
+    "title": "2,4 млрд тенге выделили из чрезвычайного резерва на возмещение ущерба в Костанайской области",
+    "link": "https://www.inform.kz/ru/24-mlrd-tenge-videlili-iz-chrezvichaynogo-rezerva-na-vozmeshenie-usherba-v-kostanayskoy-oblasti-e95325",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Хаотичная парковка и закрытые шлагбаумы: полиция провела эксперимент во дворах Алматы",
+    "link": "https://www.nur.kz/society/2466997-haotichnaya-parkovka-i-zakrytye-shlagbaumy-policiya-provela-eksperiment-vo-dvorah-almaty-video/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T14:08:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Миллионные счета за автомобили из Казахстана дошли до Путина",
+    "link": "https://kz.kursiv.media/2026-12-10/rmnm-putin-proverit-donachisleniya-utilsbora-za-avto-iz-kazakhstana/?utm_source=rss&utm_medium=rss&utm_campaign=rmnm-putin-proverit-donachisleniya-utilsbora-za-avto-iz-kazakhstana",
+    "source": "Kursiv",
+    "date": "2026-12-10T13:38:48+00:00",
     "heat": false
    },
    {
@@ -540,24 +582,24 @@
     "heat": false
    },
    {
-    "title": "Автомат, робот или вариатор: какие коробки передач надежнее",
-    "link": "https://kz.kursiv.media/2026-12-10/cntr-avtomat-robot-ili-variator-kak-prodlit-resurs-korobki-peredach/?utm_source=rss&utm_medium=rss&utm_campaign=cntr-avtomat-robot-ili-variator-kak-prodlit-resurs-korobki-peredach",
-    "source": "Kursiv",
-    "date": "2026-12-10T13:02:45+00:00",
-    "heat": false
-   },
-   {
-    "title": "Госорганам в Казахстане поручили избавиться от лишних отчетов и согласований",
-    "link": "https://www.nur.kz/politics/kazakhstan/2466976-gosorganam-v-kazahstane-poruchili-izbavitsya-ot-lishnih-otchetov-i-soglasovaniy/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T13:14:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "2,4 млрд тенге выделили из чрезвычайного резерва на возмещение ущерба в Костанайской области",
-    "link": "https://www.inform.kz/ru/24-mlrd-tenge-videlili-iz-chrezvichaynogo-rezerva-na-vozmeshenie-usherba-v-kostanayskoy-oblasti-e95325",
+    "title": "Курсы валют в обменниках Алматы и Астаны на 29 апреля",
+    "link": "https://www.inform.kz/ru/kursi-valyut-v-obmennikah-almati-i-astani-na-29-aprelya-6e7ef9",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Рейс \"Аэрофлота\" подал сигнал тревоги при подлете к Астане: в столичном аэропорту сделали заявление",
+    "link": "https://www.nur.kz/incident/emergency/2466977-v-aeroportu-astany-prinyali-mery-posle-informacii-o-vozmozhnoy-ugroze-na-reyse-iz-moskvy/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T13:52:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Из-за непогоды ограничили движение на трассах в трех областях Казахстана",
+    "link": "https://kz.kursiv.media/2026-12-10/lngr-closed-routes-december-10-2/?utm_source=rss&utm_medium=rss&utm_campaign=lngr-closed-routes-december-10-2",
+    "source": "Kursiv",
+    "date": "2026-12-10T13:29:34+00:00",
     "heat": false
    },
    {
@@ -568,24 +610,24 @@
     "heat": false
    },
    {
-    "title": "«Идея неплохая»: Путин высказался о переносе столицы России ближе к Казахстану",
-    "link": "https://kz.kursiv.media/2026-12-10/ezif-ideya-neplohaya-putin-vyskazalsya-o-perenose-stoliczy-rossii-blizhe-k-kazahstanu/?utm_source=rss&utm_medium=rss&utm_campaign=ezif-ideya-neplohaya-putin-vyskazalsya-o-perenose-stoliczy-rossii-blizhe-k-kazahstanu",
-    "source": "Kursiv",
-    "date": "2026-12-10T12:50:57+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Пусть приезжает\": Путин пообещал безопасность Зеленскому в случае его визита в Москву",
-    "link": "https://www.nur.kz/world/2466973-pust-priezzhaet-putin-poobeshchal-bezopasnost-zelenskomu-v-sluchae-ego-vizita-v-moskvu/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T13:05:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Курсы валют в обменниках Алматы и Астаны на 29 апреля",
-    "link": "https://www.inform.kz/ru/kursi-valyut-v-obmennikah-almati-i-astani-na-29-aprelya-6e7ef9",
+    "title": "Полицейские Казахстана, Украины и Чехии ликвидировали две транснациональные группы интернет-мошенников",
+    "link": "https://www.inform.kz/ru/dve-mezhdunarodnie-gruppi-internet-moshennikov-pomogli-likvidirovat-kazahstanskie-politseyskie-911f00",
     "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
+    "date": "2026-12-10T19:11:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "МИД обратился к казахстанцам, отдыхающим на Мальдивах",
+    "link": "https://www.nur.kz/society/2467000-mid-obratilsya-k-kazahstancam-otdyhayushchim-na-maldivah/",
+    "source": "NUR.KZ",
+    "date": "2026-12-10T13:50:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Трудовые договоры в Казахстане будут заключать по-новому с 2028 года",
+    "link": "https://kz.kursiv.media/2026-12-10/zhnb-v-2028-godu-v-kazahstane-trudovoi-dogovor-mozhno-budet-zaklyuchit-po-novomu/?utm_source=rss&utm_medium=rss&utm_campaign=zhnb-v-2028-godu-v-kazahstane-trudovoi-dogovor-mozhno-budet-zaklyuchit-po-novomu",
+    "source": "Kursiv",
+    "date": "2026-12-10T13:07:36+00:00",
     "heat": false
    },
    {
@@ -593,48 +635,6 @@
     "link": "https://tengrinews.kz/curious/ya-delayu-podarok-uchitelnitse-shkolniki-astanyi-nabrali-7-614901/",
     "source": "Tengrinews",
     "date": "2026-12-10T10:36:16+00:00",
-    "heat": false
-   },
-   {
-    "title": "S&P сохранило рейтинги Freedom Holding Corp.",
-    "link": "https://kz.kursiv.media/2026-12-10/kaye-sampp-sohranilo-reitingi-freedom/?utm_source=rss&utm_medium=rss&utm_campaign=kaye-sampp-sohranilo-reitingi-freedom",
-    "source": "Kursiv",
-    "date": "2026-12-10T12:47:30+00:00",
-    "heat": false
-   },
-   {
-    "title": "S&P Global Ratings сохранило долгосрочный кредитный рейтинг Банка Freedom на уровне \"BB-\"",
-    "link": "https://www.nur.kz/nurfin/banks/2466756-s-p-global-ratings-sohranilo-dolgosrochnyy-kreditnyy-reyting-banka-freedom-na-urovne-bb/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T12:58:51+00:00",
-    "heat": false
-   },
-   {
-    "title": "Полицейские Казахстана, Украины и Чехии ликвидировали две транснациональные группы интернет-мошенников",
-    "link": "https://www.inform.kz/ru/dve-mezhdunarodnie-gruppi-internet-moshennikov-pomogli-likvidirovat-kazahstanskie-politseyskie-911f00",
-    "source": "Kazinform",
-    "date": "2026-12-10T17:59:38+00:00",
-    "heat": false
-   },
-   {
-    "title": "Режим работы обменных пунктов хотят изменить в Казахстане",
-    "link": "https://tengrinews.kz/kazakhstan_news/rabotu-obmennyih-valyutnyih-punktov-hotyat-izmenit-615010/",
-    "source": "Tengrinews",
-    "date": "2026-12-10T10:25:56+00:00",
-    "heat": false
-   },
-   {
-    "title": "Фермерам-новичкам в ВКО дадут больше шансов получить землю от государства",
-    "link": "https://kz.kursiv.media/2026-12-10/rlzh-fermeram-novichkam-v-vko-dadut-bolshe-shansov-poluchit-zemlyu-ot-gosudarstva/?utm_source=rss&utm_medium=rss&utm_campaign=rlzh-fermeram-novichkam-v-vko-dadut-bolshe-shansov-poluchit-zemlyu-ot-gosudarstva",
-    "source": "Kursiv",
-    "date": "2026-12-10T12:46:20+00:00",
-    "heat": false
-   },
-   {
-    "title": "Для обеспечения безопасности на Каспийском море морскому отряду МЧС РК переданы четыре новых судна",
-    "link": "https://www.nur.kz/society/2466963-dlya-obespecheniya-bezopasnosti-na-kaspiyskom-more-morskomu-otryadu-mchs-rk-peredany-chetyre-novyh-sudna/",
-    "source": "NUR.KZ",
-    "date": "2026-12-10T12:48:20+00:00",
     "heat": false
    }
   ]
