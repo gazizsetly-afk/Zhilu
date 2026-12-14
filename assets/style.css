@@ -658,3 +658,18 @@ html,body{overflow-x:clip}
   .mnav-foot .live{display:flex;align-items:center;gap:8px}
   .mnav-foot .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2);animation:pulse 1.6s infinite}
 }
+
+/* ===== Награды за баллы ===== */
+.rew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.rew{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--ink2);display:flex;flex-direction:column;gap:8px;min-height:250px;opacity:.75}
+.rew.on{opacity:1;border-color:rgba(255,90,31,.55);background:linear-gradient(180deg,rgba(255,90,31,.10),var(--ink2))}
+.rew-i{font-size:38px;line-height:1;filter:grayscale(1)}
+.rew.on .rew-i{filter:none}
+.rew b{font-size:17px}
+.rew p{font-size:13.5px;line-height:1.45}
+.rew .btn,.rew .status{margin-top:auto;align-self:flex-start}
+.rew-bar{margin-top:auto;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.rew-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--ember),var(--sun))}
+.avatar.fr-fire{box-shadow:0 0 0 3px #ff5a1f,0 0 16px rgba(255,90,31,.75)}
+.avatar.fr-gold{box-shadow:0 0 0 3px #f5c542,0 0 20px rgba(245,197,66,.85)}
+.title-star{font-family:var(--fm);font-size:11px;letter-spacing:.08em;color:var(--sun);border:1px solid rgba(255,210,63,.45);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap}

@@ -34,8 +34,39 @@ $('#mylist').addEventListener('click',async e=>{const b=e.target.closest('[data-
 const B=[['❄','Первый шаг','Зарегистрироваться',true],['📸','Первое фото','Отправить 1 заявку',mine.length>=1],['🔥','Пятёрка','5 заявок',mine.length>=5],['🛠','Починили!','Заявка устранена',mine.some(r=>r.status==='done')],['🛰','Разведчик','3 заявки',mine.length>=3],['🏆','Легенда степи','1500 баллов',u.points>=1500]];
 $('#bdg').innerHTML=B.map(([i,t,d,ok])=>`<div class="badge ${ok?'':'lock'}"><div class="b">${i}</div><b>${t}</b><div class="muted" style="font-size:13px;margin-top:4px">${d}</div></div>`).join('');
 
+/* награды за баллы: открываются, а не покупаются — баллы не списываются */
+const KK=window.ZHILU_LANG==='kk';
+const REW=[
+  {p:100,i:'🔥',t:'Огненная рамка',d:'Рамка вокруг аватарки в профиле и в шапке сайта'},
+  {p:300,i:'★',t:'Титул в рейтинге',d:'Значок «★ Хранитель» рядом с вашим именем в рейтинге города'},
+  {p:500,i:'📜',t:'Именной сертификат',d:'Сертификат «Хранитель тепла ZHILU» — распечатать или сохранить в PDF',cert:'red'},
+  {p:1000,i:'👑',t:'Золотая рамка и сертификат',d:'Золотая рамка аватарки и золотой сертификат',cert:'gold'}];
+function drawRewards(){const pts=J.user.points||0;
+  $('#rew').innerHTML=REW.map((r,k)=>{const ok=pts>=r.p,left=r.p-pts,pc=Math.min(100,pts/r.p*100);
+    return `<div class="rew ${ok?'on':''}"><div class="rew-i">${r.i}</div><div class="mono muted">${r.p} баллов</div><b>${r.t}</b><p class="muted">${r.d}</p>
+      ${ok?(r.cert?`<button class="btn btn-red btn-sm" data-cert="${r.cert}">Открыть сертификат</button>`:'<span class="status st-done">Открыто ✓</span>')
+          :`<div class="rew-bar"><i style="width:${pc}%"></i></div><div class="mono muted" style="margin-top:8px">ещё ${left} баллов</div>`}</div>`}).join('')}
+drawRewards();
+$('#rew').addEventListener('click',e=>{const b=e.target.closest('[data-cert]');if(b)certificate(b.dataset.cert)});
+function certificate(kind){const w=window.open('','_blank');if(!w)return J.toast('Разрешите всплывающие окна');
+  const gold=kind==='gold',c=gold?'#B8860B':'#E3140D',L=J.level(u.points),d=new Date().toLocaleDateString(KK?'kk-KZ':'ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  const T=KK?{h:'Сертификат',s:'Жылу сақшысы',b:'Қаланы суықтан қорғауға қосқан үлесі үшін: жылудың ағуын тауып, ZHILU картасында белгілеген.',pts:'ұпай',lv:'Деңгей',city:'Қала',pr:'Басып шығару / PDF'}
+             :{h:'Сертификат',s:'Хранитель тепла',b:'За вклад в защиту города от холода: находил(а) утечки тепла и отмечал(а) их на народной карте ZHILU.',pts:'баллов',lv:'Уровень',city:'Город',pr:'Распечатать / сохранить в PDF'};
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>ZHILU — ${T.h}</title><style>
+  @page{size:A4 landscape;margin:0}body{margin:0;font-family:Inter,Arial,sans-serif;background:#eee;display:grid;place-items:center;min-height:100vh}
+  .c{width:297mm;height:210mm;box-sizing:border-box;background:#fbf8f3;border:14px solid ${c};padding:22mm 26mm;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .k{font:600 14px monospace;letter-spacing:.2em;text-transform:uppercase;color:${c}}h1{font-size:64px;margin:8px 0 0;letter-spacing:-.03em;text-transform:uppercase}
+  h2{font-size:30px;margin:6px 0 0;color:${c}}.n{font-size:46px;font-weight:800;margin:26px 0 8px;border-bottom:2px solid #ccc;padding-bottom:10px}
+  p{font-size:19px;color:#444;max-width:190mm;line-height:1.45}.f{display:flex;justify-content:space-between;font:15px monospace;color:#666}
+  .seal{position:absolute;right:26mm;top:22mm;width:34mm;height:34mm;border-radius:50%;border:3px solid ${c};display:grid;place-items:center;font:800 15px Arial;color:${c};text-align:center}
+  button{position:fixed;top:14px;right:14px;padding:10px 18px;font-size:15px;cursor:pointer}@media print{button{display:none}body{background:none}}</style>
+  <button onclick="print()">${T.pr}</button><div class="c"><div class="seal">ZHILU<br>${gold?'GOLD':'★'}</div>
+  <div><div class="k">ZHILU · жылу · тепло</div><h1>${T.h}</h1><h2>${T.s}</h2>
+  <div class="n">${esc(u.name||'')}</div><p>${T.b}</p></div>
+  <div class="f"><span>${u.points} ${T.pts} · ${T.lv}: ${esc(L.name)} · ${T.city}: ${esc(u.city||'')}</span><span>${d}</span></div></div>`);w.document.close()}
+
 /* рейтинг */
-J.Data.rating(u.city).then(top=>{$('#rate').innerHTML=top.length?top.map((x,i)=>`<div class="list-row" style="grid-template-columns:60px 44px 1fr auto;${x.me?'background:rgba(255,59,31,.08);padding-inline:14px;border-radius:12px':''}"><span class="h3 ${i<3?'red':''}">${String(i+1).padStart(2,'0')}</span><div class="avatar${x.avatar?' has-img':''}" style="width:36px;height:36px;font-size:13px;${x.avatar?`background-image:url('${esc(x.avatar)}')`:''}">${esc(J.initials(x.n))}</div><b>${esc(x.n)}${x.me?' (вы)':''}</b><span class="mono">${x.p} pts</span></div>`).join(''):'<p class="muted">Пока никого — станьте первым в своём городе.</p>'});
+J.Data.rating(u.city).then(top=>{$('#rate').innerHTML=top.length?top.map((x,i)=>`<div class="list-row" style="grid-template-columns:60px 44px 1fr auto;${x.me?'background:rgba(255,59,31,.08);padding-inline:14px;border-radius:12px':''}"><span class="h3 ${i<3?'red':''}">${String(i+1).padStart(2,'0')}</span><div class="avatar${x.avatar?' has-img':''}" style="width:36px;height:36px;font-size:13px;${x.avatar?`background-image:url('${esc(x.avatar)}')`:''}">${esc(J.initials(x.n))}</div><b>${esc(x.n)}${x.me?' (вы)':''}${x.p>=300?' <span class="title-star">★ Хранитель</span>':''}</b><span class="mono">${x.p} pts</span></div>`).join(''):'<p class="muted">Пока никого — станьте первым в своём городе.</p>'});
 
 /* аватарка */
 async function saveAvatar(dataUrl,msg){try{const url=dataUrl?await A.uploadAvatar(dataUrl):null;await A.update({avatar:url});paint();J.toast(msg)}catch(e){J.toast(e.message)}}

@@ -313,7 +313,7 @@ function renderHeader(){
   const nav=NAV.filter(([h])=>!hiddenNav.includes(h)).map(([h,t])=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}">${esc((site.nav&&site.nav.labels&&site.nav.labels[h])||t)}</a>`).join('');
   const right=u?`<a href="report.html" class="btn btn-red btn-sm hide-s">+ Сообщить</a>
     <div class="bell" id="bell" hidden><button class="bell-b" id="bell-b" aria-label="Уведомления">🔔<i id="bell-n" hidden></i></button><div class="dd bell-dd" id="bell-dd"><div class="mono muted" style="padding:10px 12px">Уведомления</div><div id="bell-list"></div></div></div>
-    <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}" style="width:30px;height:30px;font-size:12px;${avatarStyle(u)}">${esc(initials(u.name))}</div><span class="hide-s">${esc((u.name||'').split(' ')[0])}</span>
+    <div class="user-chip" id="uchip"><div class="avatar${u.avatar?' has-img':''}${frameClass(u.points||0)}" style="width:30px;height:30px;font-size:12px;${avatarStyle(u)}">${esc(initials(u.name))}</div><span class="hide-s">${esc((u.name||'').split(' ')[0])}</span>
      <div class="dd" id="udd"><a href="profile.html">◉ Мой профиль</a><a href="profile.html#reports">▤ Мои заявки</a><a href="report.html">＋ Новая заявка</a><a href="profile.html#settings">⚙ Настройки</a>${u.isAdmin?'<a href="zh-control.html">⛭ Админ-панель</a>':''}<hr><button class="lo" id="logout">⏻ Выйти</button></div></div>`
    :`<a href="login.html" class="btn btn-ghost btn-sm">Войти</a><a href="register.html" class="btn btn-red btn-sm hide-s">Регистрация</a>`;
   const mnav=NAV.filter(([h])=>!hiddenNav.includes(h)).map(([h,t],i)=>`<a href="${h}" class="${p===h||(p==='article.html'&&h==='journal.html')?'on':''}"><em>${String(i+1).padStart(2,'0')}</em><span>${esc((site.nav&&site.nav.labels&&site.nav.labels[h])||t)}</span><i>→</i></a>`).join('');
@@ -371,7 +371,7 @@ function renderFooter(){
   const f=document.createElement('footer');f.className='site';
   f.innerHTML=`<div class="wrap"><div class="foot-grid">
    <div><a href="index.html" class="logo"><span class="logo-mark"></span>ZHILU</a><p class="muted" style="margin-top:16px;max-width:30ch;font-size:14px">Народная тепловая карта Казахстана. Находим утечки до того, как город замёрзнет.</p></div>
-   <div><h5>Продукт</h5><a href="map.html">Карта утечек</a><a href="report.html">Сообщить</a><a href="how.html">Технология</a><a href="cities.html">Тарифы</a></div>
+   <div><h5>Продукт</h5><a href="map.html">Карта утечек</a><a href="report.html">Сообщить</a><a href="how.html">Технология</a><a href="cities.html">Для городов</a></div>
    <div><h5>Проект</h5><a href="problem.html">Проблема</a><a href="news.html">Новости и курсы</a><a href="about.html">Команда</a><a href="journal.html">Журнал</a><a href="about.html#faq">FAQ</a></div>
    <div><h5>Аккаунт</h5><a href="login.html">Вход</a><a href="register.html">Регистрация</a><a href="profile.html">Профиль</a><a href="rules.html">Правила</a><a href="privacy.html">Конфиденциальность</a></div>
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
@@ -436,7 +436,10 @@ function squareImage(src,size=256){return new Promise((ok,no)=>{const im=new Ima
   const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=src})}
 function thermalAvatar(seed){const box=document.createElement('div');const cv=thermal(box,{seed,n:4,still:true,w:96,h:96,pipes:false,gain:1.15});
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,256,256);return c.toDataURL('image/jpeg',.85)}
-function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:''}
+function paintAvatar(el,u){if(!el||!u)return;el.textContent=initials(u.name);el.classList.toggle('has-img',!!u.avatar);el.style.backgroundImage=u.avatar?`url('${u.avatar}')`:'';frameAvatar(el,u.points)}
+/* награды за баллы: рамка аватарки (100 — огненная, 1000 — золотая) */
+function frameClass(p){return p>=1000?' fr-gold':p>=100?' fr-fire':''}
+function frameAvatar(el,p){if(!el)return;el.classList.remove('fr-fire','fr-gold');const c=frameClass(p||0).trim();if(c)el.classList.add(c)}
 
 /* ---------- окно действий по заявке: передать в органы, поделиться, пожаловаться ---------- */
 function modal(html){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
