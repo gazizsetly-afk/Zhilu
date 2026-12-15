@@ -673,3 +673,11 @@ html,body{overflow-x:clip}
 .avatar.fr-fire{box-shadow:0 0 0 3px #ff5a1f,0 0 16px rgba(255,90,31,.75)}
 .avatar.fr-gold{box-shadow:0 0 0 3px #f5c542,0 0 20px rgba(245,197,66,.85)}
 .title-star{font-family:var(--fm);font-size:11px;letter-spacing:.08em;color:var(--sun);border:1px solid rgba(255,210,63,.45);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+
+/* ===== Анимации выключены переключателем в подвале (класс no-motion) ===== */
+html.no-motion *{animation:none!important;transition:none!important}
+html.no-motion .rv{opacity:1!important;transform:none!important}
+html.no-motion.nav-in::after{display:none}
+html.no-motion::view-transition-old(root),html.no-motion::view-transition-new(root){animation:none!important}
+.motion-sw{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.motion-sw:hover{border-color:var(--red2);color:#fff}

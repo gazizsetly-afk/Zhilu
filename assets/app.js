@@ -377,16 +377,20 @@ function renderFooter(){
    <div><h5>Сводка сезона</h5><p class="muted" style="font-size:14px">Раз в неделю — где течёт тепло в вашем городе.</p>
    <form class="newsletter" id="nl"><input type="email" required placeholder="Ваш e-mail"><button class="btn btn-red btn-sm">→</button></form></div>
   </div><div class="foot-word">ZHILU</div>
-  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><span class="mono" id="cpp-badge" hidden title="Сайт отдаёт HTTP-сервер ZHILU, написанный на C++17">● Сервер: C++17</span><span>Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="text-decoration:underline">Open-Meteo</a> (CC BY 4.0) · Сделано в Казахстане ✳</span></div></div>`;
+  <div class="foot-bot"><span>© 2026 ZHILU · MVP. Демо-точки на карте помечены «демо».</span><span class="mono" title="Где хранятся аккаунты и заявки">● Данные: ${Data.backend()}</span><button type="button" class="mono motion-sw" id="motion-sw" title="Включить или выключить анимации на сайте"></button><span class="mono" id="cpp-badge" hidden title="Сайт отдаёт HTTP-сервер ZHILU, написанный на C++17">● Сервер: C++17</span><span>Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="text-decoration:underline">Open-Meteo</a> (CC BY 4.0) · Сделано в Казахстане ✳</span></div></div>`;
   document.body.append(f);
   $('#nl').onsubmit=async e=>{e.preventDefault();const em=e.target.querySelector('input').value;
     try{await Data.lead('newsletter',{email:em});e.target.reset();toast('Готово! Первая сводка — в понедельник')}catch(x){toast(x.message)}};
 }
 /* ---------- тепловизор ---------- */
-/* анимации: уважаем «Уменьшить движение», но ?motion=on включает их принудительно (запоминается), ?motion=off — сброс */
-(()=>{const q=new URLSearchParams(location.search).get('motion');try{if(q==='on')localStorage.setItem('zhilu_motion','on');if(q==='off')localStorage.removeItem('zhilu_motion');
-  if(localStorage.getItem('zhilu_motion')==='on')document.documentElement.classList.add('force-motion')}catch(e){}})();
-const NO_MOTION=()=>matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('force-motion');
+/* анимации: включены по умолчанию на всех системах (Linux в режиме энергосбережения иначе их отключает).
+   Выключить можно переключателем в подвале или ссылкой ?motion=off, включить обратно — ?motion=on. Выбор запоминается. */
+function setMotion(on){try{localStorage.setItem('zhilu_motion',on?'on':'off')}catch(e){}
+  const h=document.documentElement;h.classList.toggle('force-motion',on);h.classList.toggle('no-motion',!on)}
+(()=>{const q=new URLSearchParams(location.search).get('motion');if(q==='on'||q==='off')setMotion(q==='on');
+  let off=false;try{off=localStorage.getItem('zhilu_motion')==='off'}catch(e){}
+  document.documentElement.classList.toggle('force-motion',!off);document.documentElement.classList.toggle('no-motion',off)})();
+const NO_MOTION=()=>document.documentElement.classList.contains('no-motion');
 const PTR={x:-1,y:-1,on:false,down:false};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){PTR.x=e.clientX;PTR.y=e.clientY;PTR.on=true}},{passive:true});
 addEventListener('pointerdown',()=>{PTR.down=true});addEventListener('pointerup',()=>{PTR.down=false});
@@ -513,6 +517,8 @@ document.addEventListener('DOMContentLoaded',async()=>{applyContent();thermalAll
   const first=JSON.stringify([site,ads]);
   await Promise.all([ready,Promise.race([sitePromise,new Promise(r=>setTimeout(r,2500))])]);
   renderHeader();if(!document.body.dataset.bare)renderFooter();
+  {const b=document.getElementById('motion-sw');if(b){const draw=()=>{b.textContent=NO_MOTION()?'◌ Анимации: выкл':'● Анимации: вкл'};draw();
+    b.onclick=()=>{setMotion(NO_MOTION());location.reload()}}}
   /* если сайт открыт через C++-сервер ZHILU (server/main.cpp) — показываем это в подвале */
   fetch('api/health',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(h=>{const b=document.getElementById('cpp-badge');if(b&&h&&/C\+\+/.test(h.server||''))b.hidden=false}).catch(()=>{});
   await sitePromise;if(JSON.stringify([site,ads])!==first){applyTheme();applyContent()}});

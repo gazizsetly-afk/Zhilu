@@ -1,9 +1,9 @@
 /* ZHILU · «живой» сайт: появление при прокрутке, тепловой курсор, магнитные кнопки,
    наклон карточек, волна при клике, параллакс, прячущаяся шапка.
    Переходы между страницами — в style.css (@view-transition).
-   Если в системе включено «Уменьшить движение», всё это выключается. */
+   Выключается переключателем «Анимации» в подвале (класс no-motion). */
 (()=>{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('force-motion');
+const RM=document.documentElement.classList.contains('no-motion');
 if(RM)return;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
