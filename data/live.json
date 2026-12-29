@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:56:55+00:00",
+ "updated": "2026-12-29T03:23:02+00:00",
  "rates": {
   "date": "29.12.2026",
   "source": "Национальный банк РК",
@@ -81,21 +81,70 @@
     "title": "Назначен руководитель управления строительства Алматинской области",
     "link": "https://www.inform.kz/ru/naznachen-rukovoditel-upravleniya-stroitelstva-almatinskoy-oblasti-5f0651",
     "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
+    "date": "2026-12-29T03:23:08+00:00",
     "heat": false
    },
    {
-    "title": "Куба потребовала срочного заседания Совбеза ООН после удара США",
-    "link": "https://tengrinews.kz/world_news/kuba-potrebovala-srochnogo-zasedaniya-sovbeza-oon-udara-ssha-616235/",
+    "title": "Алматинец отдал 400 миллионов теңге за участие в “спецоперации“",
+    "link": "https://tengrinews.kz/kazakhstan_news/almatinets-otdal-400-millionov-tenge-uchastie-spetsoperatsii-616242/",
     "source": "Tengrinews",
-    "date": "2026-12-28T20:39:00+00:00",
+    "date": "2026-12-29T03:21:42+00:00",
     "heat": false
    },
    {
-    "title": "Два человека попали в снежную ловушку на востоке Казахстана",
-    "link": "https://www.nur.kz/incident/emergency/2473177-dva-cheloveka-popali-v-snezhnuyu-lovushku-na-vostoke-kazahstana/",
+    "title": "Volkswagen сняла с производства CC и Bora в Китае",
+    "link": "https://kz.kursiv.media/2026-12-29/cntr-volkswagen-snyala-s-proizvodstva-cc-i-bora-v-kitaye/?utm_source=rss&utm_medium=rss&utm_campaign=cntr-volkswagen-snyala-s-proizvodstva-cc-i-bora-v-kitaye",
+    "source": "Kursiv",
+    "date": "2026-12-29T03:15:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Ученые предупредили об опасности покупки мумий в интернете из-за \"проклятия\" грибков и токсинов",
+    "link": "https://www.nur.kz/kaleidoscope/2473251-uchenye-predupredili-ob-opasnosti-pokupki-mumiy-v-internete-iz-za-proklyatiya-gribkov-i-toksinov/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T18:58:24+00:00",
+    "date": "2026-12-29T03:05:26+00:00",
+    "heat": false
+   },
+   {
+    "title": "Продуктовая инфляция снижается третью неделю подряд в двух областях РК",
+    "link": "https://www.inform.kz/ru/produktovaya-inflyatsiya-snizhaetsya-tretyu-nedelyu-podryad-v-dvuh-oblastyah-rk-04f2f4",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Газ в пол не поможет: что делать, если машина не может подняться в горку на льду",
+    "link": "https://tengrinews.kz/tengriautouseful/gaz-pol-pomojet-delat-mashina-mojet-podnyatsya-gorku-ldu-616165/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T03:02:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Опасные кресла, отпавшие колеса и другие автомобильные провалы 2026 года",
+    "link": "https://kz.kursiv.media/2026-12-29/rmnm-avtomobilnyye-provaly-2026-opasnyye-kresla-otryv-podvesok-i-sudebnyye-zaprety/?utm_source=rss&utm_medium=rss&utm_campaign=rmnm-avtomobilnyye-provaly-2026-opasnyye-kresla-otryv-podvesok-i-sudebnyye-zaprety",
+    "source": "Kursiv",
+    "date": "2026-12-29T02:20:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Учитель из Караганды заняла около 100 млн теңге у знакомых ради жениха-игромана и получила срок",
+    "link": "https://www.nur.kz/incident/crime/2473244-uchitelnica-zanyala-okolo-100-mln-tenge-radi-zheniha-igromana-i-poluchila-srok-v-karagande/",
+    "source": "NUR.KZ",
+    "date": "2026-12-29T03:05:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Ушел из жизни известный казахстанский ученый Жайлаубай Кыдырбаев",
+    "link": "https://www.inform.kz/ru/ushel-iz-zhizni-izvestniy-kazahstanskiy-ucheniy-zhaylaubay-kidirbaev-c5072c",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "В Усть-Каменогорске загорелся цех на территории завода по производству автомобильных фильтров",
+    "link": "https://tengrinews.kz/kazakhstan_news/ust-kamenogorske-zagorelsya-tseh-territorii-zavoda-616241/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T02:55:37+00:00",
     "heat": false
    },
    {
@@ -106,24 +155,24 @@
     "heat": false
    },
    {
-    "title": "Продуктовая инфляция снижается третью неделю подряд в двух областях РК",
-    "link": "https://www.inform.kz/ru/produktovaya-inflyatsiya-snizhaetsya-tretyu-nedelyu-podryad-v-dvuh-oblastyah-rk-04f2f4",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Семья из четырёх человек насмерть отравилась угарным газом в Туркестанской области",
-    "link": "https://tengrinews.kz/kazakhstan_news/semya-chetyirh-nasmert-otravilas-ugarnyim-gazom-616232/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T19:45:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Мбаппе признали лучшим футболистом года по версии Globe Soccer Awards: награду вручил Роналду",
-    "link": "https://www.nur.kz/sport/football/2473172-mbappe-priznali-luchshim-futbolistom-goda-po-versii-globe-soccer-awards-nagradu-vruchil-ronaldu/",
+    "title": "Странные искажения космического света могут раскрыть природу темной материи",
+    "link": "https://www.nur.kz/kaleidoscope/2473250-strannye-iskazheniya-kosmicheskogo-sveta-mogut-raskryt-prirodu-temnoy-materii/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T18:38:27+00:00",
+    "date": "2026-12-29T03:02:27+00:00",
+    "heat": false
+   },
+   {
+    "title": "Комиссия по возврату незаконных активов: в доход Казахстана возвращены 40 млрд тенге",
+    "link": "https://www.inform.kz/ru/komissiya-povozvratu-nezakonnih-aktivov-vdohod-kazahstana-vozvrasheni-40mlrd-tenge-f819f5",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Азиатские рынки умеренно выросли на фоне надежд на локальность конфликта между Кубой и США",
+    "link": "https://tengrinews.kz/world_news/aziatskie-ryinki-umerenno-vyirosli-fone-nadejd-lokalnost-616239/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T02:30:00+00:00",
     "heat": false
    },
    {
@@ -134,24 +183,24 @@
     "heat": false
    },
    {
-    "title": "Ушел из жизни известный казахстанский ученый Жайлаубай Кыдырбаев",
-    "link": "https://www.inform.kz/ru/ushel-iz-zhizni-izvestniy-kazahstanskiy-ucheniy-zhaylaubay-kidirbaev-c5072c",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Наконец-то“: Мбаппе подтвердил отношения со звездой Netflix личным фото",
-    "link": "https://tengrisport.kz/around_sports/nakonets-to-mbappe-podtverdil-otnosheniya-zvezdoy-netflix-616209/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T18:58:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "FlyArystan оштрафовали на 17 млн тенге после жалоб пассажиров",
-    "link": "https://www.nur.kz/society/2473173-flyarystan-oshtrafovali-na-17-mln-tenge-posle-zhalob-passazhirov/",
+    "title": "Как всего 20 минут медитации могут помочь вам совершать меньше ошибок",
+    "link": "https://www.nur.kz/health/healthy-lifestyle/2473247-kak-vsego-20-minut-meditacii-mogut-pomoch-vam-sovershat-menshe-oshibok/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T18:36:42+00:00",
+    "date": "2026-12-29T03:00:56+00:00",
+    "heat": false
+   },
+   {
+    "title": "Казахстан намерен увеличить производство бытовой техники для экспорта на рынок ЕАЭС",
+    "link": "https://www.inform.kz/ru/kazahstan-nameren-uvelichit-proizvodstvo-bitovoy-tehniki-dlya-eksporta-narinok-eaes-c782b1",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Кто пришёл и кто ушёл: главные назначения и отставки 2026 года",
+    "link": "https://tengrinews.kz/kazakhstan_news/prishl-kto-ushl-glavnyie-naznacheniya-otstavki-2026-goda-615886/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T01:07:00+00:00",
     "heat": false
    },
    {
@@ -162,24 +211,24 @@
     "heat": false
    },
    {
-    "title": "Комиссия по возврату незаконных активов: в доход Казахстана возвращены 40 млрд тенге",
-    "link": "https://www.inform.kz/ru/komissiya-povozvratu-nezakonnih-aktivov-vdohod-kazahstana-vozvrasheni-40mlrd-tenge-f819f5",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Конфликт в ресторане в Жанаозене закончился задержанием 9 человек и служебной проверкой",
-    "link": "https://tengrinews.kz/kazakhstan_news/konflikt-restorane-janaozene-zakonchilsya-zaderjaniem-9-i-616233/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T18:10:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Роналду получил награду \"Величайший\" с 992 кристаллами и призвал мировых лидеров остановить войны",
-    "link": "https://www.nur.kz/sport/football/2473169-ronaldu-poluchil-nagradu-velichayshiy-s-992-kristallami-i-prizval-mirovyh-liderov-ostanovit-voyny/",
+    "title": "Исследование: ИИ-чат-боты отказываются от безопасных медицинских советов при несогласии пользователя",
+    "link": "https://www.nur.kz/technologies/internet/2473242-issledovanie-ii-chat-boty-otkazyvayutsya-ot-bezopasnyh-medicinskih-sovetov-pri-nesoglasii-polzovatelya/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T18:22:55+00:00",
+    "date": "2026-12-29T02:55:50+00:00",
+    "heat": false
+   },
+   {
+    "title": "Искусственный интеллект будет разрабатывать законы в Казахстане: миф или реальность?",
+    "link": "https://www.inform.kz/ru/iskusstvenniy-intellekt-budet-razrabativat-zakoni-v-kazahstane-mif-ili-realnost-0c1f49",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Бой Алимханулы — Канело и гонорар в 6 миллионов долларов: раскрыты подробности",
+    "link": "https://tengrisport.kz/tnsport/boy-alimhanulyi-kanelo-gonorar-6-millionov-dollarov-616160/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T01:06:00+00:00",
     "heat": false
    },
    {
@@ -190,24 +239,24 @@
     "heat": false
    },
    {
-    "title": "Казахстан намерен увеличить производство бытовой техники для экспорта на рынок ЕАЭС",
-    "link": "https://www.inform.kz/ru/kazahstan-nameren-uvelichit-proizvodstvo-bitovoy-tehniki-dlya-eksporta-narinok-eaes-c782b1",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Депортационных рейсов не будет — Куба приостанавливает дипотношения с США",
-    "link": "https://tengrinews.kz/latin/deportatsionnyih-reysov-budet-kuba-priostanavlivaet-616231/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T17:20:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Жителей Астаны предупредили об отключениях газа, воды и света 29 декабря",
-    "link": "https://www.nur.kz/society/2473167-zhiteley-astany-predupredili-ob-otklyucheniyah-gaza-vody-i-sveta-28-dekabrya/",
+    "title": "Ученые в США модифицировали зеленые водоросли для имитации жира грудного молока",
+    "link": "https://www.nur.kz/health/motherhood/2473239-uchenye-v-ssha-modificirovali-zelenye-vodorosli-dlya-imitacii-zhira-grudnogo-moloka/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T18:13:00+00:00",
+    "date": "2026-12-29T02:53:41+00:00",
+    "heat": false
+   },
+   {
+    "title": "Исламский банк развития профинансирует водохозяйственные проекты в Казахстане",
+    "link": "https://www.inform.kz/ru/islamskiy-bank-razvitiya-profinansiruet-vodohozyaystvennie-proekti-v-kazahstane-acc35c",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Мороз, метель, туман: какой будет погода в Казахстане 29 декабря",
+    "link": "https://tengrinews.kz/kazakhstan_news/moroz-metel-tuman-budet-pogoda-kazahstane-20-dekabrya-616234/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T00:25:00+00:00",
     "heat": true
    },
    {
@@ -218,24 +267,24 @@
     "heat": false
    },
    {
-    "title": "Искусственный интеллект будет разрабатывать законы в Казахстане: миф или реальность?",
-    "link": "https://www.inform.kz/ru/iskusstvenniy-intellekt-budet-razrabativat-zakoni-v-kazahstane-mif-ili-realnost-0c1f49",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Зачем помогать, если за это не платят. Один день с волонтёрами в Акорде",
-    "link": "https://tengrinews.kz/kazakhstan_news/pomogat-za-ne-platyat-odin-den-volontrami-akorde-616213/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T16:24:38+00:00",
-    "heat": false
-   },
-   {
-    "title": "Россия и Китай запросили экстренное заседание Совбеза ООН из-за атаки США на Кубу",
-    "link": "https://www.nur.kz/world/2473166-rossiya-i-kitay-zaprosili-ekstrennoe-zasedanie-sovbeza-oon-iz-za-ataki-ssha-na-kubu/",
+    "title": "Ежедневный стакан мутного яблочного сока может менять способ переработки белка бактериями кишечника",
+    "link": "https://www.nur.kz/health/healthy-lifestyle/2473238-ezhednevnyy-stakan-mutnogo-yablochnogo-soka-mozhet-menyat-sposob-pererabotki-belka-bakteriyami-kishechnika/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T17:53:00+00:00",
+    "date": "2026-12-29T02:52:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Производство автомобилей Jetour, Changan, Chery и Haval хотят запустить в РК",
+    "link": "https://www.inform.kz/ru/proizvodstvo-avtomobiley-jetour-changan-chery-i-haval-hotyat-zapustit-v-rk-135e12",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Спасатели вызволили людей из снежного заноса в двух регионах страны",
+    "link": "https://tengrinews.kz/news/spasateli-vyizvolili-lyudey-snejnogo-zanosa-dvuh-regionah-616237/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T23:30:00+00:00",
     "heat": false
    },
    {
@@ -246,24 +295,24 @@
     "heat": false
    },
    {
-    "title": "Исламский банк развития профинансирует водохозяйственные проекты в Казахстане",
-    "link": "https://www.inform.kz/ru/islamskiy-bank-razvitiya-profinansiruet-vodohozyaystvennie-proekti-v-kazahstane-acc35c",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Штормовое предупреждение объявлено почти по всему Казахстану",
-    "link": "https://tengrinews.kz/kazakhstan_news/shtormovoe-preduprejdenie-obyyavleno-po-kazahstanu-616229/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T15:58:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Путин признал попадание российской ракеты в воздушное пространство Финляндии",
-    "link": "https://www.nur.kz/world/2473164-putin-priznal-popadanie-rossiyskoy-rakety-v-vozdushnoe-prostranstvo-finlyandii/",
+    "title": "Этикетки на алкоголе с составом и калориями влияют на выбор напитка, но почти не меняют объем выпитого",
+    "link": "https://www.nur.kz/health/healthy-lifestyle/2473235-etiketki-na-alkogole-s-sostavom-i-kaloriyami-vliyayut-na-vybor-napitka-no-pochti-ne-menyayut-obem-vypitogo/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T17:34:43+00:00",
+    "date": "2026-12-29T02:47:34+00:00",
+    "heat": false
+   },
+   {
+    "title": "Эскиз новой набережной у реки Есентай показали в Алматы",
+    "link": "https://www.inform.kz/ru/eskiz-novoy-naberezhnoy-u-reki-esentay-pokazali-v-almati-60a1ca",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Демократы в США намерены “обуздать“ Трампа после удара по Кубе",
+    "link": "https://tengrinews.kz/usa/demokratyi-ssha-namerenyi-obuzdat-trampa-udara-kube-616236/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T22:33:00+00:00",
     "heat": false
    },
    {
@@ -274,25 +323,25 @@
     "heat": false
    },
    {
-    "title": "Производство автомобилей Jetour, Changan, Chery и Haval хотят запустить в РК",
-    "link": "https://www.inform.kz/ru/proizvodstvo-avtomobiley-jetour-changan-chery-i-haval-hotyat-zapustit-v-rk-135e12",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Народная стройка“: на что потратят 6,5 триллиона теңге из Нацфонда и что получат казахстанцы",
-    "link": "https://tengrinews.kz/kazakhstan_news/narodnaya-stroyka-chto-potratyat-65-trilliona-tenge-616222/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T15:07:12+00:00",
-    "heat": false
-   },
-   {
-    "title": "Морозы до -26 градусов и гололед: в Казахстане объявили штормовое предупреждение",
-    "link": "https://www.nur.kz/society/2473163-morozy-do-26-gradusov-i-gololed-v-kazahstane-obyavili-shtormovoe-preduprezhdenie/",
+    "title": "СМИ: Нетаньяху отказался освобождать резиденцию для нового премьер-министра Израиля Айзенкота",
+    "link": "https://www.nur.kz/world/2473230-smi-netanyahu-otkazalsya-osvobozhdat-rezidenciyu-dlya-novogo-premer-ministra-izrailya-ayzenkota/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T17:16:00+00:00",
-    "heat": true
+    "date": "2026-12-29T02:47:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "За счет чего планируется нарастить производство в металлургической промышленности РК",
+    "link": "https://www.inform.kz/ru/kanat-sharlapaev-soobshil-za-schet-chego-planiruetsya-narastit-proizvodstvo-v-metallurgicheskoy-promishlennosti-4a019d",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "В Индии растет число жертв сильного снегопада, десятки туристов не могут выехать из страны",
+    "link": "https://tengrinews.kz/world_news/indii-rastet-chislo-jertv-silnogo-snegopada-desyatki-616238/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T21:36:00+00:00",
+    "heat": false
    },
    {
     "title": "Трамп объяснил причины удара по Кубе и пригрозил Гаване новыми атаками",
@@ -302,24 +351,24 @@
     "heat": false
    },
    {
-    "title": "Эскиз новой набережной у реки Есентай показали в Алматы",
-    "link": "https://www.inform.kz/ru/eskiz-novoy-naberezhnoy-u-reki-esentay-pokazali-v-almati-60a1ca",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Қазақстан Халық кеңесі расширит проект “Халыққа жақын“ на все регионы",
-    "link": "https://tengrinews.kz/kazakhstan_news/kazakstan-halyik-kenes-rasshirit-proekt-halyikka-jakyin-vse-616225/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T15:03:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Мучения закончились\": Бибисара Асаубаева подвела итоги чемпионата мира по рапиду",
-    "link": "https://www.nur.kz/sport/other-sports/2473161-mucheniya-zakonchilis-bibisara-asaubaeva-podvela-itogi-chempionata-mira-po-rapidu/",
+    "title": "Бактерии на растениях во дворах школ могут объяснить, почему у одних детей аллергия возникает реже, чем у других",
+    "link": "https://www.nur.kz/health/motherhood/2473233-bakterii-na-rasteniyah-vo-dvorah-shkol-mogut-obyasnit-pochemu-u-odnih-detey-allergiya-voznikaet-rezhe-chem-u-drugih/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T16:55:21+00:00",
+    "date": "2026-12-29T02:46:18+00:00",
+    "heat": false
+   },
+   {
+    "title": "Увеличение производства редкоземельных металлов: с какими компаниями намерен работать Казахстан",
+    "link": "https://www.inform.kz/ru/uvelichenie-proizvodstva-redkozemelnih-metallov-s-kakimi-kompaniyami-nameren-rabotat-kazahstan-79c9a2",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Куба потребовала срочного заседания Совбеза ООН после удара США",
+    "link": "https://tengrinews.kz/world_news/kuba-potrebovala-srochnogo-zasedaniya-sovbeza-oon-udara-ssha-616235/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T20:39:00+00:00",
     "heat": false
    },
    {
@@ -330,24 +379,24 @@
     "heat": true
    },
    {
-    "title": "За счет чего планируется нарастить производство в металлургической промышленности РК",
-    "link": "https://www.inform.kz/ru/kanat-sharlapaev-soobshil-za-schet-chego-planiruetsya-narastit-proizvodstvo-v-metallurgicheskoy-promishlennosti-4a019d",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Китай отреагировал на удары США по Кубе",
-    "link": "https://tengrinews.kz/asia/kitay-otreagiroval-na-udaryi-ssha-po-kube-616226/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T14:58:10+00:00",
-    "heat": false
-   },
-   {
-    "title": "Трамп сделал новое заявление о Кубе после военного удара США",
-    "link": "https://www.nur.kz/world/2473158-tramp-dopustil-prodolzhenie-voennoy-operacii-protiv-kuby-i-sdelal-neozhidannoe-zayavlenie/",
+    "title": "Меган Маркл ввела для принца Гарри жесткий комендантский час и правила посещения пабов",
+    "link": "https://www.nur.kz/world/2473227-megan-markl-vvela-dlya-princa-garri-zhestkiy-komendantskiy-chas-i-pravila-poseshcheniya-pabov/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T16:52:00+00:00",
+    "date": "2026-12-29T02:41:57+00:00",
+    "heat": false
+   },
+   {
+    "title": "Дело Бишимбаева: прения сторон перенесли из-за неявки обоих подсудимых",
+    "link": "https://www.inform.kz/ru/delo-bishimbaeva-preniya-storon-perenesli-iz-za-neyavki-oboih-podsudimih-467769",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Семья из четырёх человек насмерть отравилась угарным газом в Туркестанской области",
+    "link": "https://tengrinews.kz/kazakhstan_news/semya-chetyirh-nasmert-otravilas-ugarnyim-gazom-616232/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T19:45:00+00:00",
     "heat": false
    },
    {
@@ -358,24 +407,24 @@
     "heat": false
    },
    {
-    "title": "Увеличение производства редкоземельных металлов: с какими компаниями намерен работать Казахстан",
-    "link": "https://www.inform.kz/ru/uvelichenie-proizvodstva-redkozemelnih-metallov-s-kakimi-kompaniyami-nameren-rabotat-kazahstan-79c9a2",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Снежные барсы спустились к дороге на БАО: эксперт объяснил причину",
-    "link": "https://tengrinews.kz/curious/snejnyie-barsyi-spustilis-doroge-bao-ekspert-obyyasnil-616216/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T14:13:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Магнус Карлсен не смог во второй раз подряд выиграть чемпионат мира по рапиду",
-    "link": "https://www.nur.kz/sport/other-sports/2473160-magnus-karlsen-ne-smog-vo-vtoroy-raz-podryad-vyigrat-chempionat-mira-po-rapidu/",
+    "title": "Ким Кардашьян раскритиковали за \"дешевый\" рождественский подарок для падчерицы Кортни Кардашьян",
+    "link": "https://www.nur.kz/showbiz/personal-life/2473226-kim-kardashyan-raskritikovali-za-deshevyy-rozhdestvenskiy-podarok-dlya-padchericy-kortni-kardashyan/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T16:47:36+00:00",
+    "date": "2026-12-29T02:38:54+00:00",
+    "heat": false
+   },
+   {
+    "title": "ЦОНы не будут работать во время майских праздников в Казахстане",
+    "link": "https://www.inform.kz/ru/tsoni-ne-budut-rabotat-vo-vremya-mayskih-prazdnikov-v-kazahstane-42ae62",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "“Наконец-то“: Мбаппе подтвердил отношения со звездой Netflix личным фото",
+    "link": "https://tengrisport.kz/around_sports/nakonets-to-mbappe-podtverdil-otnosheniya-zvezdoy-netflix-616209/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T18:58:00+00:00",
     "heat": false
    },
    {
@@ -386,24 +435,24 @@
     "heat": false
    },
    {
-    "title": "Дело Бишимбаева: прения сторон перенесли из-за неявки обоих подсудимых",
-    "link": "https://www.inform.kz/ru/delo-bishimbaeva-preniya-storon-perenesli-iz-za-neyavki-oboih-podsudimih-467769",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Чимаев подарил другу Двалишвили суперкар после драки с Нурмагомедовым",
-    "link": "https://tengrisport.kz/trends/chimaev-podaril-drugu-dvalishvili-superkar-draki-616199/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T14:08:35+00:00",
-    "heat": false
-   },
-   {
-    "title": "Четыре человека, включая двоих детей, погибли в пожаре в Туркестанской области",
-    "link": "https://www.nur.kz/incident/emergency/2473157-chetyre-cheloveka-vklyuchaya-dvoe-detey-pogibli-v-pozhare-v-turkestanskoy-oblasti/",
+    "title": "Военные моряки Шри-Ланки спасли тонущего в море слона",
+    "link": "https://www.nur.kz/kaleidoscope/2473223-voennye-moryaki-shri-lanki-spasli-tonushchego-v-more-slona/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T16:22:00+00:00",
+    "date": "2026-12-29T02:36:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "На большей части Казахстана пройдут дожди с грозами",
+    "link": "https://www.inform.kz/ru/na-bolshey-chasti-kazahstana-proydut-dozhdi-s-grozami-6fa735",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Конфликт в ресторане в Жанаозене закончился задержанием 9 человек и служебной проверкой",
+    "link": "https://tengrinews.kz/kazakhstan_news/konflikt-restorane-janaozene-zakonchilsya-zaderjaniem-9-i-616233/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T18:10:00+00:00",
     "heat": false
    },
    {
@@ -414,24 +463,24 @@
     "heat": false
    },
    {
-    "title": "ЦОНы не будут работать во время майских праздников в Казахстане",
-    "link": "https://www.inform.kz/ru/tsoni-ne-budut-rabotat-vo-vremya-mayskih-prazdnikov-v-kazahstane-42ae62",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Сами себе вредим“ — аким ВКО попросил не пугать инвесторов снимками в противогазах",
-    "link": "https://tengrinews.kz/kazakhstan_news/sami-vredim-akim-vko-poprosil-pugat-investorov-snimkami-616220/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T14:08:18+00:00",
-    "heat": false
-   },
-   {
-    "title": "Автобусы в Алматы попали под пристальное внимание полиции: в чем причина",
-    "link": "https://www.nur.kz/society/2473143-avtobusy-v-almaty-popali-pod-pristalnoe-vnimanie-policii-v-chem-prichina-video/",
+    "title": "Пожар на заводе по производству фильтров для автомобилей разгорелся в Усть-Каменогорске",
+    "link": "https://www.nur.kz/incident/emergency/2464146-pozhar-na-zavode-po-proizvodstvu-filtrov-dlya-avtomobiley-razgorelsya-v-ust-kamenogorske/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T16:05:00+00:00",
+    "date": "2026-12-29T02:31:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "В Актюбинской области продезинфицировали 403 гектара — МЧС РК",
+    "link": "https://www.inform.kz/ru/v-aktyubinskoy-oblasti-prodezinfitsirovali-403-gektara-mchs-rk-f4c47e",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Депортационных рейсов не будет — Куба приостанавливает дипотношения с США",
+    "link": "https://tengrinews.kz/latin/deportatsionnyih-reysov-budet-kuba-priostanavlivaet-616231/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T17:20:00+00:00",
     "heat": false
    },
    {
@@ -442,24 +491,24 @@
     "heat": false
    },
    {
-    "title": "На большей части Казахстана пройдут дожди с грозами",
-    "link": "https://www.inform.kz/ru/na-bolshey-chasti-kazahstana-proydut-dozhdi-s-grozami-6fa735",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Новая купюра 20 000 теңге появилась в Казахстане: как она выглядит",
-    "link": "https://tengrinews.kz/money/novaya-kupyura-20-000-tenge-poyavilas-kazahstane-ona-616221/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T13:41:06+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Сами себе вредим\": аким ВКО высказался о видео с детьми в противогазах",
-    "link": "https://www.nur.kz/society/2473142-sami-sebe-vredim-akim-vko-vyskazalsya-o-video-s-detmi-v-protivogazah/",
+    "title": "Премьера сериала \"Гарри Поттер\" от HBO побила абсолютный рекорд: 46,8 миллиона зрителей по всему миру за три дня",
+    "link": "https://www.nur.kz/showbiz/career/2473215-premera-seriala-garri-potter-ot-hbo-pobila-absolyutnyy-rekord-46-8-milliona-zriteley-po-vsemu-miru-za-tri-dnya/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T15:41:52+00:00",
+    "date": "2026-12-29T02:23:30+00:00",
+    "heat": false
+   },
+   {
+    "title": "Долг в 640 млн тенге взыскали с Экибастузской ГРЭС",
+    "link": "https://www.inform.kz/ru/dolg-v-640-mln-tenge-vziskali-s-ekibastuzskoy-gres-2d3df3",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Зачем помогать, если за это не платят. Один день с волонтёрами в Акорде",
+    "link": "https://tengrinews.kz/kazakhstan_news/pomogat-za-ne-platyat-odin-den-volontrami-akorde-616213/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T16:24:38+00:00",
     "heat": false
    },
    {
@@ -470,24 +519,24 @@
     "heat": false
    },
    {
-    "title": "В Актюбинской области продезинфицировали 403 гектара — МЧС РК",
-    "link": "https://www.inform.kz/ru/v-aktyubinskoy-oblasti-prodezinfitsirovali-403-gektara-mchs-rk-f4c47e",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Нокаут за 3 секунды: звезда ММА побила рекорд легендарного финиша в UFC",
-    "link": "https://tengrisport.kz/trends/nokaut-3-sekundyi-zvezda-mma-pobil-rekord-legendarnogo-616212/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T13:04:19+00:00",
-    "heat": false
-   },
-   {
-    "title": "Китайская шахматистка выиграла чемпионат мира по рапиду, казахстанки не попали в топ-40",
-    "link": "https://www.nur.kz/sport/other-sports/2473139-kitayskaya-shahmatistka-vyigrala-chempionat-mira-po-rapidu-kazahstanki-ne-popali-v-top-40/",
+    "title": "Пилот по ошибке зашел в чужой самолет и задержал рождественский рейс почти на три часа",
+    "link": "https://www.nur.kz/kaleidoscope/2473212-pilot-po-oshibke-zashel-v-chuzhoy-samolet-i-zaderzhal-rozhdestvenskiy-reys-pochti-na-tri-chasa/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T15:29:14+00:00",
+    "date": "2026-12-29T02:19:56+00:00",
+    "heat": false
+   },
+   {
+    "title": "Фонтаны в Алматы запустят 1 мая",
+    "link": "https://www.inform.kz/ru/fontani-v-almati-zapustyat-1-maya-72e62f",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Штормовое предупреждение объявлено почти по всему Казахстану",
+    "link": "https://tengrinews.kz/kazakhstan_news/shtormovoe-preduprejdenie-obyyavleno-po-kazahstanu-616229/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T15:58:00+00:00",
     "heat": false
    },
    {
@@ -498,24 +547,24 @@
     "heat": false
    },
    {
-    "title": "Долг в 640 млн тенге взыскали с Экибастузской ГРЭС",
-    "link": "https://www.inform.kz/ru/dolg-v-640-mln-tenge-vziskali-s-ekibastuzskoy-gres-2d3df3",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Казпочта“ запустила QazMarket для поддержки отечественных производителей",
-    "link": "https://tengrinews.kz/kazakhstan_news/kazpochta-zapustila-qazmarket-podderjki-otechestvennyih-616195/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T13:03:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Безрассудный президент\": в США призвали объявить импичмент Трампу после удара по Кубе",
-    "link": "https://www.nur.kz/world/2473136-bezrassudnyy-prezident-v-ssha-prizvali-obyavit-impichment-trampu-posle-udara-po-kube/",
+    "title": "\"Не хватает даже приготовить еду\": сотни семей страдают от перебоев с водой на севере Казахстана",
+    "link": "https://www.nur.kz/society/2473206-ne-hvataet-dazhe-prigotovit-edu-sotni-semey-stradayut-ot-pereboev-s-vodoy-na-severe-kazahstana/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T15:17:00+00:00",
+    "date": "2026-12-29T02:14:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "2,4 млрд тенге выделили из чрезвычайного резерва на возмещение ущерба в Костанайской области",
+    "link": "https://www.inform.kz/ru/24-mlrd-tenge-videlili-iz-chrezvichaynogo-rezerva-na-vozmeshenie-usherba-v-kostanayskoy-oblasti-e95325",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "“Народная стройка“: на что потратят 6,5 триллиона теңге из Нацфонда и что получат казахстанцы",
+    "link": "https://tengrinews.kz/kazakhstan_news/narodnaya-stroyka-chto-potratyat-65-trilliona-tenge-616222/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T15:07:12+00:00",
     "heat": false
    },
    {
@@ -526,24 +575,24 @@
     "heat": false
    },
    {
-    "title": "Фонтаны в Алматы запустят 1 мая",
-    "link": "https://www.inform.kz/ru/fontani-v-almati-zapustyat-1-maya-72e62f",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Наехал на собак и уехал из города: что известно о происшествии в Усть-Каменогорске",
-    "link": "https://tengrinews.kz/kazakhstan_news/naehal-sobak-uehal-goroda-ust-kamenogorske-ischut-voditelya-616217/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T12:57:18+00:00",
-    "heat": false
-   },
-   {
-    "title": "Автомобиль наехал на собак в Усть-Каменогорске: полиция ищет водителя",
-    "link": "https://www.nur.kz/incident/crime/2473134-avtomobil-naehal-na-sobak-v-ust-kamenogorske-policiya-ishchet-voditelya/",
+    "title": "Бутылку с запиской школьников из Флориды 1989 года нашли на Багамах спустя 37 лет",
+    "link": "https://www.nur.kz/kaleidoscope/2473211-butylku-s-zapiskoy-shkolnikov-iz-floridy-1989-goda-nashli-na-bagamah-spustya-37-let/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T14:50:00+00:00",
+    "date": "2026-12-29T02:13:11+00:00",
+    "heat": false
+   },
+   {
+    "title": "Курсы валют в обменниках Алматы и Астаны на 29 апреля",
+    "link": "https://www.inform.kz/ru/kursi-valyut-v-obmennikah-almati-i-astani-na-29-aprelya-6e7ef9",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Қазақстан Халық кеңесі расширит проект “Халыққа жақын“ на все регионы",
+    "link": "https://tengrinews.kz/kazakhstan_news/kazakstan-halyik-kenes-rasshirit-proekt-halyikka-jakyin-vse-616225/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T15:03:00+00:00",
     "heat": false
    },
    {
@@ -554,25 +603,25 @@
     "heat": false
    },
    {
-    "title": "2,4 млрд тенге выделили из чрезвычайного резерва на возмещение ущерба в Костанайской области",
-    "link": "https://www.inform.kz/ru/24-mlrd-tenge-videlili-iz-chrezvichaynogo-rezerva-na-vozmeshenie-usherba-v-kostanayskoy-oblasti-e95325",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Золотой мост“ между Китаем и Европой: что даст Казахстану новая магистраль",
-    "link": "https://tengrinews.kz/kazakhstan_news/zolotoy-most-kitaem-evropoy-dast-kazahstanu-novaya-magistral-616211/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T12:49:22+00:00",
-    "heat": false
-   },
-   {
-    "title": "\"Гармония\": Ерке Есмахан выложила теплые кадры с мужем и детьми",
-    "link": "https://www.nur.kz/showbiz/image/2473130-garmoniya-erke-esmahan-vylozhila-teplye-kadry-s-muzhem-i-detmi/",
+    "title": "Окаменелые рыбы возрастом 52 миллиона лет становятся частью кухонь и душевых кабин по всему миру",
+    "link": "https://www.nur.kz/kaleidoscope/2473209-okamenelye-ryby-vozrastom-52-milliona-let-stanovyatsya-chastyu-kuhon-i-dushevyh-kabin-po-vsemu-miru/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T14:34:54+00:00",
-    "heat": true
+    "date": "2026-12-29T02:09:42+00:00",
+    "heat": false
+   },
+   {
+    "title": "Полицейские Казахстана, Украины и Чехии ликвидировали две транснациональные группы интернет-мошенников",
+    "link": "https://www.inform.kz/ru/dve-mezhdunarodnie-gruppi-internet-moshennikov-pomogli-likvidirovat-kazahstanskie-politseyskie-911f00",
+    "source": "Kazinform",
+    "date": "2026-12-29T03:23:08+00:00",
+    "heat": false
+   },
+   {
+    "title": "Китай отреагировал на удары США по Кубе",
+    "link": "https://tengrinews.kz/asia/kitay-otreagiroval-na-udaryi-ssha-po-kube-616226/",
+    "source": "Tengrinews",
+    "date": "2026-12-28T14:58:10+00:00",
+    "heat": false
    },
    {
     "title": "Базовые тарифы могут изменить доходы Kcell и «Казахтелекома»",
@@ -582,59 +631,10 @@
     "heat": false
    },
    {
-    "title": "Курсы валют в обменниках Алматы и Астаны на 29 апреля",
-    "link": "https://www.inform.kz/ru/kursi-valyut-v-obmennikah-almati-i-astani-na-29-aprelya-6e7ef9",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "Астанчанка пожаловалась на незаконный штраф, а теперь обвиняется в распространении ложной информации",
-    "link": "https://tengrinews.kz/autonews/astanchanka-pojalovalas-nezakonnyiy-shtraf-teper-616215/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T12:12:27+00:00",
-    "heat": false
-   },
-   {
-    "title": "Трамп одним словом ответил на вопрос о возможных новых ударах по Кубе",
-    "link": "https://www.nur.kz/world/2473133-tramp-odnim-slovom-otvetil-na-vopros-o-vozmozhnyh-novyh-udarah-po-kube/",
+    "title": "Возможности сократили: что изменила реформа пособий и соцвыплат в 2026 году в Казахстане",
+    "link": "https://www.nur.kz/nurfin/pension/2472810-vozmozhnosti-sokratili-chto-izmenila-reforma-posobiy-i-socvyplat-v-2026-godu-v-kazahstane/",
     "source": "NUR.KZ",
-    "date": "2026-12-28T14:34:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "«Уэнздей», «Бриджертоны» и еще 17 сериалов вернутся на Netflix в 2027 году",
-    "link": "https://kz.kursiv.media/2026-12-28/assm-uenzdey-bridzhertony-i-esche-17-serialov-vernutsya-na-netflix-v-2027-godu/?utm_source=rss&utm_medium=rss&utm_campaign=assm-uenzdey-bridzhertony-i-esche-17-serialov-vernutsya-na-netflix-v-2027-godu",
-    "source": "Kursiv",
-    "date": "2026-12-28T12:57:57+00:00",
-    "heat": false
-   },
-   {
-    "title": "Полицейские Казахстана, Украины и Чехии ликвидировали две транснациональные группы интернет-мошенников",
-    "link": "https://www.inform.kz/ru/dve-mezhdunarodnie-gruppi-internet-moshennikov-pomogli-likvidirovat-kazahstanskie-politseyskie-911f00",
-    "source": "Kazinform",
-    "date": "2026-12-28T20:57:01+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Купите больше камер“: в Англии разгорелся скандал после матча-сенсации",
-    "link": "https://tengrisport.kz/trends/kupite-kamer-novyiy-sudeyskiy-skandal-anglii-matcha-616171/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T12:04:23+00:00",
-    "heat": false
-   },
-   {
-    "title": "Новую купюру 20 тыс. теңге выпустили в Казахстане: как она выглядит и что делать со старыми банкнотами",
-    "link": "https://www.nur.kz/nurfin/banks/2473127-novuyu-kupyuru-20-tys-tengge-vypustili-v-kazahstane-kak-ona-vyglyadit-i-chto-delat-so-starymi-banknotami/",
-    "source": "NUR.KZ",
-    "date": "2026-12-28T14:20:00+00:00",
-    "heat": false
-   },
-   {
-    "title": "Казахстанский «Куаныш» выиграл полуфинал CAVA Women’s Volleyball League",
-    "link": "https://kz.kursiv.media/2026-12-28/mlts-volejbolistki-kuanysha-vyshli-v-final-cava-womens-volleyball-league/?utm_source=rss&utm_medium=rss&utm_campaign=mlts-volejbolistki-kuanysha-vyshli-v-final-cava-womens-volleyball-league",
-    "source": "Kursiv",
-    "date": "2026-12-28T12:57:39+00:00",
+    "date": "2026-12-29T02:01:00+00:00",
     "heat": false
    }
   ]
@@ -647,10 +647,52 @@
   ],
   "items": [
    {
-    "title": "Ринат Жұмабаев рапид шахматы бойынша әлем чемпионатында ТОП-20-ға енді",
-    "link": "https://egemen.kz/news/rinat-zhumabaev-rapid-shahmaty-boyynsha-alem-chempionatynda-top-20-ga-endi",
+    "title": "Скотт Манн: Қазақ футболы жүйелі даму кезеңіне қадам басты",
+    "link": "https://egemen.kz/news/skott-mann-qazaq-futboly-zhuyeli-damu-kezenine-qadam-basty",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T19:36:03+00:00",
+    "date": "2026-12-29T03:20:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Аяз, боран, тұман: 29 желтоқсанда Қазақстанда ауа райы қандай болады?",
+    "link": "https://kaz.tengrinews.kz/kazakhstan_news/ayaz-boran-tuman-29-jeltoksanda-kazakstanda-aua-rayyi-kanday-386696/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T03:15:09+00:00",
+    "heat": true
+   },
+   {
+    "title": "Үнемшілдік ырысты арттырады",
+    "link": "https://egemen.kz/news/unemshildik-yrysty-arttyrady",
+    "source": "Egemen Qazaqstan",
+    "date": "2026-12-29T03:10:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Өскеменде көлік сүзгілерін шығаратын зауыт аумағындағы цех өртенді",
+    "link": "https://kaz.tengrinews.kz/kazakhstan_news/oskemende-kolk-suzglern-shyigaratyin-zauyit-aumagyindagyi-386695/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T03:12:46+00:00",
+    "heat": false
+   },
+   {
+    "title": "Дропперлер жазаға тартылады",
+    "link": "https://egemen.kz/news/dropperler-zhazaga-tartylady",
+    "source": "Egemen Qazaqstan",
+    "date": "2026-12-29T03:00:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Әлімханұлы мен Канело жекпе-жегі және 6 миллион доллар сыйақы: мән-жайы белгілі болды",
+    "link": "https://kaz.tengrisport.kz/tnsport/almhanulyi-men-kanelo-jekpe-jeg-jane-6-million-dollar-386673/",
+    "source": "Tengrinews",
+    "date": "2026-12-29T02:31:00+00:00",
+    "heat": false
+   },
+   {
+    "title": "Өндірісі өркен жайған өңір",
+    "link": "https://egemen.kz/news/ondirisi-orken-zhaygan-onir",
+    "source": "Egemen Qazaqstan",
+    "date": "2026-12-29T02:50:57+00:00",
     "heat": false
    },
    {
@@ -661,10 +703,10 @@
     "heat": false
    },
    {
-    "title": "Қытай АҚШ-тан Кубаға қарсы соғыс қимылдарын тоқтатуды талап етті",
-    "link": "https://egemen.kz/news/qytay-aqsh-tan-kubaga-qarsy-sogys-qimyldaryn-toqtatudy-talap-etti",
+    "title": "Ринат Жұмабаев рапид шахматы бойынша әлем чемпионатында ТОП-20-ға енді",
+    "link": "https://egemen.kz/news/rinat-zhumabaev-rapid-shahmaty-boyynsha-alem-chempionatynda-top-20-ga-endi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T19:15:51+00:00",
+    "date": "2026-12-28T19:36:03+00:00",
     "heat": false
    },
    {
@@ -675,10 +717,10 @@
     "heat": false
    },
    {
-    "title": "Бюджеттегі әр теңге бақылауда: Қазақстанда мемлекеттік аудит цифрландырылады",
-    "link": "https://egemen.kz/news/byudzhettegi-ar-tenge-baqylauda-qazaqstanda-memlekettik-audit-tsifrlandyrylady",
+    "title": "Қытай АҚШ-тан Кубаға қарсы соғыс қимылдарын тоқтатуды талап етті",
+    "link": "https://egemen.kz/news/qytay-aqsh-tan-kubaga-qarsy-sogys-qimyldaryn-toqtatudy-talap-etti",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T19:06:34+00:00",
+    "date": "2026-12-28T19:15:51+00:00",
     "heat": false
    },
    {
@@ -689,10 +731,10 @@
     "heat": false
    },
    {
-    "title": "Жапонияда 630 млн жеке дерек қолды болды",
-    "link": "https://egemen.kz/news/zhaponiyada-630-mln-zheke-derek-qoldy-boldy",
+    "title": "Бюджеттегі әр теңге бақылауда: Қазақстанда мемлекеттік аудит цифрландырылады",
+    "link": "https://egemen.kz/news/byudzhettegi-ar-tenge-baqylauda-qazaqstanda-memlekettik-audit-tsifrlandyrylady",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T18:58:27+00:00",
+    "date": "2026-12-28T19:06:34+00:00",
     "heat": false
    },
    {
@@ -703,10 +745,10 @@
     "heat": false
    },
    {
-    "title": "Куба АҚШ-пен дипломатиялық байланысты тоқтататынын мәлімдеді",
-    "link": "https://egemen.kz/news/kuba-aqsh-pen-diplomatiyalyq-baylanysty-toqtatatynyn-malimdedi",
+    "title": "Жапонияда 630 млн жеке дерек қолды болды",
+    "link": "https://egemen.kz/news/zhaponiyada-630-mln-zheke-derek-qoldy-boldy",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T18:42:30+00:00",
+    "date": "2026-12-28T18:58:27+00:00",
     "heat": false
    },
    {
@@ -717,10 +759,10 @@
     "heat": false
    },
    {
-    "title": "Қаржы жүйесіндегі тәртіпті нығайту, әлеуметтік тұрақтылық және өңірлерді дамыту – 2026 жылғы бюджеттің орындалуы",
-    "link": "https://egemen.kz/news/qarzhy-zhuyesindegi-tartipti-nygaytu-aleumettik-turaqtylyq-zhane-onirlerdi-damytu-2026-zhylgy-byudzhettin-oryndaluy",
+    "title": "Куба АҚШ-пен дипломатиялық байланысты тоқтататынын мәлімдеді",
+    "link": "https://egemen.kz/news/kuba-aqsh-pen-diplomatiyalyq-baylanysty-toqtatatynyn-malimdedi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T18:05:33+00:00",
+    "date": "2026-12-28T18:42:30+00:00",
     "heat": false
    },
    {
@@ -731,10 +773,10 @@
     "heat": false
    },
    {
-    "title": "Астронавтар ашық ғарышта алты сағаттан астам уақыт ХҒС-ты жөндеді",
-    "link": "https://egemen.kz/news/astronavtar-ashyq-garyshta-alty-sagattan-astam-uaqyt-hgs-ty-zhondedi",
+    "title": "Қаржы жүйесіндегі тәртіпті нығайту, әлеуметтік тұрақтылық және өңірлерді дамыту – 2026 жылғы бюджеттің орындалуы",
+    "link": "https://egemen.kz/news/qarzhy-zhuyesindegi-tartipti-nygaytu-aleumettik-turaqtylyq-zhane-onirlerdi-damytu-2026-zhylgy-byudzhettin-oryndaluy",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T17:43:41+00:00",
+    "date": "2026-12-28T18:05:33+00:00",
     "heat": false
    },
    {
@@ -745,10 +787,10 @@
     "heat": false
    },
    {
-    "title": "Бюджет қаражаты қайда бағытталды? 2026 жылдың 11 айындағы негізгі нәтижелер",
-    "link": "https://egemen.kz/news/byudzhet-qarazhaty-qayda-bagyttaldy-2026-zhyldyn-11-ayyndagy-negizgi-natizheler",
+    "title": "Астронавтар ашық ғарышта алты сағаттан астам уақыт ХҒС-ты жөндеді",
+    "link": "https://egemen.kz/news/astronavtar-ashyq-garyshta-alty-sagattan-astam-uaqyt-hgs-ty-zhondedi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T17:24:00+00:00",
+    "date": "2026-12-28T17:43:41+00:00",
     "heat": false
    },
    {
@@ -759,10 +801,10 @@
     "heat": false
    },
    {
-    "title": "Облыстық оқырман байқауы мәресіне жетті",
-    "link": "https://egemen.kz/news/oblystyq-oqyrman-bayqauy-maresine-zhetti",
+    "title": "Бюджет қаражаты қайда бағытталды? 2026 жылдың 11 айындағы негізгі нәтижелер",
+    "link": "https://egemen.kz/news/byudzhet-qarazhaty-qayda-bagyttaldy-2026-zhyldyn-11-ayyndagy-negizgi-natizheler",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T17:10:15+00:00",
+    "date": "2026-12-28T17:24:00+00:00",
     "heat": false
    },
    {
@@ -773,10 +815,10 @@
     "heat": false
    },
    {
-    "title": "Тапсырмалардан нәтижелерге дейін – Қазақстандағы салық және кеден қызметін басқарудың трансформациясы",
-    "link": "https://egemen.kz/news/tapsyrmalardan-natizhelerge-deyin-qazaqstandagy-salyq-zhane-keden-qyzmetin-basqarudyn-transformatsiyasy",
+    "title": "Облыстық оқырман байқауы мәресіне жетті",
+    "link": "https://egemen.kz/news/oblystyq-oqyrman-bayqauy-maresine-zhetti",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T16:58:18+00:00",
+    "date": "2026-12-28T17:10:15+00:00",
     "heat": false
    },
    {
@@ -787,10 +829,10 @@
     "heat": false
    },
    {
-    "title": "Парасат парадигмасы",
-    "link": "https://egemen.kz/news/parasat-paradigmasy",
+    "title": "Тапсырмалардан нәтижелерге дейін – Қазақстандағы салық және кеден қызметін басқарудың трансформациясы",
+    "link": "https://egemen.kz/news/tapsyrmalardan-natizhelerge-deyin-qazaqstandagy-salyq-zhane-keden-qyzmetin-basqarudyn-transformatsiyasy",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T16:47:52+00:00",
+    "date": "2026-12-28T16:58:18+00:00",
     "heat": false
    },
    {
@@ -801,10 +843,10 @@
     "heat": false
    },
    {
-    "title": "Шәкәрім университеті «Сапалы білім» рейтингінде 3-орынға шықты",
-    "link": "https://egemen.kz/news/shakarim-universiteti-sapaly-bilim-reytinginde-3-orynga-shyqty",
+    "title": "Парасат парадигмасы",
+    "link": "https://egemen.kz/news/parasat-paradigmasy",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T16:41:35+00:00",
+    "date": "2026-12-28T16:47:52+00:00",
     "heat": false
    },
    {
@@ -815,10 +857,10 @@
     "heat": false
    },
    {
-    "title": "29 желтоқсанда Қазақстанда тұман, қар және көктайғақ күтіледі",
-    "link": "https://egemen.kz/news/29-zheltoqsanda-qazaqstanda-tuman-qar-zhane-koktaygaq-kutiledi",
+    "title": "Шәкәрім университеті «Сапалы білім» рейтингінде 3-орынға шықты",
+    "link": "https://egemen.kz/news/shakarim-universiteti-sapaly-bilim-reytinginde-3-orynga-shyqty",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T16:15:41+00:00",
+    "date": "2026-12-28T16:41:35+00:00",
     "heat": false
    },
    {
@@ -829,10 +871,10 @@
     "heat": false
    },
    {
-    "title": "Цифрлы қазынашылық: Қазақстанның мемлекеттік қаржы саласын басқарудағы жаңа кезеңі",
-    "link": "https://egemen.kz/news/tsifrly-qazynashylyq-qazaqstannyn-memlekettik-qarzhy-salasyn-basqarudagy-zhana-kezeni",
+    "title": "29 желтоқсанда Қазақстанда тұман, қар және көктайғақ күтіледі",
+    "link": "https://egemen.kz/news/29-zheltoqsanda-qazaqstanda-tuman-qar-zhane-koktaygaq-kutiledi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T16:10:47+00:00",
+    "date": "2026-12-28T16:15:41+00:00",
     "heat": false
    },
    {
@@ -843,10 +885,10 @@
     "heat": false
    },
    {
-    "title": "Көкшетауда Астра атты қызметтік ит ұрлықты ашуға көмектесті",
-    "link": "https://egemen.kz/news/kokshetauda-astra-atty-qyzmettik-it-urlyqty-ashuga-komektesti",
+    "title": "Цифрлы қазынашылық: Қазақстанның мемлекеттік қаржы саласын басқарудағы жаңа кезеңі",
+    "link": "https://egemen.kz/news/tsifrly-qazynashylyq-qazaqstannyn-memlekettik-qarzhy-salasyn-basqarudagy-zhana-kezeni",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T15:58:01+00:00",
+    "date": "2026-12-28T16:10:47+00:00",
     "heat": false
    },
    {
@@ -857,10 +899,10 @@
     "heat": false
    },
    {
-    "title": "Конституциялық реформа, экономикалық өсім, жаңа бастамалар: Халық Кеңесі жылды қорытындылады",
-    "link": "https://egemen.kz/news/konstitutsiyalyq-reforma-ekonomikalyq-osim-zhana-bastamalar-halyq-kenesi-zhyldy-qorytyndylady",
+    "title": "Көкшетауда Астра атты қызметтік ит ұрлықты ашуға көмектесті",
+    "link": "https://egemen.kz/news/kokshetauda-astra-atty-qyzmettik-it-urlyqty-ashuga-komektesti",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T15:19:11+00:00",
+    "date": "2026-12-28T15:58:01+00:00",
     "heat": false
    },
    {
@@ -871,10 +913,10 @@
     "heat": false
    },
    {
-    "title": "Қазақстан әлемдегі ең бақытты елдер рейтингінде 10 сатыға көтерілді",
-    "link": "https://egemen.kz/news/qazaqstan-alemdegi-en-baqytty-elder-reytinginde-10-satyga-koterildi",
+    "title": "Конституциялық реформа, экономикалық өсім, жаңа бастамалар: Халық Кеңесі жылды қорытындылады",
+    "link": "https://egemen.kz/news/konstitutsiyalyq-reforma-ekonomikalyq-osim-zhana-bastamalar-halyq-kenesi-zhyldy-qorytyndylady",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T14:45:42+00:00",
+    "date": "2026-12-28T15:19:11+00:00",
     "heat": false
    },
    {
@@ -885,10 +927,10 @@
     "heat": false
    },
    {
-    "title": "Түркияда қазақстандық суретшілердің мультимедиялық көрмесі ашылды",
-    "link": "https://egemen.kz/news/turkiyada-qazaqstandyq-suretshilerdin-multimediyalyq-kormesi-ashyldy",
+    "title": "Қазақстан әлемдегі ең бақытты елдер рейтингінде 10 сатыға көтерілді",
+    "link": "https://egemen.kz/news/qazaqstan-alemdegi-en-baqytty-elder-reytinginde-10-satyga-koterildi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T14:20:31+00:00",
+    "date": "2026-12-28T14:45:42+00:00",
     "heat": false
    },
    {
@@ -899,10 +941,10 @@
     "heat": false
    },
    {
-    "title": "Сербиядағы президент сайлауы: Қазақстан халықаралық байқау миссиясына қатысты",
-    "link": "https://egemen.kz/news/serbiyadagy-prezident-saylauy-qazaqstan-halyqaralyq-bayqau-missiyasyna-qatysty",
+    "title": "Түркияда қазақстандық суретшілердің мультимедиялық көрмесі ашылды",
+    "link": "https://egemen.kz/news/turkiyada-qazaqstandyq-suretshilerdin-multimediyalyq-kormesi-ashyldy",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T13:28:06+00:00",
+    "date": "2026-12-28T14:20:31+00:00",
     "heat": false
    },
    {
@@ -913,10 +955,10 @@
     "heat": false
    },
    {
-    "title": "«Ұстаз болу – мақтаныш»: Жеті жылда Қазақстан мектептерінде не өзгерді?",
-    "link": "https://egemen.kz/news/ustaz-bolu-maqtanysh-zheti-zhylda-qazaqstan-mektepterinde-ne-ozgerdi",
+    "title": "Сербиядағы президент сайлауы: Қазақстан халықаралық байқау миссиясына қатысты",
+    "link": "https://egemen.kz/news/serbiyadagy-prezident-saylauy-qazaqstan-halyqaralyq-bayqau-missiyasyna-qatysty",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T13:13:23+00:00",
+    "date": "2026-12-28T13:28:06+00:00",
     "heat": false
    },
    {
@@ -927,10 +969,10 @@
     "heat": false
    },
    {
-    "title": "Сығанақ көшесіндегі айыппұл дауы: жалған ақпарат таратқан блогерлер жазаланды",
-    "link": "https://egemen.kz/news/syganaq-koshesindegi-ayyppul-dauy-zhalgan-aqparat-taratqan-blogerler-zhazalandy",
+    "title": "«Ұстаз болу – мақтаныш»: Жеті жылда Қазақстан мектептерінде не өзгерді?",
+    "link": "https://egemen.kz/news/ustaz-bolu-maqtanysh-zheti-zhylda-qazaqstan-mektepterinde-ne-ozgerdi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T12:54:43+00:00",
+    "date": "2026-12-28T13:13:23+00:00",
     "heat": false
    },
    {
@@ -941,10 +983,10 @@
     "heat": false
    },
    {
-    "title": "Астанада «Халық қатысатын бюджет» жобасы жалғасады: тұрғындар өтінімді қашан бере алады?",
-    "link": "https://egemen.kz/news/astanada-halyq-qatysatyn-byudzhet-zhobasy-zhalgasady-turgyndar-otinimdi-qashan-bere-alady",
+    "title": "Сығанақ көшесіндегі айыппұл дауы: жалған ақпарат таратқан блогерлер жазаланды",
+    "link": "https://egemen.kz/news/syganaq-koshesindegi-ayyppul-dauy-zhalgan-aqparat-taratqan-blogerler-zhazalandy",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T12:51:50+00:00",
+    "date": "2026-12-28T12:54:43+00:00",
     "heat": false
    },
    {
@@ -955,10 +997,10 @@
     "heat": false
    },
    {
-    "title": "Алатау қаласының 2040 жылға дейінгі даму стратегиясы бекітілді",
-    "link": "https://egemen.kz/news/alatau-qalasynyn-2040-zhylga-deyingi-damu-strategiyasy-bekitildi",
+    "title": "Астанада «Халық қатысатын бюджет» жобасы жалғасады: тұрғындар өтінімді қашан бере алады?",
+    "link": "https://egemen.kz/news/astanada-halyq-qatysatyn-byudzhet-zhobasy-zhalgasady-turgyndar-otinimdi-qashan-bere-alady",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T11:54:34+00:00",
+    "date": "2026-12-28T12:51:50+00:00",
     "heat": false
    },
    {
@@ -969,10 +1011,10 @@
     "heat": false
    },
    {
-    "title": "Қазақстанда балалар саны 6,9 миллионға жетті",
-    "link": "https://egemen.kz/news/qazaqstanda-balalar-sany-6-9-millionga-zhetti",
+    "title": "Алатау қаласының 2040 жылға дейінгі даму стратегиясы бекітілді",
+    "link": "https://egemen.kz/news/alatau-qalasynyn-2040-zhylga-deyingi-damu-strategiyasy-bekitildi",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T11:52:55+00:00",
+    "date": "2026-12-28T11:54:34+00:00",
     "heat": false
    },
    {
@@ -983,10 +1025,10 @@
     "heat": false
    },
    {
-    "title": "Сыртқы істер министрлігі Кубадағы жағдайға қатысты Қазақстан азаматтарына үндеу жасады",
-    "link": "https://egemen.kz/news/syrtqy-ister-ministrligi-kubadagy-zhagdayga-qatysty-qazaqstan-azamattaryna-undeu-zhasady",
+    "title": "Қазақстанда балалар саны 6,9 миллионға жетті",
+    "link": "https://egemen.kz/news/qazaqstanda-balalar-sany-6-9-millionga-zhetti",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T11:19:22+00:00",
+    "date": "2026-12-28T11:52:55+00:00",
     "heat": false
    },
    {
@@ -997,10 +1039,10 @@
     "heat": false
    },
    {
-    "title": "Республикалық бюджеттің шығыстары 24 трлн теңгеге жетті",
-    "link": "https://egemen.kz/news/respublikalyq-byudzhettin-shygystary-24-trln-tengege-zhetti",
+    "title": "Сыртқы істер министрлігі Кубадағы жағдайға қатысты Қазақстан азаматтарына үндеу жасады",
+    "link": "https://egemen.kz/news/syrtqy-ister-ministrligi-kubadagy-zhagdayga-qatysty-qazaqstan-azamattaryna-undeu-zhasady",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T11:07:32+00:00",
+    "date": "2026-12-28T11:19:22+00:00",
     "heat": false
    },
    {
@@ -1011,52 +1053,10 @@
     "heat": false
    },
    {
-    "title": "Шұғыл жағдайларда адам өмірін сақтап қалған дәрігерлер марапатталды",
-    "link": "https://egemen.kz/news/shugyl-zhagdaylarda-adam-omirin-saqtap-qalgan-darigerler-marapattaldy",
+    "title": "Республикалық бюджеттің шығыстары 24 трлн теңгеге жетті",
+    "link": "https://egemen.kz/news/respublikalyq-byudzhettin-shygystary-24-trln-tengege-zhetti",
     "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T10:58:11+00:00",
-    "heat": false
-   },
-   {
-    "title": "“Неше түрліні ойлап табады“: Садыр Жапаров әйелі сәбилер ісіне қатысы бар деген қауесетке жауап берді",
-    "link": "https://kaz.tengrinews.kz/sng/neshe-turln-oylap-tabadyi-sadyir-japarov-ayel-sabiler-sne-386660/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T08:22:26+00:00",
-    "heat": false
-   },
-   {
-    "title": "Олжас Бектенов Мемлекет басшысына есеп берді",
-    "link": "https://egemen.kz/news/olzhas-bektenov-memleket-basshysyna-esep-berdi",
-    "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T10:46:56+00:00",
-    "heat": false
-   },
-   {
-    "title": "Қазақстандық киберспортшы Team Spirit-пен келісімшартқа отырды",
-    "link": "https://kaz.tengrisport.kz/tnsport/kazakstandyik-kibersportshyi-team-spirit-pen-kelsmshartka-386659/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T08:14:57+00:00",
-    "heat": false
-   },
-   {
-    "title": "27 мың респондент, 10 зерттеу: 2026 жылы қоғам пікірі қалай өзгерді?",
-    "link": "https://egemen.kz/news/27-myn-respondent-10-zertteu-2026-zhyly-qogam-pikiri-qalay-ozgerdi",
-    "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T10:38:57+00:00",
-    "heat": false
-   },
-   {
-    "title": "Ұлытау облысының әкімі Жезқазған қаласының тұрғындарымен кездесті",
-    "link": "https://kaz.tengrinews.kz/kazakhstan_news/ulyitau-oblyisyinyin-akm-jezkazgan-kalasyinyin-386655/",
-    "source": "Tengrinews",
-    "date": "2026-12-28T08:10:17+00:00",
-    "heat": false
-   },
-   {
-    "title": "Stadler вагондарындағы ақау: «ҚТЖ» басшыларына сөгіс жарияланды",
-    "link": "https://egemen.kz/news/stadler-vagondaryndagy-aqau-qtzh-basshylaryna-sogis-zhariyalandy",
-    "source": "Egemen Qazaqstan",
-    "date": "2026-12-28T10:32:03+00:00",
+    "date": "2026-12-28T11:07:32+00:00",
     "heat": false
    },
    {
